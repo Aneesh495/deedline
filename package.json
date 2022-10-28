@@ -1,0 +1,25 @@
+{
+  "name": "deedline",
+  "private": true,
+  "version": "0.1.0",
+  "description": "An original property-trading board game with classic-compatible rules, private rooms, replay and learned opponents.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "fast-check": "4.11.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
