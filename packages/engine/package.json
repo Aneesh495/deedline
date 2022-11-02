@@ -1,0 +1,11 @@
+{
+  "name": "@deedline/engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deedline classic rules engine: canonical state, continuations, ledger, projection and replay.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "license": "MIT"
+}
