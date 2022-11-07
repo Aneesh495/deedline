@@ -74,7 +74,7 @@
     180
    ],
    "mortgage": 100,
-   "unmortgage": 111
+   "unmortgage": 110
   },
   {
    "kind": "street",
@@ -219,7 +219,7 @@
     180
    ],
    "mortgage": 100,
-   "unmortgage": 111
+   "unmortgage": 110
   },
   {
    "kind": "street",
@@ -358,7 +358,7 @@
     180
    ],
    "mortgage": 100,
-   "unmortgage": 111
+   "unmortgage": 110
   },
   {
    "kind": "street",
@@ -503,7 +503,7 @@
     180
    ],
    "mortgage": 100,
-   "unmortgage": 111
+   "unmortgage": 110
   },
   {
    "kind": "deck",
@@ -551,7 +551,7 @@
    ],
    "houseCost": 160,
    "mortgage": 180,
-   "unmortgage": 199
+   "unmortgage": 198
   }
  ],
  "groups": [

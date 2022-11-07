@@ -4,7 +4,8 @@
 // and the card wording are reviewable in one place.
 import { mkdirSync, writeFileSync } from 'node:fs';
 
-const um = (m) => Math.ceil(m * 1.1);
+// Integer arithmetic: 1.1 * 200 is 220.00000000000003 in floating point.
+const um = (m) => Math.ceil((m * 11) / 10);
 const street = (key, name, group, price, rents, houseCost) => ({
   kind: 'street', key, name, group, price, rents, houseCost, mortgage: price / 2, unmortgage: um(price / 2),
 });

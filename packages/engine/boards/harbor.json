@@ -74,7 +74,7 @@
     200
    ],
    "mortgage": 100,
-   "unmortgage": 111
+   "unmortgage": 110
   },
   {
    "kind": "street",
@@ -92,7 +92,7 @@
    ],
    "houseCost": 50,
    "mortgage": 50,
-   "unmortgage": 56
+   "unmortgage": 55
   },
   {
    "kind": "deck",
@@ -116,7 +116,7 @@
    ],
    "houseCost": 50,
    "mortgage": 50,
-   "unmortgage": 56
+   "unmortgage": 55
   },
   {
    "kind": "street",
@@ -219,7 +219,7 @@
     200
    ],
    "mortgage": 100,
-   "unmortgage": 111
+   "unmortgage": 110
   },
   {
    "kind": "street",
@@ -237,7 +237,7 @@
    ],
    "houseCost": 100,
    "mortgage": 90,
-   "unmortgage": 100
+   "unmortgage": 99
   },
   {
    "kind": "deck",
@@ -261,7 +261,7 @@
    ],
    "houseCost": 100,
    "mortgage": 90,
-   "unmortgage": 100
+   "unmortgage": 99
   },
   {
    "kind": "street",
@@ -279,7 +279,7 @@
    ],
    "houseCost": 100,
    "mortgage": 100,
-   "unmortgage": 111
+   "unmortgage": 110
   },
   {
    "kind": "rest",
@@ -302,7 +302,7 @@
    ],
    "houseCost": 150,
    "mortgage": 110,
-   "unmortgage": 122
+   "unmortgage": 121
   },
   {
    "kind": "deck",
@@ -326,7 +326,7 @@
    ],
    "houseCost": 150,
    "mortgage": 110,
-   "unmortgage": 122
+   "unmortgage": 121
   },
   {
    "kind": "street",
@@ -358,7 +358,7 @@
     200
    ],
    "mortgage": 100,
-   "unmortgage": 111
+   "unmortgage": 110
   },
   {
    "kind": "street",
@@ -503,7 +503,7 @@
     200
    ],
    "mortgage": 100,
-   "unmortgage": 111
+   "unmortgage": 110
   },
   {
    "kind": "deck",
@@ -551,7 +551,7 @@
    ],
    "houseCost": 200,
    "mortgage": 200,
-   "unmortgage": 221
+   "unmortgage": 220
   }
  ],
  "groups": [
