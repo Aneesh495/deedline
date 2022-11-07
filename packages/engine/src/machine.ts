@@ -695,7 +695,9 @@ function settleShortage(ctx: EngineContext, s: GameState, f: F<'shortage'>, ev: 
   const stock = stockOf(s, f.type);
   if (demand <= stock) {
     ev.push({ e: 'shortageResult', type: f.type, demand, contested: false });
-    for (const q of f.eligible) if (q !== f.requester && !s.waivers[f.type].includes(q)) s.waivers[f.type].push(q);
+    // Everyone asked has stated a demand that fits; nobody is asked again
+    // for this building type until the next turn.
+    for (const q of f.eligible) if (!s.waivers[f.type].includes(q)) s.waivers[f.type].push(q);
     if (checkBuild(ctx, s, f.requester, f.space) === null) doBuild(ctx, s, f.requester, f.space, ev);
     return true;
   }
