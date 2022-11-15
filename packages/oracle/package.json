@@ -1,0 +1,14 @@
+{
+  "name": "@deedline/oracle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent reference checks for the Deedline engine: legality oracle, event-stream ledger auditor and rent recomputation.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@deedline/engine": "1.0.0"
+  },
+  "license": "MIT"
+}
