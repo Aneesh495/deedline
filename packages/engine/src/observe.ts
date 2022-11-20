@@ -20,6 +20,9 @@ export interface PublicPlayer {
   jailAttempts: number;
   bankrupt: boolean;
   cards: CardId[];
+  /** Management commands used this turn (public: everyone sees them happen). */
+  mgmt: number;
+  proposals: number;
 }
 
 export interface PublicDeck {
@@ -57,6 +60,8 @@ export interface Observation {
   stack: PublicFrame[];
   /** Offers where the viewer is the proposer or the recipient. */
   offers: TradeOffer[];
+  /** Public counter: ids of offers are announced when made. */
+  nextOfferId: number;
   winner: Seat | null;
   eliminated: Seat[];
 }
@@ -120,6 +125,8 @@ export function observe(s: GameState, viewer: Seat): Observation {
       jailAttempts: p.jailAttempts,
       bankrupt: p.bankrupt,
       cards: p.cards.slice(),
+      mgmt: p.mgmt,
+      proposals: p.proposals,
     })),
     order: s.order.slice(),
     active: s.active,
@@ -136,6 +143,7 @@ export function observe(s: GameState, viewer: Seat): Observation {
         give: { cash: o.give.cash, spaces: o.give.spaces.slice(), cards: o.give.cards.slice() },
         take: { cash: o.take.cash, spaces: o.take.spaces.slice(), cards: o.take.cards.slice() },
       })),
+    nextOfferId: s.nextOfferId,
     winner: s.winner,
     eliminated: s.eliminated.slice(),
   };
