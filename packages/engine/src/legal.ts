@@ -299,7 +299,8 @@ export interface LegalSet {
   bid: { min: Money; max: Money } | null;
   build: SpaceIdx[];
   sell: SpaceIdx[];
-  sellGroups: string[];
+  /** Built sets the seat may sell down in one exchange, with their street count. */
+  sellGroups: { group: string; size: number }[];
   mortgage: SpaceIdx[];
   unmortgage: SpaceIdx[];
   canPropose: boolean;
@@ -368,7 +369,7 @@ export function legalSet(ctx: EngineContext, s: GameState, seat: Seat): LegalSet
     }
     for (const g of ctx.b.groupIds) {
       const list = ctx.b.groupStreets.get(g)!;
-      if (list.every((i) => s.props[i]!.owner === seat) && groupHasBuildings(ctx, s, g)) out.sellGroups.push(g);
+      if (list.every((i) => s.props[i]!.owner === seat) && groupHasBuildings(ctx, s, g)) out.sellGroups.push({ group: g, size: list.length });
     }
   }
   const w = tradeWindow(s);
@@ -418,6 +419,7 @@ export function enumerateActions(ls: LegalSet, bidLadder: number[] = [0, 1, 10, 
   }
   for (const i of ls.build) out.push({ t: 'build', space: i });
   for (const i of ls.sell) out.push({ t: 'sell', space: i });
+  for (const g of ls.sellGroups) out.push({ t: 'sellGroup', group: g.group, levels: new Array<number>(g.size).fill(0) });
   for (const i of ls.mortgage) out.push({ t: 'mortgage', space: i });
   for (const i of ls.unmortgage) out.push({ t: 'unmortgage', space: i });
   for (const id of ls.respond) {
