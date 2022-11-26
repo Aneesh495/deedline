@@ -21,23 +21,27 @@ export interface OpponentStats {
   accepts: number;
 }
 
-const PRIOR: OpponentStats = { bidRatio: 1.0, bidObs: 0, acceptGain: 40, acceptObs: 0, declines: 0, accepts: 0 };
-
 export class OpponentModel {
   private readonly stats: OpponentStats[];
   private readonly ctx: EngineContext;
+  private readonly prior: OpponentStats;
   private auctionHigh = new Map<Seat, number>();
   private auctionSpace = -1;
   /** Our pending offers: offer id -> (recipient, our estimate of their gain). */
   private readonly sent = new Map<number, { to: Seat; theirGain: number }>();
 
-  constructor(ctx: EngineContext, players: number) {
+  /**
+   * `acceptPrior` is in the caller's gain unit: money for valuation-based
+   * agents, win probability for value-network agents.
+   */
+  constructor(ctx: EngineContext, players: number, acceptPrior = 40) {
     this.ctx = ctx;
-    this.stats = Array.from({ length: players }, () => ({ ...PRIOR }));
+    this.prior = { bidRatio: 1.0, bidObs: 0, acceptGain: acceptPrior, acceptObs: 0, declines: 0, accepts: 0 };
+    this.stats = Array.from({ length: players }, () => ({ ...this.prior }));
   }
 
   get(seat: Seat): OpponentStats {
-    return this.stats[seat] ?? PRIOR;
+    return this.stats[seat] ?? this.prior;
   }
 
   recordSent(id: number, to: Seat, theirGain: number): void {
@@ -85,7 +89,7 @@ export class OpponentModel {
           const w = ev.result === 'declined' ? 1 : 0.5;
           st.declines += 1;
           st.acceptObs += 1;
-          const target = Math.max(st.acceptGain, mine.theirGain * 1.25 + 10);
+          const target = Math.max(st.acceptGain, mine.theirGain * 1.25 + this.prior.acceptGain * 0.25);
           st.acceptGain += (w * (target - st.acceptGain)) / Math.min(st.acceptObs, 8);
         }
       }
