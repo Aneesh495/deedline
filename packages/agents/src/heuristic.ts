@@ -77,7 +77,12 @@ export const DEFAULT_HEURISTIC: HeuristicParams = {
   trade: true,
 };
 
-export function mergeParams(base: HeuristicParams, patch: Partial<HeuristicParams> & { valuation?: Partial<ValuationParams>; negotiation?: Partial<NegotiationParams> }): HeuristicParams {
+export type HeuristicPatch = Partial<Omit<HeuristicParams, 'valuation' | 'negotiation'>> & {
+  valuation?: Partial<ValuationParams>;
+  negotiation?: Partial<NegotiationParams>;
+};
+
+export function mergeParams(base: HeuristicParams, patch: HeuristicPatch): HeuristicParams {
   return {
     ...base,
     ...patch,

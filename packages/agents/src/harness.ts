@@ -42,6 +42,11 @@ export interface HarnessOptions {
   /** Hash the state every N commands into the record (0 = never). */
   hashEvery?: number;
   maxCommands?: number;
+  /**
+   * Starting-cash adjustment per seat for handicap experiments. Booked
+   * against the bank so the ledger stays balanced. Not a classic rule.
+   */
+  cashDelta?: number[];
   managementPerDecision?: number;
   offTurnPerSeat?: number;
   counterDepth?: number;
@@ -63,6 +68,8 @@ export interface GameRecord {
   seats: SeatRecord[];
   status: GameStatus;
   winner: Seat | null;
+  /** Turn order decided by the opening roll. */
+  order: Seat[];
   /** 1 = winner. Capped games rank survivors by net worth and are censored. */
   ranks: number[];
   eliminated: Seat[];
@@ -85,6 +92,14 @@ const COUNTED = ['buy', 'auctionStart', 'auctionEnd', 'trade', 'offer', 'bankrup
 export function runGame(ctx: EngineContext, agents: Agent[], o: HarnessOptions): GameRecord {
   const n = agents.length;
   const s = newGame(ctx, { seats: agents.map((a, i) => ({ name: `${a.id}#${i}` })), seed: o.seed, options: { turnCap: o.turnCap } });
+  o.cashDelta?.forEach((d, i) => {
+    const p = s.players[i];
+    if (!p || !d) return;
+    const delta = Math.max(-p.cash, Math.trunc(d));
+    p.cash += delta;
+    if (delta > 0) s.bank.paidOut += delta;
+    else s.bank.received -= delta;
+  });
   const rngs = agents.map((a, i) => agentRng(o.seed, i, a.id));
   agents.forEach((a, i) => a.reset?.(i, n));
   const counts: Record<string, number> = {};
@@ -221,6 +236,7 @@ export function runGame(ctx: EngineContext, agents: Agent[], o: HarnessOptions):
     seats: agents.map((a, i) => ({ seat: i, agent: a.id, kind: a.kind })),
     status: error ? 'capped' : s.status,
     winner: s.winner,
+    order: s.order.slice(),
     ranks,
     eliminated: s.eliminated.slice(),
     turns: s.turn,

@@ -1,0 +1,16 @@
+{
+  "name": "@deedline/arena",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless arena: worker pool, campaigns, statistics, heuristic tuning and self-play training.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@deedline/engine": "1.0.0",
+    "@deedline/nn": "1.0.0",
+    "@deedline/agents": "1.0.0"
+  },
+  "license": "MIT"
+}

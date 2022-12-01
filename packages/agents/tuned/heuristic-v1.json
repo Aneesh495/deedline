@@ -1,0 +1,518 @@
+{
+ "schema": "deedline.tuned/1",
+ "protocol": "coordinate search, 1 challenger vs 3 incumbents, 4 players, seats rotated, seed group tune-v1, accept if rate > 0.25 + 1 SE",
+ "rounds": 2,
+ "gamesPerValue": 160,
+ "totalGames": 7680,
+ "seconds": 173,
+ "params": {
+  "valuation": {
+   "horizonRounds": 70,
+   "discount": 0.97,
+   "completionWeight": 0.35,
+   "blockWeight": 0.5,
+   "developLevel": 3,
+   "riskWeight": 0.5
+  },
+  "negotiation": {
+   "greed": 1.1,
+   "multiFactor": 0.8,
+   "minGain": 20,
+   "cashShare": 0.7,
+   "backoffTurns": 6
+  },
+  "reserveMult": 1,
+  "reserveFloor": 50,
+  "buyMargin": 0.9,
+  "alwaysBuyAbove": 350,
+  "denialWeight": 1,
+  "bidFactor": 0.95,
+  "buildRoi": 0.002,
+  "jailLeaveOwned": 0.55,
+  "proposalsPerTurn": 1,
+  "modelOpponents": true,
+  "trade": true
+ },
+ "log": [
+  {
+   "round": 0,
+   "knob": "reserveMult",
+   "value": 0.5,
+   "games": 160,
+   "wins": 45,
+   "rate": 0.28125,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "reserveMult",
+   "value": 1,
+   "games": 160,
+   "wins": 39,
+   "rate": 0.24375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "reserveMult",
+   "value": 1.6,
+   "games": 160,
+   "wins": 36,
+   "rate": 0.225,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "alwaysBuyAbove",
+   "value": 150,
+   "games": 160,
+   "wins": 40,
+   "rate": 0.25,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "alwaysBuyAbove",
+   "value": 350,
+   "games": 160,
+   "wins": 40,
+   "rate": 0.25,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "alwaysBuyAbove",
+   "value": 600,
+   "games": 160,
+   "wins": 40,
+   "rate": 0.25,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "buyMargin",
+   "value": 0.7,
+   "games": 160,
+   "wins": 39,
+   "rate": 0.24375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "buyMargin",
+   "value": 0.9,
+   "games": 160,
+   "wins": 39,
+   "rate": 0.24375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "buyMargin",
+   "value": 1.15,
+   "games": 160,
+   "wins": 38,
+   "rate": 0.2375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "bidFactor",
+   "value": 0.8,
+   "games": 160,
+   "wins": 39,
+   "rate": 0.24375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "bidFactor",
+   "value": 0.95,
+   "games": 160,
+   "wins": 39,
+   "rate": 0.24375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "bidFactor",
+   "value": 1.15,
+   "games": 160,
+   "wins": 39,
+   "rate": 0.24375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "buildRoi",
+   "value": 0.0005,
+   "games": 160,
+   "wins": 37,
+   "rate": 0.23125,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "buildRoi",
+   "value": 0.002,
+   "games": 160,
+   "wins": 37,
+   "rate": 0.23125,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "buildRoi",
+   "value": 0.005,
+   "games": 160,
+   "wins": 37,
+   "rate": 0.23125,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "jailLeaveOwned",
+   "value": 0.35,
+   "games": 160,
+   "wins": 40,
+   "rate": 0.25,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "jailLeaveOwned",
+   "value": 0.55,
+   "games": 160,
+   "wins": 40,
+   "rate": 0.25,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "jailLeaveOwned",
+   "value": 0.8,
+   "games": 160,
+   "wins": 40,
+   "rate": 0.25,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "multiFactor",
+   "value": 0.4,
+   "games": 160,
+   "wins": 39,
+   "rate": 0.24375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "multiFactor",
+   "value": 0.55,
+   "games": 160,
+   "wins": 39,
+   "rate": 0.24375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "multiFactor",
+   "value": 0.8,
+   "games": 160,
+   "wins": 46,
+   "rate": 0.2875,
+   "se": 0.03423265984407288,
+   "accepted": true
+  },
+  {
+   "round": 0,
+   "knob": "horizonRounds",
+   "value": 25,
+   "games": 160,
+   "wins": 41,
+   "rate": 0.25625,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "horizonRounds",
+   "value": 40,
+   "games": 160,
+   "wins": 37,
+   "rate": 0.23125,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 0,
+   "knob": "horizonRounds",
+   "value": 70,
+   "games": 160,
+   "wins": 46,
+   "rate": 0.2875,
+   "se": 0.03423265984407288,
+   "accepted": true
+  },
+  {
+   "round": 1,
+   "knob": "reserveMult",
+   "value": 0.5,
+   "games": 160,
+   "wins": 39,
+   "rate": 0.24375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "reserveMult",
+   "value": 1,
+   "games": 160,
+   "wins": 37,
+   "rate": 0.23125,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "reserveMult",
+   "value": 1.6,
+   "games": 160,
+   "wins": 39,
+   "rate": 0.24375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "alwaysBuyAbove",
+   "value": 150,
+   "games": 160,
+   "wins": 38,
+   "rate": 0.2375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "alwaysBuyAbove",
+   "value": 350,
+   "games": 160,
+   "wins": 38,
+   "rate": 0.2375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "alwaysBuyAbove",
+   "value": 600,
+   "games": 160,
+   "wins": 38,
+   "rate": 0.2375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "buyMargin",
+   "value": 0.7,
+   "games": 160,
+   "wins": 39,
+   "rate": 0.24375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "buyMargin",
+   "value": 0.9,
+   "games": 160,
+   "wins": 39,
+   "rate": 0.24375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "buyMargin",
+   "value": 1.15,
+   "games": 160,
+   "wins": 39,
+   "rate": 0.24375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "bidFactor",
+   "value": 0.8,
+   "games": 160,
+   "wins": 38,
+   "rate": 0.2375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "bidFactor",
+   "value": 0.95,
+   "games": 160,
+   "wins": 39,
+   "rate": 0.24375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "bidFactor",
+   "value": 1.15,
+   "games": 160,
+   "wins": 40,
+   "rate": 0.25,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "buildRoi",
+   "value": 0.0005,
+   "games": 160,
+   "wins": 35,
+   "rate": 0.21875,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "buildRoi",
+   "value": 0.002,
+   "games": 160,
+   "wins": 35,
+   "rate": 0.21875,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "buildRoi",
+   "value": 0.005,
+   "games": 160,
+   "wins": 35,
+   "rate": 0.21875,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "jailLeaveOwned",
+   "value": 0.35,
+   "games": 160,
+   "wins": 34,
+   "rate": 0.2125,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "jailLeaveOwned",
+   "value": 0.55,
+   "games": 160,
+   "wins": 34,
+   "rate": 0.2125,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "jailLeaveOwned",
+   "value": 0.8,
+   "games": 160,
+   "wins": 34,
+   "rate": 0.2125,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "multiFactor",
+   "value": 0.4,
+   "games": 160,
+   "wins": 35,
+   "rate": 0.21875,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "multiFactor",
+   "value": 0.55,
+   "games": 160,
+   "wins": 41,
+   "rate": 0.25625,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "multiFactor",
+   "value": 0.8,
+   "games": 160,
+   "wins": 35,
+   "rate": 0.21875,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "horizonRounds",
+   "value": 25,
+   "games": 160,
+   "wins": 33,
+   "rate": 0.20625,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "horizonRounds",
+   "value": 40,
+   "games": 160,
+   "wins": 31,
+   "rate": 0.19375,
+   "se": 0.03423265984407288,
+   "accepted": false
+  },
+  {
+   "round": 1,
+   "knob": "horizonRounds",
+   "value": 70,
+   "games": 160,
+   "wins": 30,
+   "rate": 0.1875,
+   "se": 0.03423265984407288,
+   "accepted": false
+  }
+ ]
+}

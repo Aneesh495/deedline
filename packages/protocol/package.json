@@ -1,0 +1,14 @@
+{
+  "name": "@deedline/protocol",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Wire protocol between Deedline clients and the room server, with runtime validation.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@deedline/engine": "1.0.0"
+  },
+  "license": "MIT"
+}

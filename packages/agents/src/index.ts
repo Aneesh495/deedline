@@ -7,6 +7,7 @@ export * from './valuation.ts';
 export * from './opponent.ts';
 export * from './negotiation.ts';
 export * from './heuristic.ts';
+export * from './tuned.ts';
 export * from './candidates.ts';
 export * from './search.ts';
 export * from './learned/encode.ts';
