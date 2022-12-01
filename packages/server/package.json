@@ -1,0 +1,21 @@
+{
+  "name": "@deedline/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Authoritative Deedline room server: invitations, seats, bots, timers, persistence, reconnect and replay.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@deedline/engine": "1.0.0",
+    "@deedline/agents": "1.0.0",
+    "@deedline/nn": "1.0.0",
+    "@deedline/protocol": "1.0.0",
+    "ws": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/ws": "8.18.2"
+  },
+  "license": "MIT"
+}

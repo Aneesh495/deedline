@@ -10,11 +10,12 @@ import type { Observation, Seat } from '@deedline/engine';
 import { BANK, propertyDef } from '@deedline/engine';
 import type { Econ } from '../analysis/econ.ts';
 import { exposure, incomePerRound, liquidation, netWorthObs } from '../analysis/econ.ts';
+import { DEFAULT_VALUATION, positionValue } from '../valuation.ts';
 
-export const ENCODER_VERSION = 'enc-1';
+export const ENCODER_VERSION = 'enc-2';
 export const SLOTS = 6;
 const FRAME_KINDS = ['turn-pre', 'turn-post', 'buy', 'auction', 'debt', 'shortage', 'place', 'transferFee', 'other'] as const;
-const PER_SEAT = 16;
+const PER_SEAT = 18;
 const PER_PROP = 2 + (SLOTS + 1);
 const FRAME_EXTRA = 12;
 
@@ -59,6 +60,8 @@ export function encode(e: Econ, obs: Observation, viewer: Seat, out?: Float32Arr
   x[o + FRAME_KINDS.indexOf(fk)] = 1;
   o += FRAME_KINDS.length;
 
+  const pv = slots.map((seat) => (seat >= 0 && !obs.players[seat]!.bankrupt ? positionValue(e, obs, seat, DEFAULT_VALUATION) : 0));
+  const pvTotal = Math.max(1, pv.reduce((a, b) => a + b, 0));
   for (let k = 0; k < SLOTS; k++) {
     const seat = slots[k]!;
     if (seat < 0) {
@@ -95,6 +98,10 @@ export function encode(e: Econ, obs: Observation, viewer: Seat, out?: Float32Arr
       }
       x[o + 14] = deeds / e.b.properties.length;
       x[o + 15] = levels / 40;
+      // Hand-built position value as an input: the network learns how far to
+      // trust it and what it misses.
+      x[o + 16] = (pv[k] ?? 0) / pvTotal;
+      x[o + 17] = Math.log1p(pv[k] ?? 0) / 10;
     }
     o += PER_SEAT;
   }
