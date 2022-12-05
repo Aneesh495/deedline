@@ -148,15 +148,18 @@ export class DeedlineServer {
     }, 10_000);
     ws.on('message', (data, isBinary) => {
       if (isBinary) return ws.close(1003, 'binary not supported');
-      if (!bucket.take()) {
-        conn.send({ t: 'error', message: 'slow down' });
-        return;
-      }
       let m;
       try {
         m = parseClientMessage(data.toString());
       } catch (e) {
         conn.send({ t: 'error', message: e instanceof ProtocolError ? e.message : 'bad message' });
+        return;
+      }
+      if (!bucket.take()) {
+        // Commands get an explicit rejection carrying their id so the client
+        // knows to retry; other messages are dropped with a notice.
+        if (m.t === 'cmd') conn.send({ t: 'reject', id: m.id, code: 'rateLimited' });
+        else conn.send({ t: 'error', message: 'slow down' });
         return;
       }
       if (!authed) {
@@ -323,5 +326,7 @@ function sanitizeSettings(raw: unknown): Partial<RoomSettings> {
   if (Number.isInteger(s.turnSeconds) && (s.turnSeconds as number) >= 0 && (s.turnSeconds as number) <= 600) out.turnSeconds = s.turnSeconds as number;
   if (typeof s.takeoverOnDisconnect === 'boolean') out.takeoverOnDisconnect = s.takeoverOnDisconnect;
   if (Number.isInteger(s.botDelayMs) && (s.botDelayMs as number) >= 0 && (s.botDelayMs as number) <= 5000) out.botDelayMs = s.botDelayMs as number;
+  if (s.turnCap === null) out.turnCap = null;
+  else if (Number.isInteger(s.turnCap) && (s.turnCap as number) >= 20 && (s.turnCap as number) <= 5000) out.turnCap = s.turnCap as number;
   return out;
 }

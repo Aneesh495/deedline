@@ -36,6 +36,11 @@ export interface RoomSettings {
   takeoverOnDisconnect: boolean;
   /** Milliseconds between bot moves so humans can follow. */
   botDelayMs: number;
+  /**
+   * Optional turn limit. Not a classic rule: a game that reaches it ends with
+   * no winner and is recorded as capped. Null (the default) plays to the end.
+   */
+  turnCap: number | null;
 }
 
 export interface RoomView {
@@ -159,6 +164,7 @@ export function parseClientMessage(raw: string | Buffer): ClientMessage {
           (s.turnSeconds === undefined || (isInt(s.turnSeconds) && s.turnSeconds >= 0 && s.turnSeconds <= 600)) &&
           (s.takeoverOnDisconnect === undefined || typeof s.takeoverOnDisconnect === 'boolean') &&
           (s.botDelayMs === undefined || (isInt(s.botDelayMs) && s.botDelayMs >= 0 && s.botDelayMs <= 5000)) &&
+          (s.turnCap === undefined || s.turnCap === null || (isInt(s.turnCap) && s.turnCap >= 20 && s.turnCap <= 5000)) &&
           (s.rules === undefined || isStr(s.rules, 40));
         if (ok) return m as ClientMessage;
       }

@@ -60,7 +60,7 @@ interface Seat_ {
   agent: Agent | null;
 }
 
-export const DEFAULT_SETTINGS: RoomSettings = { board: 'harbor', rules: 'classic-2025', turnSeconds: 90, takeoverOnDisconnect: true, botDelayMs: 450 };
+export const DEFAULT_SETTINGS: RoomSettings = { board: 'harbor', rules: 'classic-2025', turnSeconds: 90, takeoverOnDisconnect: true, botDelayMs: 450, turnCap: null };
 
 const SNAPSHOT_EVERY = 200;
 const MAX_SEATS = 6;
@@ -380,7 +380,7 @@ export class Room {
     this.seed = randomBytes(16).toString('hex');
     this.salt = randomBytes(16).toString('hex');
     const seatSetup = this.seats.map((s) => ({ name: s.name }));
-    this.state = newGame(this.ctx, { seats: seatSetup, seed: this.seed, options: { turnCap: null } });
+    this.state = newGame(this.ctx, { seats: seatSetup, seed: this.seed, options: { turnCap: this.settings.turnCap ?? null } });
     this.header = makeHeader(this.ctx, this.id, seatSetup, this.state.options, this.seed, this.salt);
     this.phase = 'playing';
     this.makeAgents();
