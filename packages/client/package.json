@@ -1,0 +1,25 @@
+{
+  "name": "@deedline/client",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deedline web client: lobby, board, trades, auctions, debt wizard, replay and pass-and-play.",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@deedline/engine": "1.0.0",
+    "@deedline/agents": "1.0.0",
+    "@deedline/protocol": "1.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.1"
+  },
+  "license": "MIT"
+}
