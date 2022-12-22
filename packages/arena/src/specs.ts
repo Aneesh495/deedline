@@ -3,6 +3,7 @@
 
 import type { HeuristicParams, LearnedParams, SearchParams } from '@deedline/agents';
 import {
+  DEFAULT_HEURISTIC,
   HeuristicAgent,
   LearnedAgent,
   NetValue,
@@ -30,7 +31,7 @@ export interface ModelRef {
 
 export type AgentSpec =
   | { kind: 'random'; id: string }
-  | { kind: 'heuristic'; id: string; params?: HeuristicPatch }
+  | { kind: 'heuristic'; id: string; params?: HeuristicPatch; base?: 'tuned' | 'default' }
   | { kind: 'search'; id: string; params?: Partial<SearchParams>; model?: ModelRef }
   | { kind: 'learned'; id: string; model: ModelRef; params?: Partial<LearnedParams> };
 
@@ -88,10 +89,12 @@ export function buildAgent(spec: AgentSpec, ctx: EngineContext, models: ModelCac
   switch (spec.kind) {
     case 'random':
       return new RandomAgent(spec.id);
-    case 'heuristic':
-      // The tuned parameters are the baseline; a spec may patch them, or
-      // pass { untuned: true }-style full parameter sets for ablations.
-      return new HeuristicAgent(spec.id, spec.params ? mergeParams(TUNED_HEURISTIC, spec.params) : TUNED_HEURISTIC);
+    case 'heuristic': {
+      // The tuned parameters are the baseline; base 'default' selects the
+      // untuned hand-set values for the tuning ablation. Patches apply on top.
+      const base = spec.base === 'default' ? DEFAULT_HEURISTIC : TUNED_HEURISTIC;
+      return new HeuristicAgent(spec.id, spec.params ? mergeParams(base, spec.params) : base);
+    }
     case 'search':
       return new SearchAgent(spec.id, spec.params ?? {}, spec.model ? models.value(ctx, spec.model) : null);
     case 'learned':
