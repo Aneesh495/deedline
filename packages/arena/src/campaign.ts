@@ -3,8 +3,8 @@
 // results and the separate verifier package recomputes and replays them.
 
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import type { ModelFile } from '@deedline/nn';
 import { Pool } from './pool.ts';
@@ -12,7 +12,7 @@ import type { AgentSpec, GameSpec } from './specs.ts';
 
 export type SeatTemplate =
   | { kind: 'random'; id: string }
-  | { kind: 'heuristic'; id: string; params?: Record<string, unknown> }
+  | { kind: 'heuristic'; id: string; params?: Record<string, unknown>; base?: 'tuned' | 'default' }
   | { kind: 'search'; id: string; params?: Record<string, unknown>; model?: string }
   | { kind: 'learned'; id: string; model: string; params?: Record<string, unknown> };
 
@@ -25,14 +25,19 @@ export interface Matchup {
   clusters: number;
   candidate: SeatTemplate;
   field: SeatTemplate[];
+  /** Games are capped after this many rounds; defaults to the plan's roundCap. */
+  roundCap?: number;
+  /** Starting-cash adjustment by seat offset from the candidate (variant setup). */
   cashDelta?: number[];
 }
 
 export interface Plan {
   schema: 'deedline.plan/1';
   id: string;
+  /** Experiment plan document version this file implements. */
+  protocol: string;
   seedGroup: string;
-  turnCap: number;
+  roundCap: number;
   models: Record<string, { path: string; id: string }>;
   matchups: Matchup[];
 }
@@ -40,13 +45,22 @@ export interface Plan {
 export function loadPlan(path: string): Plan {
   const p = JSON.parse(readFileSync(path, 'utf8')) as Plan;
   if (p.schema !== 'deedline.plan/1') throw new Error('unsupported plan schema');
+  const ids = new Set<string>();
   for (const m of p.matchups) {
+    if (ids.has(m.id)) throw new Error(`duplicate matchup id ${m.id}`);
+    ids.add(m.id);
     if (m.field.length !== m.players - 1) throw new Error(`matchup ${m.id}: field must have players-1 seats`);
+    if (m.players < 2 || m.players > 6) throw new Error(`matchup ${m.id}: 2-6 players`);
+    if (!Number.isInteger(m.clusters) || m.clusters < 1) throw new Error(`matchup ${m.id}: clusters must be a positive integer`);
   }
   return p;
 }
 
-function resolve(t: SeatTemplate, plan: Plan): AgentSpec {
+export function planGames(p: Plan): number {
+  return p.matchups.reduce((a, m) => a + m.clusters * m.players, 0);
+}
+
+function resolveSeat(t: SeatTemplate, plan: Plan): AgentSpec {
   if (t.kind === 'learned' || (t.kind === 'search' && t.model)) {
     const key = t.model!;
     const m = plan.models[key];
@@ -56,16 +70,24 @@ function resolve(t: SeatTemplate, plan: Plan): AgentSpec {
   return t as AgentSpec;
 }
 
+export interface PlannedGame {
+  matchup: Matchup;
+  spec: GameSpec;
+  cluster: string;
+  rotation: number;
+}
+
 /** Every game spec of a plan, in a fixed order. Seats rotate within each cluster. */
-export function planSpecs(plan: Plan): { matchup: Matchup; spec: GameSpec; cluster: string; rotation: number }[] {
-  const out: { matchup: Matchup; spec: GameSpec; cluster: string; rotation: number }[] = [];
+export function planSpecs(plan: Plan, clusterLimit?: number): PlannedGame[] {
+  const out: PlannedGame[] = [];
   for (const m of plan.matchups) {
-    for (let c = 0; c < m.clusters; c++) {
+    const clusters = clusterLimit ? Math.min(clusterLimit, m.clusters) : m.clusters;
+    for (let c = 0; c < clusters; c++) {
       const cluster = `${plan.seedGroup}/${m.id}/${c}`;
       for (let r = 0; r < m.players; r++) {
         const seats: AgentSpec[] = [];
         let f = 0;
-        for (let k = 0; k < m.players; k++) seats.push(k === r ? resolve(m.candidate, plan) : resolve(m.field[f++]!, plan));
+        for (let k = 0; k < m.players; k++) seats.push(k === r ? resolveSeat(m.candidate, plan) : resolveSeat(m.field[f++]!, plan));
         const cashDelta = m.cashDelta ? seats.map((_, k) => m.cashDelta![(k - r + m.players) % m.players] ?? 0) : undefined;
         out.push({
           matchup: m,
@@ -76,10 +98,9 @@ export function planSpecs(plan: Plan): { matchup: Matchup; spec: GameSpec; clust
             seed: cluster,
             board: m.board,
             rules: 'classic-2025',
-            turnCap: plan.turnCap,
+            turnCap: (m.roundCap ?? plan.roundCap) * m.players,
             seats,
             record: true,
-            hashEvery: 0,
             ...(cashDelta ? { cashDelta } : {}),
           },
         });
@@ -95,45 +116,93 @@ export interface CampaignRow {
   cluster: string;
   rotation: number;
   candidateSeat: number;
+  board: string;
+  turnCap: number;
+  cashDelta: number[] | null;
   ms: number;
   record: unknown;
 }
 
-export async function runCampaign(planPath: string, outDir: string, a: Record<string, string>): Promise<void> {
+export function sha256File(path: string): string {
+  return createHash('sha256').update(readFileSync(path)).digest('hex');
+}
+
+export interface CampaignOptions {
+  workers?: number;
+  matchups?: string[];
+  clusterLimit?: number;
+  root?: string;
+  log?: (s: string) => void;
+}
+
+export interface CampaignSummary {
+  schema: 'deedline.campaign/1';
+  plan: string;
+  planSha256: string;
+  protocol: string;
+  requested: number;
+  completedRecords: number;
+  failures: { gameId: string; error: string }[];
+  seconds: number;
+  clusterLimit: number | null;
+  files: { matchup: string; path: string; games: number; sha256: string; bytes: number }[];
+  models: Record<string, { path: string; id: string; sha256: string }>;
+}
+
+export async function executeCampaign(planPath: string, outDir: string, o: CampaignOptions = {}): Promise<CampaignSummary> {
+  const log = o.log ?? ((s: string) => console.log(s));
+  const root = o.root ?? process.cwd();
   const plan = loadPlan(planPath);
   mkdirSync(join(outDir, 'games'), { recursive: true });
-  const pool = new Pool(Number(a.workers ?? 7));
+  const pool = new Pool(o.workers ?? 7);
+  const models: CampaignSummary['models'] = {};
   for (const [key, m] of Object.entries(plan.models)) {
-    const file = JSON.parse(readFileSync(m.path, 'utf8')) as ModelFile;
+    const path = resolve(root, m.path);
+    if (!existsSync(path)) throw new Error(`model ${key} missing at ${m.path}`);
+    const file = JSON.parse(readFileSync(path, 'utf8')) as ModelFile;
     if (file.id !== m.id) throw new Error(`model ${key} at ${m.path} has id ${file.id}, plan says ${m.id}`);
     pool.setModel(key, file);
+    models[key] = { path: m.path, id: m.id, sha256: sha256File(path) };
   }
-  const all = planSpecs(plan);
-  const only = a.matchup ? new Set(a.matchup.split(',')) : null;
+  const only = o.matchups?.length ? new Set(o.matchups) : null;
+  const todo = planSpecs(plan, o.clusterLimit).filter((x) => !only || only.has(x.matchup.id));
   const t0 = performance.now();
   const byMatchup = new Map<string, string[]>();
   const failures: { gameId: string; error: string }[] = [];
   let done = 0;
-  const todo = all.filter((x) => !only || only.has(x.matchup.id));
-  await pool.runAll(
-    todo.map((x) => x.spec),
-    (o) => {
-      const x = todo[o.index]!;
-      done++;
-      if (!o.result) {
-        failures.push({ gameId: x.spec.gameId, error: o.error ?? 'unknown' });
-        return;
-      }
-      const row: CampaignRow = { matchup: x.matchup.id, tags: x.matchup.tags, cluster: x.cluster, rotation: x.rotation, candidateSeat: x.rotation, ms: o.result.ms, record: o.result.record };
-      const list = byMatchup.get(x.matchup.id) ?? [];
-      list.push(JSON.stringify(row));
-      byMatchup.set(x.matchup.id, list);
-      if (done % 500 === 0) console.log(`  ${done}/${todo.length} games, ${((performance.now() - t0) / 1000).toFixed(0)}s`);
-    },
-  );
-  await pool.close();
-  const files: { matchup: string; path: string; games: number; sha256: string; bytes: number }[] = [];
-  for (const [id, lines] of byMatchup) {
+  try {
+    await pool.runAll(
+      todo.map((x) => x.spec),
+      (out) => {
+        const x = todo[out.index]!;
+        done++;
+        if (!out.result) {
+          failures.push({ gameId: x.spec.gameId, error: out.error ?? 'unknown' });
+          return;
+        }
+        const row: CampaignRow = {
+          matchup: x.matchup.id,
+          tags: x.matchup.tags,
+          cluster: x.cluster,
+          rotation: x.rotation,
+          candidateSeat: x.rotation,
+          board: x.spec.board,
+          turnCap: x.spec.turnCap ?? 0,
+          cashDelta: x.spec.cashDelta ?? null,
+          ms: out.result.ms,
+          record: out.result.record,
+        };
+        const list = byMatchup.get(x.matchup.id) ?? [];
+        list.push(JSON.stringify(row));
+        byMatchup.set(x.matchup.id, list);
+        if (done % 250 === 0) log(`  ${done}/${todo.length} games, ${((performance.now() - t0) / 1000).toFixed(0)}s`);
+      },
+    );
+  } finally {
+    await pool.close();
+  }
+  const files: CampaignSummary['files'] = [];
+  for (const [id, lines] of [...byMatchup.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
     // Stable order regardless of completion order.
     lines.sort();
     const gz = gzipSync(Buffer.from(lines.join('\n') + '\n'), { level: 9 });
@@ -141,10 +210,29 @@ export async function runCampaign(planPath: string, outDir: string, a: Record<st
     writeFileSync(path, gz);
     files.push({ matchup: id, path: `games/${id}.jsonl.gz`, games: lines.length, sha256: createHash('sha256').update(gz).digest('hex'), bytes: gz.length });
   }
-  writeFileSync(
-    join(outDir, 'campaign.json'),
-    JSON.stringify({ schema: 'deedline.campaign/1', plan: plan.id, planSha256: createHash('sha256').update(readFileSync(planPath)).digest('hex'), requested: todo.length, completedRecords: todo.length - failures.length, failures, seconds: Math.round((performance.now() - t0) / 1000), files }, null, 2),
-  );
-  console.log(`campaign ${plan.id}: ${todo.length - failures.length}/${todo.length} records in ${((performance.now() - t0) / 1000).toFixed(0)}s, ${failures.length} failures`);
-  if (failures.length) process.exitCode = 1;
+  const summary: CampaignSummary = {
+    schema: 'deedline.campaign/1',
+    plan: plan.id,
+    planSha256: sha256File(planPath),
+    protocol: plan.protocol,
+    requested: todo.length,
+    completedRecords: todo.length - failures.length,
+    failures,
+    seconds: Math.round((performance.now() - t0) / 1000),
+    clusterLimit: o.clusterLimit ?? null,
+    files,
+    models,
+  };
+  writeFileSync(join(outDir, 'campaign.json'), JSON.stringify(summary, null, 2));
+  log(`campaign ${plan.id}: ${summary.completedRecords}/${todo.length} records in ${summary.seconds}s, ${failures.length} failures`);
+  return summary;
+}
+
+export async function runCampaign(planPath: string, outDir: string, a: Record<string, string>): Promise<void> {
+  const s = await executeCampaign(planPath, outDir, {
+    workers: Number(a.workers ?? 7),
+    ...(a.matchup ? { matchups: a.matchup.split(',') } : {}),
+    ...(a['cluster-limit'] ? { clusterLimit: Number(a['cluster-limit']) } : {}),
+  });
+  if (s.failures.length) process.exitCode = 1;
 }

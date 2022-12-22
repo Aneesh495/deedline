@@ -147,7 +147,10 @@ function atomicWrite(path: string, text: string): void {
   renameSync(tmp, path);
 }
 
-export async function train(cfg: TrainConfig, opts: { resume?: boolean; log?: (s: string) => void } = {}): Promise<{ modelPath: string; modelId: string }> {
+export async function train(
+  cfg: TrainConfig,
+  opts: { resume?: boolean; log?: (s: string) => void; stopAfterIterations?: number } = {},
+): Promise<{ modelPath: string; modelId: string }> {
   const log = opts.log ?? ((s: string) => console.log(s));
   mkdirSync(cfg.outDir, { recursive: true });
   const ctx = makeContext(builtinBoard('harbor'), CLASSIC_2025);
@@ -354,6 +357,9 @@ export async function train(cfg: TrainConfig, opts: { resume?: boolean; log?: (s
         };
         atomicWrite(latest, JSON.stringify(ck));
       }
+      // Partial reproduction stops here; the checkpoint just written can be
+      // compared byte for byte with the original run's checkpoint.
+      if (opts.stopAfterIterations !== undefined && iter >= opts.stopAfterIterations) break;
     }
   } finally {
     await pool.close();

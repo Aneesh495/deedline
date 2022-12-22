@@ -1,0 +1,698 @@
+{
+ "schema": "deedline.plan/1",
+ "id": "eval-v1",
+ "protocol": "docs/EXPERIMENT_PLAN.md version 1",
+ "seedGroup": "eval-v1",
+ "roundCap": 200,
+ "endpoints": {
+  "h1Matchups": [
+   "p4-L-A",
+   "p4-L-B",
+   "p4-L-C"
+  ],
+  "h1LowerBound": 0.28,
+  "h1FairShare": 0.25,
+  "h2Matchups": [
+   "p2-L-A",
+   "p2-L-B",
+   "p2-L-C"
+  ],
+  "h2LowerBound": 0.5,
+  "h3Matchup": "p4-search",
+  "h3LowerBound": 0.25,
+  "calibrationMatchup": "p4-tuned-self",
+  "calibrationShare": 0.25,
+  "minCompletedGames": 10000,
+  "stallCapRate": 0.2
+ },
+ "probes": {
+  "modulus": 61,
+  "perMatchup": 2
+ },
+ "models": {
+  "L-A": {
+   "path": "models/L-A.model.json",
+   "id": "877e776ccc2c010da712216def7f77e84894cff704e5ea26cd917ea88b5fe5a6"
+  },
+  "L-B": {
+   "path": "models/L-B.model.json",
+   "id": "17f640b46e8fb72e87955f676f98a50bbac09110493dbaddb6034b0a38bc17a9"
+  },
+  "L-C": {
+   "path": "models/L-C.model.json",
+   "id": "fc0aeae2625085557024c059a331161deb0e5489b12703b146d2e1420a99424e"
+  }
+ },
+ "matchups": [
+  {
+   "id": "p4-L-A",
+   "tags": [
+    "primary",
+    "H1",
+    "run-A"
+   ],
+   "board": "harbor",
+   "players": 4,
+   "clusters": 200,
+   "candidate": {
+    "kind": "learned",
+    "id": "L-A",
+    "model": "L-A"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-3"
+    }
+   ]
+  },
+  {
+   "id": "p4-L-B",
+   "tags": [
+    "primary",
+    "H1",
+    "run-B"
+   ],
+   "board": "harbor",
+   "players": 4,
+   "clusters": 200,
+   "candidate": {
+    "kind": "learned",
+    "id": "L-B",
+    "model": "L-B"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-3"
+    }
+   ]
+  },
+  {
+   "id": "p4-L-C",
+   "tags": [
+    "primary",
+    "H1",
+    "run-C"
+   ],
+   "board": "harbor",
+   "players": 4,
+   "clusters": 200,
+   "candidate": {
+    "kind": "learned",
+    "id": "L-C",
+    "model": "L-C"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-3"
+    }
+   ]
+  },
+  {
+   "id": "p2-L-A",
+   "tags": [
+    "H2",
+    "run-A"
+   ],
+   "board": "harbor",
+   "players": 2,
+   "clusters": 200,
+   "candidate": {
+    "kind": "learned",
+    "id": "L-A",
+    "model": "L-A"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    }
+   ]
+  },
+  {
+   "id": "p2-L-B",
+   "tags": [
+    "H2",
+    "run-B"
+   ],
+   "board": "harbor",
+   "players": 2,
+   "clusters": 200,
+   "candidate": {
+    "kind": "learned",
+    "id": "L-B",
+    "model": "L-B"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    }
+   ]
+  },
+  {
+   "id": "p2-L-C",
+   "tags": [
+    "H2",
+    "run-C"
+   ],
+   "board": "harbor",
+   "players": 2,
+   "clusters": 200,
+   "candidate": {
+    "kind": "learned",
+    "id": "L-C",
+    "model": "L-C"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    }
+   ]
+  },
+  {
+   "id": "p4-search",
+   "tags": [
+    "H3"
+   ],
+   "board": "harbor",
+   "players": 4,
+   "clusters": 60,
+   "candidate": {
+    "kind": "search",
+    "id": "search"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-3"
+    }
+   ]
+  },
+  {
+   "id": "p4-tuned-self",
+   "tags": [
+    "calibration"
+   ],
+   "board": "harbor",
+   "players": 4,
+   "clusters": 150,
+   "candidate": {
+    "kind": "heuristic",
+    "id": "tuned-cand"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-3"
+    }
+   ]
+  },
+  {
+   "id": "p4-default",
+   "tags": [
+    "ablation",
+    "tuning"
+   ],
+   "board": "harbor",
+   "players": 4,
+   "clusters": 200,
+   "candidate": {
+    "kind": "heuristic",
+    "id": "default",
+    "base": "default"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-3"
+    }
+   ]
+  },
+  {
+   "id": "p4-random",
+   "tags": [
+    "baseline"
+   ],
+   "board": "harbor",
+   "players": 4,
+   "clusters": 50,
+   "candidate": {
+    "kind": "random",
+    "id": "random"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-3"
+    }
+   ]
+  },
+  {
+   "id": "p4-tuned-notrade",
+   "tags": [
+    "ablation",
+    "trade"
+   ],
+   "board": "harbor",
+   "players": 4,
+   "clusters": 150,
+   "candidate": {
+    "kind": "heuristic",
+    "id": "tuned-notrade",
+    "params": {
+     "trade": false
+    }
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-3"
+    }
+   ]
+  },
+  {
+   "id": "p4-tuned-nomodel",
+   "tags": [
+    "ablation",
+    "opponent-model"
+   ],
+   "board": "harbor",
+   "players": 4,
+   "clusters": 150,
+   "candidate": {
+    "kind": "heuristic",
+    "id": "tuned-nomodel",
+    "params": {
+     "modelOpponents": false
+    }
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-3"
+    }
+   ]
+  },
+  {
+   "id": "p4-L-A-notrade",
+   "tags": [
+    "ablation",
+    "trade"
+   ],
+   "board": "harbor",
+   "players": 4,
+   "clusters": 150,
+   "candidate": {
+    "kind": "learned",
+    "id": "L-A-notrade",
+    "model": "L-A",
+    "params": {
+     "trade": false
+    }
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-3"
+    }
+   ]
+  },
+  {
+   "id": "p3-L-A",
+   "tags": [
+    "seat-count"
+   ],
+   "board": "harbor",
+   "players": 3,
+   "clusters": 80,
+   "candidate": {
+    "kind": "learned",
+    "id": "L-A",
+    "model": "L-A"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    }
+   ]
+  },
+  {
+   "id": "p5-L-A",
+   "tags": [
+    "seat-count"
+   ],
+   "board": "harbor",
+   "players": 5,
+   "clusters": 80,
+   "candidate": {
+    "kind": "learned",
+    "id": "L-A",
+    "model": "L-A"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-3"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-4"
+    }
+   ]
+  },
+  {
+   "id": "p6-L-A",
+   "tags": [
+    "seat-count"
+   ],
+   "board": "harbor",
+   "players": 6,
+   "clusters": 80,
+   "candidate": {
+    "kind": "learned",
+    "id": "L-A",
+    "model": "L-A"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-3"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-4"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-5"
+    }
+   ]
+  },
+  {
+   "id": "p3-L-B",
+   "tags": [
+    "seat-count",
+    "run-B"
+   ],
+   "board": "harbor",
+   "players": 3,
+   "clusters": 80,
+   "candidate": {
+    "kind": "learned",
+    "id": "L-B",
+    "model": "L-B"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    }
+   ]
+  },
+  {
+   "id": "p3-L-C",
+   "tags": [
+    "seat-count",
+    "run-C"
+   ],
+   "board": "harbor",
+   "players": 3,
+   "clusters": 80,
+   "candidate": {
+    "kind": "learned",
+    "id": "L-C",
+    "model": "L-C"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    }
+   ]
+  },
+  {
+   "id": "p4-L-A-meridian",
+   "tags": [
+    "board-transfer"
+   ],
+   "board": "meridian",
+   "players": 4,
+   "clusters": 100,
+   "candidate": {
+    "kind": "learned",
+    "id": "L-A",
+    "model": "L-A"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-3"
+    }
+   ]
+  },
+  {
+   "id": "p4-selfplay-L",
+   "tags": [
+    "league",
+    "coalition"
+   ],
+   "board": "harbor",
+   "players": 4,
+   "clusters": 100,
+   "candidate": {
+    "kind": "learned",
+    "id": "L-A",
+    "model": "L-A"
+   },
+   "field": [
+    {
+     "kind": "learned",
+     "id": "L-B",
+     "model": "L-B"
+    },
+    {
+     "kind": "learned",
+     "id": "L-C",
+     "model": "L-C"
+    },
+    {
+     "kind": "learned",
+     "id": "L-A-2",
+     "model": "L-A"
+    }
+   ]
+  },
+  {
+   "id": "p4-rich-poor",
+   "tags": [
+    "comeback",
+    "variant-setup"
+   ],
+   "board": "harbor",
+   "players": 4,
+   "clusters": 100,
+   "candidate": {
+    "kind": "heuristic",
+    "id": "tuned-rich"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-poor-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-poor-2"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-poor-3"
+    }
+   ],
+   "cashDelta": [
+    500,
+    -250,
+    -250,
+    -250
+   ]
+  },
+  {
+   "id": "p4-tuned-league",
+   "tags": [
+    "stall"
+   ],
+   "board": "harbor",
+   "players": 4,
+   "clusters": 200,
+   "roundCap": 300,
+   "candidate": {
+    "kind": "heuristic",
+    "id": "tuned-cand"
+   },
+   "field": [
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-2"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-3"
+    }
+   ]
+  },
+  {
+   "id": "p4-tiers",
+   "tags": [
+    "skill-tiers"
+   ],
+   "board": "harbor",
+   "players": 4,
+   "clusters": 100,
+   "candidate": {
+    "kind": "learned",
+    "id": "L-A",
+    "model": "L-A"
+   },
+   "field": [
+    {
+     "kind": "random",
+     "id": "random"
+    },
+    {
+     "kind": "heuristic",
+     "id": "default",
+     "base": "default"
+    },
+    {
+     "kind": "heuristic",
+     "id": "tuned-1"
+    }
+   ]
+  }
+ ]
+}
