@@ -1,0 +1,18 @@
+{
+  "name": "@deedline/verifier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent verifier for Deedline evidence bundles: integrity, source identity, replay, ledger audit and recomputed endpoints.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@deedline/engine": "1.0.0",
+    "@deedline/oracle": "1.0.0",
+    "@deedline/nn": "1.0.0",
+    "@deedline/agents": "1.0.0",
+    "@deedline/arena": "1.0.0"
+  },
+  "license": "MIT"
+}
