@@ -82,7 +82,11 @@ export function checkInvariants(ctx: EngineContext, s: GameState): string[] {
     if (p.pos < 0 || p.pos >= b.size) out.push(`seat ${p.seat} position ${p.pos} out of range`);
     if (p.inJail && p.pos !== b.jail) out.push(`seat ${p.seat} in jail but not on the jail space`);
     if (!p.inJail && p.jailAttempts !== 0) out.push(`seat ${p.seat} has jail attempts outside jail`);
-    if (p.jailAttempts < 0 || p.jailAttempts >= r.jail.maxAttempts) out.push(`seat ${p.seat} jail attempts ${p.jailAttempts} out of range`);
+    // After the last failed attempt the count reaches the maximum only while
+    // the forced fine is outstanding and the move is still pending.
+    const finePending = s.stack.some((f) => f.k === 'opJailMove' && f.seat === p.seat);
+    const maxAttempts = finePending ? r.jail.maxAttempts : r.jail.maxAttempts - 1;
+    if (p.jailAttempts < 0 || p.jailAttempts > maxAttempts) out.push(`seat ${p.seat} jail attempts ${p.jailAttempts} out of range`);
     if (p.bankrupt && (p.cash !== 0 || p.cards.length)) out.push(`bankrupt seat ${p.seat} still holds assets`);
   }
   const bankruptSeats = s.players.filter((p) => p.bankrupt).map((p) => p.seat);

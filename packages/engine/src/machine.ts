@@ -848,6 +848,10 @@ function declareBankruptcy(ctx: EngineContext, s: GameState, seat: Seat, credito
     auctions = owned;
   }
   p.bankrupt = true;
+  // A seat that leaves while jailed (for example unable to pay the forced
+  // fine) no longer occupies the jail.
+  p.inJail = false;
+  p.jailAttempts = 0;
   s.eliminated.push(seat);
   for (const o of s.offers.slice()) if (o.from === seat || o.to === seat) closeOffer(s, o.id, 'void', ev);
 
