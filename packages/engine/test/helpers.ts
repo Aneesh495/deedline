@@ -170,6 +170,9 @@ export function playRandom(
       const t = randomTrade(c, s, seat, rng);
       if (t) choices = [t];
     }
+    // Selling a whole set at random outside a debt keeps boards empty and
+    // games endless; keep it for debts, where it is a real way to raise cash.
+    if (ls.frame !== 'debt') choices = choices.filter((a) => a.t !== 'sellGroup');
     if (!choices.length) {
       seat = pending[0]!;
       choices = enumerateActions(legalSet(c, s, seat));
