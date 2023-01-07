@@ -1,0 +1,25 @@
+digraph Recovery {
+  graph [rankdir=TB, bgcolor="white", pad=0.24, nodesep=0.35, ranksep=0.35, fontname="Helvetica", labelloc=t, fontsize=16, label="Multiplayer recovery"];
+  node [shape=box, style="rounded,filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=10];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9];
+
+  drop [label="connection drops"];
+  backoff [label="client: reconnect with backoff\n(300 ms doubling to 8 s), same token"];
+  welcome [label="server: welcome + full projection\n(no event replay needed)"];
+  grace [label="20 s grace period"];
+  autopilot [label="bot plays the seat\n(room setting; labeled on screen)", fillcolor="#fff6df"];
+  back [label="player returns: autopilot off"];
+  host [label="host disconnects: host role passes\nto the next connected human"];
+  timer [label="decision timer expires:\nstandard bot's choice for that one decision\nor the safe fallback", fillcolor="#fff6df"];
+  crash [label="server process dies", fillcolor="#fbeee0"];
+  restore [label="restart: load meta, secret, journal;\nrestore from snapshot + journal tail,\nverify every recorded state hash"];
+  torn [label="torn final journal line discarded"];
+  dup [label="duplicate command id or stale seq:\nreject, nothing applied"];
+
+  drop -> backoff -> welcome;
+  drop -> grace -> autopilot -> back;
+  welcome -> back;
+  drop -> host [style=dashed];
+  crash -> torn -> restore -> welcome;
+  backoff -> dup [style=dashed, label="resent command"];
+}

@@ -1,0 +1,20 @@
+digraph Lifecycle {
+  graph [rankdir=LR, bgcolor="white", pad=0.24, fontname="Helvetica", labelloc=t, fontsize=16, label="Room and game lifecycle"];
+  node [shape=ellipse, style="filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=10];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9];
+
+  lobby [label="room: lobby"];
+  order [label="game: order\n(roll for first turn,\nties re-roll)"];
+  playing [label="game: playing"];
+  finished [label="game: finished\n(last solvent seat)", fillcolor="#dff0e4"];
+  capped [label="game: capped\n(optional turn limit,\nno winner, censored)", fillcolor="#fbeee0"];
+  replay [label="room: finished\njournal + seed revealed"];
+
+  lobby -> lobby [label="join, add bot,\nsettings"];
+  lobby -> order [label="host starts\nseed committed"];
+  order -> playing [label="unique highest roll"];
+  playing -> playing [label="turns"];
+  playing -> finished [label="one seat left"];
+  playing -> capped [label="turn > cap"];
+  finished -> replay; capped -> replay;
+}

@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: Architecture Pages: 1 -->
+<svg width="803pt" height="524pt"
+ viewBox="0.00 0.00 803.00 524.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 506.38)">
+<title>Architecture</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-506.38 785.92,-506.38 785.92,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="384.32" y="-469.9" font-family="Helvetica,sans-Serif" font-size="16.00">Deedline | architecture as built</text>
+<!-- boards -->
+<g id="node1" class="node">
+<title>boards</title>
+<path fill="#edf4fb" stroke="#244366" d="M270.27,-464.6C270.27,-464.6 59.73,-464.6 59.73,-464.6 53.73,-464.6 47.73,-458.6 47.73,-452.6 47.73,-452.6 47.73,-440.6 47.73,-440.6 47.73,-434.6 53.73,-428.6 59.73,-428.6 59.73,-428.6 270.27,-428.6 270.27,-428.6 276.27,-428.6 282.27,-434.6 282.27,-440.6 282.27,-440.6 282.27,-452.6 282.27,-452.6 282.27,-458.6 276.27,-464.6 270.27,-464.6"/>
+<text xml:space="preserve" text-anchor="middle" x="165" y="-448.15" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">Board and rule data</text>
+<text xml:space="preserve" text-anchor="middle" x="165" y="-436.15" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">boards/*.json, rules.ts (classic&#45;2025, variant)</text>
+</g>
+<!-- engine -->
+<g id="node2" class="node">
+<title>engine</title>
+<path fill="#dff0e4" stroke="#244366" d="M241.02,-397.6C241.02,-397.6 88.98,-397.6 88.98,-397.6 82.98,-397.6 76.98,-391.6 76.98,-385.6 76.98,-385.6 76.98,-362.08 76.98,-362.08 76.98,-356.08 82.98,-350.08 88.98,-350.08 88.98,-350.08 241.02,-350.08 241.02,-350.08 247.02,-350.08 253.02,-356.08 253.02,-362.08 253.02,-362.08 253.02,-385.6 253.02,-385.6 253.02,-391.6 247.02,-397.6 241.02,-397.6"/>
+<text xml:space="preserve" text-anchor="middle" x="165" y="-381.39" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">@deedline/engine</text>
+<text xml:space="preserve" text-anchor="middle" x="165" y="-369.39" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">state, continuation stack, ledger,</text>
+<text xml:space="preserve" text-anchor="middle" x="165" y="-357.39" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">legality, projection, journal</text>
+</g>
+<!-- boards&#45;&gt;engine -->
+<g id="edge1" class="edge">
+<title>boards&#45;&gt;engine</title>
+<path fill="none" stroke="#4a6a8b" d="M165,-428.11C165,-421.44 165,-413.61 165,-406.05"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="167.45,-406.52 165,-399.52 162.55,-406.52 167.45,-406.52"/>
+</g>
+<!-- agents -->
+<g id="node4" class="node">
+<title>agents</title>
+<path fill="#edf4fb" stroke="#244366" d="M575.27,-319.08C575.27,-319.08 394.73,-319.08 394.73,-319.08 388.73,-319.08 382.73,-313.08 382.73,-307.08 382.73,-307.08 382.73,-283.56 382.73,-283.56 382.73,-277.56 388.73,-271.56 394.73,-271.56 394.73,-271.56 575.27,-271.56 575.27,-271.56 581.27,-271.56 587.27,-277.56 587.27,-283.56 587.27,-283.56 587.27,-307.08 587.27,-307.08 587.27,-313.08 581.27,-319.08 575.27,-319.08"/>
+<text xml:space="preserve" text-anchor="middle" x="485" y="-302.87" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">@deedline/agents</text>
+<text xml:space="preserve" text-anchor="middle" x="485" y="-290.87" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">heuristic, search, learned value agent,</text>
+<text xml:space="preserve" text-anchor="middle" x="485" y="-278.87" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">negotiation, opponent model</text>
+</g>
+<!-- engine&#45;&gt;agents -->
+<g id="edge2" class="edge">
+<title>engine&#45;&gt;agents</title>
+<path fill="none" stroke="#4a6a8b" d="M253.29,-351.73C292.48,-342.36 338.92,-331.25 379.89,-321.45"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="380.3,-323.88 386.54,-319.86 379.16,-319.11 380.3,-323.88"/>
+</g>
+<!-- server -->
+<g id="node7" class="node">
+<title>server</title>
+<path fill="#edf4fb" stroke="#244366" d="M348.27,-222.06C348.27,-222.06 203.73,-222.06 203.73,-222.06 197.73,-222.06 191.73,-216.06 191.73,-210.06 191.73,-210.06 191.73,-186.54 191.73,-186.54 191.73,-180.54 197.73,-174.54 203.73,-174.54 203.73,-174.54 348.27,-174.54 348.27,-174.54 354.27,-174.54 360.27,-180.54 360.27,-186.54 360.27,-186.54 360.27,-210.06 360.27,-210.06 360.27,-216.06 354.27,-222.06 348.27,-222.06"/>
+<text xml:space="preserve" text-anchor="middle" x="276" y="-205.85" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">@deedline/server</text>
+<text xml:space="preserve" text-anchor="middle" x="276" y="-193.85" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">rooms, seats, timers, bots,</text>
+<text xml:space="preserve" text-anchor="middle" x="276" y="-181.85" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">journal persistence, replay API</text>
+</g>
+<!-- engine&#45;&gt;server -->
+<g id="edge7" class="edge">
+<title>engine&#45;&gt;server</title>
+<path fill="none" stroke="#4a6a8b" d="M224.25,-349.77C237.59,-341.94 250.34,-331.84 259,-319.08 276.69,-293 279.49,-256.35 278.77,-230.47"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="281.22,-230.54 278.47,-223.65 276.33,-230.75 281.22,-230.54"/>
+</g>
+<!-- client -->
+<g id="node9" class="node">
+<title>client</title>
+<path fill="#edf4fb" stroke="#244366" d="M237.39,-134.79C237.39,-134.79 66.61,-134.79 66.61,-134.79 60.61,-134.79 54.61,-128.79 54.61,-122.79 54.61,-122.79 54.61,-99.27 54.61,-99.27 54.61,-93.27 60.61,-87.27 66.61,-87.27 66.61,-87.27 237.39,-87.27 237.39,-87.27 243.39,-87.27 249.39,-93.27 249.39,-99.27 249.39,-99.27 249.39,-122.79 249.39,-122.79 249.39,-128.79 243.39,-134.79 237.39,-134.79"/>
+<text xml:space="preserve" text-anchor="middle" x="152" y="-118.58" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">@deedline/client</text>
+<text xml:space="preserve" text-anchor="middle" x="152" y="-106.58" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">React UI: lobby, board, deal builder,</text>
+<text xml:space="preserve" text-anchor="middle" x="152" y="-94.58" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">debt wizard, replay, pass&#45;and&#45;play</text>
+</g>
+<!-- engine&#45;&gt;client -->
+<g id="edge11" class="edge">
+<title>engine&#45;&gt;client</title>
+<path fill="none" stroke="#4a6a8b" d="M120.62,-349.63C109.58,-341.54 99.15,-331.35 93,-319.08 63.31,-259.86 103.02,-183.39 130.25,-141.94"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="132.13,-143.55 134,-136.37 128.06,-140.82 132.13,-143.55"/>
+<text xml:space="preserve" text-anchor="middle" x="119.72" y="-248.01" font-family="Helvetica,sans-Serif" font-size="9.00">projection types,</text>
+<text xml:space="preserve" text-anchor="middle" x="119.72" y="-238.26" font-family="Helvetica,sans-Serif" font-size="9.00">local play</text>
+</g>
+<!-- verifier -->
+<g id="node10" class="node">
+<title>verifier</title>
+<path fill="#fbeee0" stroke="#244366" d="M466.27,-47.52C466.27,-47.52 273.73,-47.52 273.73,-47.52 267.73,-47.52 261.73,-41.52 261.73,-35.52 261.73,-35.52 261.73,-12 261.73,-12 261.73,-6 267.73,0 273.73,0 273.73,0 466.27,0 466.27,0 472.27,0 478.27,-6 478.27,-12 478.27,-12 478.27,-35.52 478.27,-35.52 478.27,-41.52 472.27,-47.52 466.27,-47.52"/>
+<text xml:space="preserve" text-anchor="middle" x="370" y="-31.31" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">@deedline/verifier</text>
+<text xml:space="preserve" text-anchor="middle" x="370" y="-19.31" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">bundle integrity, replay probes,</text>
+<text xml:space="preserve" text-anchor="middle" x="370" y="-7.31" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">recomputed endpoints, negative controls</text>
+</g>
+<!-- engine&#45;&gt;verifier -->
+<g id="edge15" class="edge">
+<title>engine&#45;&gt;verifier</title>
+<path fill="none" stroke="#4a6a8b" d="M76.7,-363.56C37.47,-354.03 0,-334.84 0,-296.32 0,-296.32 0,-296.32 0,-110.03 0,-57.27 144.68,-37.15 253.09,-29.48"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="253.16,-31.93 259.98,-29.01 252.83,-27.04 253.16,-31.93"/>
+<text xml:space="preserve" text-anchor="middle" x="12.75" y="-194.62" font-family="Helvetica,sans-Serif" font-size="9.00">replay</text>
+</g>
+<!-- oracle -->
+<g id="node3" class="node">
+<title>oracle</title>
+<path fill="#fbeee0" stroke="#244366" d="M756.64,-134.79C756.64,-134.79 635.36,-134.79 635.36,-134.79 629.36,-134.79 623.36,-128.79 623.36,-122.79 623.36,-122.79 623.36,-99.27 623.36,-99.27 623.36,-93.27 629.36,-87.27 635.36,-87.27 635.36,-87.27 756.64,-87.27 756.64,-87.27 762.64,-87.27 768.64,-93.27 768.64,-99.27 768.64,-99.27 768.64,-122.79 768.64,-122.79 768.64,-128.79 762.64,-134.79 756.64,-134.79"/>
+<text xml:space="preserve" text-anchor="middle" x="696" y="-118.58" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">@deedline/oracle</text>
+<text xml:space="preserve" text-anchor="middle" x="696" y="-106.58" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">independent legality and</text>
+<text xml:space="preserve" text-anchor="middle" x="696" y="-94.58" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">event&#45;stream ledger audit</text>
+</g>
+<!-- oracle&#45;&gt;engine -->
+<g id="edge17" class="edge">
+<title>oracle&#45;&gt;engine</title>
+<path fill="none" stroke="#4a6a8b" stroke-dasharray="5,2" d="M677.45,-135.2C652.69,-165.85 610.81,-216.66 601,-222.06 561.34,-243.89 544.59,-227.92 500.25,-237.06 441.6,-249.15 425.12,-248.16 370,-271.56 319.8,-292.87 314.05,-311.23 265,-335.08 256.8,-339.07 248.07,-342.91 239.31,-346.52"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="238.59,-344.17 233.02,-349.07 240.43,-348.72 238.59,-344.17"/>
+<text xml:space="preserve" text-anchor="middle" x="532.12" y="-243.13" font-family="Helvetica,sans-Serif" font-size="9.00">differential tests</text>
+</g>
+<!-- oracle&#45;&gt;verifier -->
+<g id="edge16" class="edge">
+<title>oracle&#45;&gt;verifier</title>
+<path fill="none" stroke="#4a6a8b" d="M623.28,-90.76C618.79,-89.58 614.33,-88.41 610,-87.27 563.15,-74.97 511.13,-61.41 467.53,-50.07"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="468.35,-47.75 460.95,-48.36 467.11,-52.49 468.35,-47.75"/>
+<text xml:space="preserve" text-anchor="middle" x="560.89" y="-63.72" font-family="Helvetica,sans-Serif" font-size="9.00">audit</text>
+</g>
+<!-- arena -->
+<g id="node6" class="node">
+<title>arena</title>
+<path fill="#edf4fb" stroke="#244366" d="M575.77,-222.06C575.77,-222.06 398.23,-222.06 398.23,-222.06 392.23,-222.06 386.23,-216.06 386.23,-210.06 386.23,-210.06 386.23,-186.54 386.23,-186.54 386.23,-180.54 392.23,-174.54 398.23,-174.54 398.23,-174.54 575.77,-174.54 575.77,-174.54 581.77,-174.54 587.77,-180.54 587.77,-186.54 587.77,-186.54 587.77,-210.06 587.77,-210.06 587.77,-216.06 581.77,-222.06 575.77,-222.06"/>
+<text xml:space="preserve" text-anchor="middle" x="487" y="-205.85" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">@deedline/arena</text>
+<text xml:space="preserve" text-anchor="middle" x="487" y="-193.85" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">worker pool, tuning, self&#45;play training,</text>
+<text xml:space="preserve" text-anchor="middle" x="487" y="-181.85" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">campaigns, summaries</text>
+</g>
+<!-- agents&#45;&gt;arena -->
+<g id="edge4" class="edge">
+<title>agents&#45;&gt;arena</title>
+<path fill="none" stroke="#4a6a8b" d="M485.48,-271.32C485.74,-259.15 486.06,-244.04 486.34,-230.8"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="488.78,-230.98 486.48,-223.93 483.88,-230.88 488.78,-230.98"/>
+</g>
+<!-- agents&#45;&gt;server -->
+<g id="edge8" class="edge">
+<title>agents&#45;&gt;server</title>
+<path fill="none" stroke="#4a6a8b" d="M382.44,-271.09C370.47,-266.93 358.65,-262.11 347.75,-256.56 332.87,-248.98 318.16,-238.02 305.97,-227.71"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="307.87,-226.12 300.98,-223.39 304.67,-229.83 307.87,-226.12"/>
+<text xml:space="preserve" text-anchor="middle" x="356.38" y="-243.13" font-family="Helvetica,sans-Serif" font-size="9.00">bots</text>
+</g>
+<!-- nn -->
+<g id="node5" class="node">
+<title>nn</title>
+<path fill="#edf4fb" stroke="#244366" d="M578.27,-391.84C578.27,-391.84 391.73,-391.84 391.73,-391.84 385.73,-391.84 379.73,-385.84 379.73,-379.84 379.73,-379.84 379.73,-367.84 379.73,-367.84 379.73,-361.84 385.73,-355.84 391.73,-355.84 391.73,-355.84 578.27,-355.84 578.27,-355.84 584.27,-355.84 590.27,-361.84 590.27,-367.84 590.27,-367.84 590.27,-379.84 590.27,-379.84 590.27,-385.84 584.27,-391.84 578.27,-391.84"/>
+<text xml:space="preserve" text-anchor="middle" x="485" y="-375.39" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">@deedline/nn</text>
+<text xml:space="preserve" text-anchor="middle" x="485" y="-363.39" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">MLP, Adam, content&#45;addressed models</text>
+</g>
+<!-- nn&#45;&gt;agents -->
+<g id="edge3" class="edge">
+<title>nn&#45;&gt;agents</title>
+<path fill="none" stroke="#4a6a8b" d="M485,-355.48C485,-347.31 485,-337.3 485,-327.86"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="487.45,-327.93 485,-320.93 482.55,-327.93 487.45,-327.93"/>
+</g>
+<!-- models -->
+<g id="node11" class="node">
+<title>models</title>
+<polygon fill="#edf4fb" stroke="#244366" points="590.89,-129.03 471.11,-129.03 471.11,-93.03 596.89,-93.03 596.89,-123.03 590.89,-129.03"/>
+<polyline fill="none" stroke="#244366" points="590.89,-129.03 590.89,-123.03"/>
+<polyline fill="none" stroke="#244366" points="596.89,-123.03 590.89,-123.03"/>
+<text xml:space="preserve" text-anchor="middle" x="534" y="-112.58" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">models/*.model.json</text>
+<text xml:space="preserve" text-anchor="middle" x="534" y="-100.58" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">(trained from scratch)</text>
+</g>
+<!-- arena&#45;&gt;models -->
+<g id="edge5" class="edge">
+<title>arena&#45;&gt;models</title>
+<path fill="none" stroke="#4a6a8b" d="M499.6,-174.45C506.02,-162.79 513.84,-148.61 520.4,-136.7"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="522.54,-137.9 523.77,-130.59 518.25,-135.53 522.54,-137.9"/>
+<text xml:space="preserve" text-anchor="middle" x="520.91" y="-150.99" font-family="Helvetica,sans-Serif" font-size="9.00">train</text>
+</g>
+<!-- evidence -->
+<g id="node12" class="node">
+<title>evidence</title>
+<polygon fill="#edf4fb" stroke="#244366" points="444.89,-129.03 441.89,-133.03 420.89,-133.03 417.89,-129.03 295.11,-129.03 295.11,-93.03 444.89,-93.03 444.89,-129.03"/>
+<text xml:space="preserve" text-anchor="middle" x="370" y="-112.58" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">evidence/&lt;RUN_ID&gt;</text>
+<text xml:space="preserve" text-anchor="middle" x="370" y="-100.58" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">raw records and manifests</text>
+</g>
+<!-- arena&#45;&gt;evidence -->
+<g id="edge13" class="edge">
+<title>arena&#45;&gt;evidence</title>
+<path fill="none" stroke="#4a6a8b" d="M455.34,-174.22C438.25,-161.77 417.26,-146.48 400.38,-134.17"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="402.21,-132.48 395.11,-130.33 399.33,-136.44 402.21,-132.48"/>
+<text xml:space="preserve" text-anchor="middle" x="452.26" y="-150.99" font-family="Helvetica,sans-Serif" font-size="9.00">campaign</text>
+</g>
+<!-- server&#45;&gt;client -->
+<g id="edge12" class="edge">
+<title>server&#45;&gt;client</title>
+<path fill="none" stroke="#4a6a8b" d="M235.66,-169.56C221.75,-159.99 206.17,-149.28 192.26,-139.72"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="234.04,-171.42 241.2,-173.37 236.82,-167.38 234.04,-171.42"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="193.99,-137.93 186.83,-135.98 191.21,-141.97 193.99,-137.93"/>
+<text xml:space="preserve" text-anchor="middle" x="240.97" y="-150.99" font-family="Helvetica,sans-Serif" font-size="9.00">WebSocket</text>
+</g>
+<!-- protocol -->
+<g id="node8" class="node">
+<title>protocol</title>
+<path fill="#edf4fb" stroke="#244366" d="M234.39,-313.32C234.39,-313.32 117.61,-313.32 117.61,-313.32 111.61,-313.32 105.61,-307.32 105.61,-301.32 105.61,-301.32 105.61,-289.32 105.61,-289.32 105.61,-283.32 111.61,-277.32 117.61,-277.32 117.61,-277.32 234.39,-277.32 234.39,-277.32 240.39,-277.32 246.39,-283.32 246.39,-289.32 246.39,-289.32 246.39,-301.32 246.39,-301.32 246.39,-307.32 240.39,-313.32 234.39,-313.32"/>
+<text xml:space="preserve" text-anchor="middle" x="176" y="-296.87" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">@deedline/protocol</text>
+<text xml:space="preserve" text-anchor="middle" x="176" y="-284.87" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#172a40">validated wire messages</text>
+</g>
+<!-- protocol&#45;&gt;server -->
+<g id="edge9" class="edge">
+<title>protocol&#45;&gt;server</title>
+<path fill="none" stroke="#4a6a8b" d="M194.34,-276.89C208.7,-263.24 228.99,-243.97 245.74,-228.05"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="247.26,-229.99 250.64,-223.39 243.88,-226.44 247.26,-229.99"/>
+</g>
+<!-- protocol&#45;&gt;client -->
+<g id="edge10" class="edge">
+<title>protocol&#45;&gt;client</title>
+<path fill="none" stroke="#4a6a8b" d="M173.7,-276.84C169.65,-246.11 161.21,-181.99 156.13,-143.41"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="158.58,-143.24 155.24,-136.62 153.72,-143.88 158.58,-143.24"/>
+</g>
+<!-- models&#45;&gt;agents -->
+<g id="edge6" class="edge">
+<title>models&#45;&gt;agents</title>
+<path fill="none" stroke="#4a6a8b" stroke-dasharray="5,2" d="M561.41,-129.28C576.13,-140.24 592.88,-155.87 601,-174.54 609.42,-193.91 611.25,-203.6 601,-222.06 590.28,-241.37 572.02,-256.19 553.13,-267.23"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="552.38,-264.84 547.47,-270.39 554.77,-269.11 552.38,-264.84"/>
+<text xml:space="preserve" text-anchor="middle" x="627.89" y="-194.62" font-family="Helvetica,sans-Serif" font-size="9.00">load by id</text>
+</g>
+<!-- evidence&#45;&gt;verifier -->
+<g id="edge14" class="edge">
+<title>evidence&#45;&gt;verifier</title>
+<path fill="none" stroke="#4a6a8b" d="M370,-92.77C370,-82.26 370,-68.5 370,-56.11"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="372.45,-56.32 370,-49.32 367.55,-56.32 372.45,-56.32"/>
+</g>
+</g>
+</svg>

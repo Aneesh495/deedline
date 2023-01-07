@@ -1,0 +1,33 @@
+name: full-campaign
+
+# Resource-heavy: the frozen evaluation plan (about 11,000 games), stress and
+# verification. Manual only; runs on a larger runner and keeps raw artifacts.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: New evidence run id
+        required: true
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium-headless-shell
+      - run: make acceptance RUN_ID=${{ inputs.run_id }} PROFILE=full
+      - run: make verify EVIDENCE=evidence/${{ inputs.run_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-${{ inputs.run_id }}
+          path: evidence/${{ inputs.run_id }}
+          retention-days: 90

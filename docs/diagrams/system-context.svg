@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: SystemContext Pages: 1 -->
+<svg width="1142pt" height="341pt"
+ viewBox="0.00 0.00 1142.00 341.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 323.41)">
+<title>SystemContext</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-323.41 1124.9,-323.41 1124.9,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="553.81" y="-286.93" font-family="Helvetica,sans-Serif" font-size="16.00">System context</text>
+<!-- player -->
+<g id="node1" class="node">
+<title>player</title>
+<ellipse fill="#fff6df" stroke="#244366" cx="106.77" cy="-88" rx="78.14" ry="22.63"/>
+<text xml:space="preserve" text-anchor="middle" x="106.77" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">Players in browsers</text>
+<text xml:space="preserve" text-anchor="middle" x="106.77" y="-77.55" font-family="Helvetica,sans-Serif" font-size="11.00">(desktop or phone)</text>
+</g>
+<!-- server -->
+<g id="node4" class="node">
+<title>server</title>
+<path fill="#dff0e4" stroke="#244366" d="M536.08,-71C536.08,-71 438.33,-71 438.33,-71 432.33,-71 426.33,-65 426.33,-59 426.33,-59 426.33,-47 426.33,-47 426.33,-41 432.33,-35 438.33,-35 438.33,-35 536.08,-35 536.08,-35 542.08,-35 548.08,-41 548.08,-47 548.08,-47 548.08,-59 548.08,-59 548.08,-65 542.08,-71 536.08,-71"/>
+<text xml:space="preserve" text-anchor="middle" x="487.21" y="-54.55" font-family="Helvetica,sans-Serif" font-size="11.00">Deedline room server</text>
+<text xml:space="preserve" text-anchor="middle" x="487.21" y="-42.55" font-family="Helvetica,sans-Serif" font-size="11.00">(one Node.js process)</text>
+</g>
+<!-- player&#45;&gt;server -->
+<g id="edge1" class="edge">
+<title>player&#45;&gt;server</title>
+<path fill="none" stroke="#4a6a8b" d="M181.64,-81.17C249.04,-74.93 348.03,-65.78 414.69,-59.61"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="414.78,-63.12 424.42,-58.71 414.14,-56.15 414.78,-63.12"/>
+<text xml:space="preserve" text-anchor="middle" x="291.42" y="-76.88" font-family="Helvetica,sans-Serif" font-size="9.00">HTTPS REST + WebSocket</text>
+</g>
+<!-- spectator -->
+<g id="node2" class="node">
+<title>spectator</title>
+<ellipse fill="#fff6df" stroke="#244366" cx="106.77" cy="-18" rx="40.74" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="106.77" y="-13.55" font-family="Helvetica,sans-Serif" font-size="11.00">Spectators</text>
+</g>
+<!-- spectator&#45;&gt;server -->
+<g id="edge2" class="edge">
+<title>spectator&#45;&gt;server</title>
+<path fill="none" stroke="#4a6a8b" d="M147.2,-21.65C210.44,-27.5 335.48,-39.06 414.75,-46.39"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="414.31,-49.87 424.59,-47.3 414.96,-42.9 414.31,-49.87"/>
+<text xml:space="preserve" text-anchor="middle" x="291.42" y="-40.86" font-family="Helvetica,sans-Serif" font-size="9.00">read&#45;only token</text>
+</g>
+<!-- local -->
+<g id="node3" class="node">
+<title>local</title>
+<ellipse fill="#fff6df" stroke="#244366" cx="106.77" cy="-162" rx="106.77" ry="22.63"/>
+<text xml:space="preserve" text-anchor="middle" x="106.77" y="-163.55" font-family="Helvetica,sans-Serif" font-size="11.00">Pass&#45;and&#45;play device</text>
+<text xml:space="preserve" text-anchor="middle" x="106.77" y="-151.55" font-family="Helvetica,sans-Serif" font-size="11.00">(engine runs in the browser)</text>
+</g>
+<!-- local&#45;&gt;local -->
+<g id="edge7" class="edge">
+<title>local&#45;&gt;local</title>
+<path fill="none" stroke="#4a6a8b" d="M75.37,-184.02C66.19,-198.98 76.66,-213.63 106.77,-213.63 129.36,-213.63 140.89,-205.39 141.38,-194.96"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="144.77,-194.09 138.61,-185.47 138.05,-196.05 144.77,-194.09"/>
+<text xml:space="preserve" text-anchor="middle" x="106.77" y="-214.83" font-family="Helvetica,sans-Serif" font-size="9.00">no network</text>
+</g>
+<!-- disk -->
+<g id="node5" class="node">
+<title>disk</title>
+<path fill="#edf4fb" stroke="#244366" d="M878.49,-71C878.49,-73.21 846.5,-75 807.12,-75 767.73,-75 735.74,-73.21 735.74,-71 735.74,-71 735.74,-35 735.74,-35 735.74,-32.79 767.73,-31 807.12,-31 846.5,-31 878.49,-32.79 878.49,-35 878.49,-35 878.49,-71 878.49,-71"/>
+<path fill="none" stroke="#244366" d="M878.49,-71C878.49,-68.79 846.5,-67 807.12,-67 767.73,-67 735.74,-68.79 735.74,-71"/>
+<text xml:space="preserve" text-anchor="middle" x="807.12" y="-54.55" font-family="Helvetica,sans-Serif" font-size="11.00">Local data directory</text>
+<text xml:space="preserve" text-anchor="middle" x="807.12" y="-42.55" font-family="Helvetica,sans-Serif" font-size="11.00">rooms/&lt;id&gt;/journal.jsonl ...</text>
+</g>
+<!-- server&#45;&gt;disk -->
+<g id="edge3" class="edge">
+<title>server&#45;&gt;disk</title>
+<path fill="none" stroke="#4a6a8b" d="M548.38,-53C598.04,-53 669.01,-53 723.91,-53"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="723.86,-56.5 733.86,-53 723.86,-49.5 723.86,-56.5"/>
+<text xml:space="preserve" text-anchor="middle" x="669.49" y="-63.95" font-family="Helvetica,sans-Serif" font-size="9.00">append&#45;only journal,</text>
+<text xml:space="preserve" text-anchor="middle" x="669.49" y="-54.2" font-family="Helvetica,sans-Serif" font-size="9.00">snapshots</text>
+</g>
+<!-- researcher -->
+<g id="node6" class="node">
+<title>researcher</title>
+<ellipse fill="#fff6df" stroke="#244366" cx="487.21" cy="-259" rx="117.91" ry="22.63"/>
+<text xml:space="preserve" text-anchor="middle" x="487.21" y="-260.55" font-family="Helvetica,sans-Serif" font-size="11.00">Researcher running</text>
+<text xml:space="preserve" text-anchor="middle" x="487.21" y="-248.55" font-family="Helvetica,sans-Serif" font-size="11.00">make train / arena / acceptance</text>
+</g>
+<!-- arena -->
+<g id="node7" class="node">
+<title>arena</title>
+<path fill="#edf4fb" stroke="#244366" d="M868.37,-277C868.37,-277 745.87,-277 745.87,-277 739.87,-277 733.87,-271 733.87,-265 733.87,-265 733.87,-253 733.87,-253 733.87,-247 739.87,-241 745.87,-241 745.87,-241 868.37,-241 868.37,-241 874.37,-241 880.37,-247 880.37,-253 880.37,-253 880.37,-265 880.37,-265 880.37,-271 874.37,-277 868.37,-277"/>
+<text xml:space="preserve" text-anchor="middle" x="807.12" y="-260.55" font-family="Helvetica,sans-Serif" font-size="11.00">Headless arena and trainer</text>
+<text xml:space="preserve" text-anchor="middle" x="807.12" y="-248.55" font-family="Helvetica,sans-Serif" font-size="11.00">(worker threads)</text>
+</g>
+<!-- researcher&#45;&gt;arena -->
+<g id="edge4" class="edge">
+<title>researcher&#45;&gt;arena</title>
+<path fill="none" stroke="#4a6a8b" d="M605.23,-259C644.05,-259 686.46,-259 722.27,-259"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="722.14,-262.5 732.14,-259 722.14,-255.5 722.14,-262.5"/>
+</g>
+<!-- github -->
+<g id="node8" class="node">
+<title>github</title>
+<polygon fill="#edf4fb" stroke="#244366" points="1107.62,-277 1001.62,-277 1001.62,-273 997.62,-273 997.62,-269 1001.62,-269 1001.62,-249 997.62,-249 997.62,-245 1001.62,-245 1001.62,-241 1107.62,-241 1107.62,-277"/>
+<polyline fill="none" stroke="#244366" points="1001.62,-273 1005.62,-273 1005.62,-269 1001.62,-269"/>
+<polyline fill="none" stroke="#244366" points="1001.62,-249 1005.62,-249 1005.62,-245 1001.62,-245"/>
+<text xml:space="preserve" text-anchor="middle" x="1054.62" y="-260.55" font-family="Helvetica,sans-Serif" font-size="11.00">GitHub repository</text>
+<text xml:space="preserve" text-anchor="middle" x="1054.62" y="-248.55" font-family="Helvetica,sans-Serif" font-size="11.00">and release assets</text>
+</g>
+<!-- arena&#45;&gt;github -->
+<g id="edge5" class="edge">
+<title>arena&#45;&gt;github</title>
+<path fill="none" stroke="#4a6a8b" d="M880.78,-259C915.43,-259 956.52,-259 989.93,-259"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="989.9,-262.5 999.9,-259 989.9,-255.5 989.9,-262.5"/>
+<text xml:space="preserve" text-anchor="middle" x="940.99" y="-269.95" font-family="Helvetica,sans-Serif" font-size="9.00">models, plans,</text>
+<text xml:space="preserve" text-anchor="middle" x="940.99" y="-260.2" font-family="Helvetica,sans-Serif" font-size="9.00">evidence summary</text>
+</g>
+<!-- rules -->
+<g id="node9" class="node">
+<title>rules</title>
+<polygon fill="#edf4fb" stroke="#244366" points="177.02,-277 30.52,-277 30.52,-241 183.02,-241 183.02,-271 177.02,-277"/>
+<polyline fill="none" stroke="#244366" points="177.02,-277 177.02,-271"/>
+<polyline fill="none" stroke="#244366" points="183.02,-271 177.02,-271"/>
+<text xml:space="preserve" text-anchor="middle" x="106.77" y="-260.55" font-family="Helvetica,sans-Serif" font-size="11.00">Pinned rules PDF</text>
+<text xml:space="preserve" text-anchor="middle" x="106.77" y="-248.55" font-family="Helvetica,sans-Serif" font-size="11.00">(hash only, not redistributed)</text>
+</g>
+<!-- rules&#45;&gt;researcher -->
+<g id="edge6" class="edge">
+<title>rules&#45;&gt;researcher</title>
+<path fill="none" stroke="#4a6a8b" stroke-dasharray="5,2" d="M183.45,-259C233.19,-259 299.55,-259 357.46,-259"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="357.41,-262.5 367.41,-259 357.41,-255.5 357.41,-262.5"/>
+<text xml:space="preserve" text-anchor="middle" x="291.42" y="-260.2" font-family="Helvetica,sans-Serif" font-size="9.00">feature matrix</text>
+</g>
+</g>
+</svg>

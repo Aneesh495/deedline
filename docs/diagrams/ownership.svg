@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: Ownership Pages: 1 -->
+<svg width="2431pt" height="211pt"
+ viewBox="0.00 0.00 2431.00 211.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 193.78)">
+<title>Ownership</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-193.78 2414.03,-193.78 2414.03,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="1198.38" y="-157.3" font-family="Helvetica,sans-Serif" font-size="16.00">Who owns which state</text>
+<!-- canonical -->
+<g id="node1" class="node">
+<title>canonical</title>
+<path fill="#dff0e4" stroke="#244366" d="M12,-88.5C12,-88.5 886.5,-88.5 886.5,-88.5 892.5,-88.5 898.5,-94.5 898.5,-100.5 898.5,-100.5 898.5,-112.5 898.5,-112.5 898.5,-118.5 892.5,-124.5 886.5,-124.5 886.5,-124.5 12,-124.5 12,-124.5 6,-124.5 0,-118.5 0,-112.5 0,-112.5 0,-100.5 0,-100.5 0,-94.5 6,-88.5 12,-88.5"/>
+<text xml:space="preserve" text-anchor="middle" x="94.25" y="-103" font-family="Helvetica,sans-Serif" font-size="10.00">GameState (Room owns the only copy)</text>
+<polyline fill="none" stroke="#244366" points="188.5,-89.25 188.5,-124.5"/>
+<text xml:space="preserve" text-anchor="middle" x="257.25" y="-103" font-family="Helvetica,sans-Serif" font-size="10.00">rng: private generator words</text>
+<polyline fill="none" stroke="#244366" points="326,-89.25 326,-124.5"/>
+<text xml:space="preserve" text-anchor="middle" x="398.5" y="-103" font-family="Helvetica,sans-Serif" font-size="10.00">decks: queue + unseen count</text>
+<polyline fill="none" stroke="#244366" points="471,-89.25 471,-124.5"/>
+<text xml:space="preserve" text-anchor="middle" x="552.5" y="-103" font-family="Helvetica,sans-Serif" font-size="10.00">players, props, bank ledger, stock</text>
+<polyline fill="none" stroke="#244366" points="634,-89.25 634,-124.5"/>
+<text xml:space="preserve" text-anchor="middle" x="699.75" y="-103" font-family="Helvetica,sans-Serif" font-size="10.00">stack: continuation frames</text>
+<polyline fill="none" stroke="#244366" points="765.5,-89.25 765.5,-124.5"/>
+<text xml:space="preserve" text-anchor="middle" x="832" y="-103" font-family="Helvetica,sans-Serif" font-size="10.00">offers: all open trade offers</text>
+</g>
+<!-- journal -->
+<g id="node2" class="node">
+<title>journal</title>
+<path fill="#edf4fb" stroke="#244366" d="M1053.88,-115.5C1053.88,-115.5 1696.88,-115.5 1696.88,-115.5 1702.88,-115.5 1708.88,-121.5 1708.88,-127.5 1708.88,-127.5 1708.88,-139.5 1708.88,-139.5 1708.88,-145.5 1702.88,-151.5 1696.88,-151.5 1696.88,-151.5 1053.88,-151.5 1053.88,-151.5 1047.88,-151.5 1041.88,-145.5 1041.88,-139.5 1041.88,-139.5 1041.88,-127.5 1041.88,-127.5 1041.88,-121.5 1047.88,-115.5 1053.88,-115.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1103.12" y="-130" font-family="Helvetica,sans-Serif" font-size="10.00">Journal (Room appends)</text>
+<polyline fill="none" stroke="#244366" points="1164.38,-116.25 1164.38,-151.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1269.5" y="-130" font-family="Helvetica,sans-Serif" font-size="10.00">header: rules, board hash, seed commitment</text>
+<polyline fill="none" stroke="#244366" points="1374.62,-116.25 1374.62,-151.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1460.25" y="-130" font-family="Helvetica,sans-Serif" font-size="10.00">entries: (n, seat, action, state hash)</text>
+<polyline fill="none" stroke="#244366" points="1545.88,-116.25 1545.88,-151.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1627.38" y="-130" font-family="Helvetica,sans-Serif" font-size="10.00">reveal: seed + salt after the game</text>
+</g>
+<!-- canonical&#45;&gt;journal -->
+<g id="edge1" class="edge">
+<title>canonical&#45;&gt;journal</title>
+<path fill="none" stroke="#4a6a8b" d="M898.78,-119.6C942.89,-120.89 987.17,-122.19 1030,-123.44"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="1029.84,-126.94 1039.94,-123.73 1030.04,-119.94 1029.84,-126.94"/>
+<text xml:space="preserve" text-anchor="middle" x="957.75" y="-123.62" font-family="Helvetica,sans-Serif" font-size="9.00">apply() then append</text>
+</g>
+<!-- obs -->
+<g id="node3" class="node">
+<title>obs</title>
+<path fill="#edf4fb" stroke="#244366" d="M1029,-55.5C1029,-55.5 1721.75,-55.5 1721.75,-55.5 1727.75,-55.5 1733.75,-61.5 1733.75,-67.5 1733.75,-67.5 1733.75,-79.5 1733.75,-79.5 1733.75,-85.5 1727.75,-91.5 1721.75,-91.5 1721.75,-91.5 1029,-91.5 1029,-91.5 1023,-91.5 1017,-85.5 1017,-79.5 1017,-79.5 1017,-67.5 1017,-67.5 1017,-61.5 1023,-55.5 1029,-55.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1120.62" y="-70" font-family="Helvetica,sans-Serif" font-size="10.00">Observation per seat (derived, never stored)</text>
+<polyline fill="none" stroke="#244366" points="1224.25,-56.25 1224.25,-91.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1303.5" y="-70" font-family="Helvetica,sans-Serif" font-size="10.00">cash, deeds, buildings, positions</text>
+<polyline fill="none" stroke="#244366" points="1382.75,-56.25 1382.75,-91.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1458.62" y="-70" font-family="Helvetica,sans-Serif" font-size="10.00">deck sizes, known returned tail</text>
+<polyline fill="none" stroke="#244366" points="1534.5,-56.25 1534.5,-91.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1575.88" y="-70" font-family="Helvetica,sans-Serif" font-size="10.00">own offers only</text>
+<polyline fill="none" stroke="#244366" points="1617.25,-56.25 1617.25,-91.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1675.5" y="-70" font-family="Helvetica,sans-Serif" font-size="10.00">sealed shortage claims</text>
+</g>
+<!-- canonical&#45;&gt;obs -->
+<g id="edge2" class="edge">
+<title>canonical&#45;&gt;obs</title>
+<path fill="none" stroke="#4a6a8b" d="M898.78,-90.48C934.46,-89.21 970.26,-87.93 1005.31,-86.68"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="1005.28,-90.18 1015.15,-86.33 1005.03,-83.19 1005.28,-90.18"/>
+<text xml:space="preserve" text-anchor="middle" x="957.75" y="-90.71" font-family="Helvetica,sans-Serif" font-size="9.00">observe(state, seat)</text>
+</g>
+<!-- journal&#45;&gt;canonical -->
+<g id="edge6" class="edge">
+<title>journal&#45;&gt;canonical</title>
+<path fill="none" stroke="#4a6a8b" stroke-dasharray="5,2" d="M1151.71,-115.02C1101.51,-111.59 1048.46,-108.52 999,-106.75 969.96,-105.71 940.05,-104.91 909.88,-104.32"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="910.34,-100.83 900.27,-104.14 910.21,-107.83 910.34,-100.83"/>
+<text xml:space="preserve" text-anchor="middle" x="957.75" y="-107.95" font-family="Helvetica,sans-Serif" font-size="9.00">replay / restore</text>
+</g>
+<!-- client -->
+<g id="node4" class="node">
+<title>client</title>
+<path fill="#edf4fb" stroke="#244366" d="M1880.25,-110.5C1880.25,-110.5 2345.5,-110.5 2345.5,-110.5 2351.5,-110.5 2357.5,-116.5 2357.5,-122.5 2357.5,-122.5 2357.5,-134.5 2357.5,-134.5 2357.5,-140.5 2351.5,-146.5 2345.5,-146.5 2345.5,-146.5 1880.25,-146.5 1880.25,-146.5 1874.25,-146.5 1868.25,-140.5 1868.25,-134.5 1868.25,-134.5 1868.25,-122.5 1868.25,-122.5 1868.25,-116.5 1874.25,-110.5 1880.25,-110.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1935.5" y="-125" font-family="Helvetica,sans-Serif" font-size="10.00">Client view (browser owns)</text>
+<polyline fill="none" stroke="#244366" points="2002.75,-111.25 2002.75,-146.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2075.62" y="-125" font-family="Helvetica,sans-Serif" font-size="10.00">latest Observation + LegalSet</text>
+<polyline fill="none" stroke="#244366" points="2148.5,-111.25 2148.5,-146.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2199.25" y="-125" font-family="Helvetica,sans-Serif" font-size="10.00">event log (bounded)</text>
+<polyline fill="none" stroke="#244366" points="2250,-111.25 2250,-146.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2303.75" y="-125" font-family="Helvetica,sans-Serif" font-size="10.00">token in localStorage</text>
+</g>
+<!-- obs&#45;&gt;client -->
+<g id="edge3" class="edge">
+<title>obs&#45;&gt;client</title>
+<path fill="none" stroke="#4a6a8b" d="M1623.59,-91.99C1698.65,-97.6 1781.25,-103.78 1856.82,-109.43"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="1856.18,-112.89 1866.41,-110.14 1856.7,-105.91 1856.18,-112.89"/>
+<text xml:space="preserve" text-anchor="middle" x="1781.38" y="-107.13" font-family="Helvetica,sans-Serif" font-size="9.00">state message</text>
+</g>
+<!-- agent -->
+<g id="node5" class="node">
+<title>agent</title>
+<path fill="#edf4fb" stroke="#244366" d="M1905.88,-55.5C1905.88,-55.5 2319.88,-55.5 2319.88,-55.5 2325.88,-55.5 2331.88,-61.5 2331.88,-67.5 2331.88,-67.5 2331.88,-79.5 2331.88,-79.5 2331.88,-85.5 2325.88,-91.5 2319.88,-91.5 2319.88,-91.5 1905.88,-91.5 1905.88,-91.5 1899.88,-91.5 1893.88,-85.5 1893.88,-79.5 1893.88,-79.5 1893.88,-67.5 1893.88,-67.5 1893.88,-61.5 1899.88,-55.5 1905.88,-55.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1958.12" y="-70" font-family="Helvetica,sans-Serif" font-size="10.00">Agent memory (bot owns)</text>
+<polyline fill="none" stroke="#244366" points="2022.38,-56.25 2022.38,-91.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2106.5" y="-70" font-family="Helvetica,sans-Serif" font-size="10.00">opponent model from public events</text>
+<polyline fill="none" stroke="#244366" points="2190.62,-56.25 2190.62,-91.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2261.25" y="-70" font-family="Helvetica,sans-Serif" font-size="10.00">deal memory (refused offers)</text>
+</g>
+<!-- obs&#45;&gt;agent -->
+<g id="edge4" class="edge">
+<title>obs&#45;&gt;agent</title>
+<path fill="none" stroke="#4a6a8b" d="M1734.16,-73.5C1784.49,-73.5 1835.08,-73.5 1882.13,-73.5"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="1881.86,-77 1891.86,-73.5 1881.86,-70 1881.86,-77"/>
+<text xml:space="preserve" text-anchor="middle" x="1781.38" y="-74.7" font-family="Helvetica,sans-Serif" font-size="9.00">act(obs, legal)</text>
+</g>
+<!-- det -->
+<g id="node6" class="node">
+<title>det</title>
+<path fill="#edf4fb" stroke="#244366" d="M1841,-0.5C1841,-0.5 2384.75,-0.5 2384.75,-0.5 2390.75,-0.5 2396.75,-6.5 2396.75,-12.5 2396.75,-12.5 2396.75,-24.5 2396.75,-24.5 2396.75,-30.5 2390.75,-36.5 2384.75,-36.5 2384.75,-36.5 1841,-36.5 1841,-36.5 1835,-36.5 1829,-30.5 1829,-24.5 1829,-24.5 1829,-12.5 1829,-12.5 1829,-6.5 1835,-0.5 1841,-0.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1942" y="-15" font-family="Helvetica,sans-Serif" font-size="10.00">Determinized sample (search owns, throwaway)</text>
+<polyline fill="none" stroke="#244366" points="2055,-1.25 2055,-36.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2180" y="-15" font-family="Helvetica,sans-Serif" font-size="10.00">unseen cards shuffled from the agent&#39;s own generator</text>
+<polyline fill="none" stroke="#244366" points="2305,-1.25 2305,-36.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2350.88" y="-15" font-family="Helvetica,sans-Serif" font-size="10.00">fresh dice stream</text>
+</g>
+<!-- obs&#45;&gt;det -->
+<g id="edge5" class="edge">
+<title>obs&#45;&gt;det</title>
+<path fill="none" stroke="#4a6a8b" d="M1623.59,-55.01C1697.41,-49.49 1778.51,-43.43 1853.05,-37.85"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="1853.26,-41.35 1862.97,-37.11 1852.74,-34.37 1853.26,-41.35"/>
+<text xml:space="preserve" text-anchor="middle" x="1781.38" y="-46.38" font-family="Helvetica,sans-Serif" font-size="9.00">determinize()</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: Testing Pages: 1 -->
+<svg width="267pt" height="590pt"
+ viewBox="0.00 0.00 267.00 590.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 572.78)">
+<title>Testing</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-572.78 250.03,-572.78 250.03,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-536.3" font-family="Helvetica,sans-Serif" font-size="16.00">Test and verification layers</text>
+<!-- unit -->
+<g id="node1" class="node">
+<title>unit</title>
+<path fill="#edf4fb" stroke="#244366" d="M193.38,-531C193.38,-531 39.37,-531 39.37,-531 33.37,-531 27.38,-525 27.38,-519 27.38,-519 27.38,-501.25 27.38,-501.25 27.38,-495.25 33.38,-489.25 39.38,-489.25 39.38,-489.25 193.38,-489.25 193.38,-489.25 199.38,-489.25 205.38,-495.25 205.38,-501.25 205.38,-501.25 205.38,-519 205.38,-519 205.38,-525 199.38,-531 193.38,-531"/>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-517.5" font-family="Helvetica,sans-Serif" font-size="10.00">rule tests with loaded dice</text>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-506.25" font-family="Helvetica,sans-Serif" font-size="10.00">movement, jail, cards, rent, auctions,</text>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-495" font-family="Helvetica,sans-Serif" font-size="10.00">buildings, trades, bankruptcy</text>
+</g>
+<!-- prop -->
+<g id="node2" class="node">
+<title>prop</title>
+<path fill="#edf4fb" stroke="#244366" d="M220.75,-466.25C220.75,-466.25 12,-466.25 12,-466.25 6,-466.25 0,-460.25 0,-454.25 0,-454.25 0,-436.5 0,-436.5 0,-430.5 6,-424.5 12,-424.5 12,-424.5 220.75,-424.5 220.75,-424.5 226.75,-424.5 232.75,-430.5 232.75,-436.5 232.75,-436.5 232.75,-454.25 232.75,-454.25 232.75,-460.25 226.75,-466.25 220.75,-466.25"/>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-452.75" font-family="Helvetica,sans-Serif" font-size="10.00">property and random play:</text>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-441.5" font-family="Helvetica,sans-Serif" font-size="10.00">invariants after every command,</text>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-430.25" font-family="Helvetica,sans-Serif" font-size="10.00">hidden&#45;future invariance, SHA&#45;256 vs node:crypto</text>
+</g>
+<!-- unit&#45;&gt;prop -->
+<g id="edge1" class="edge">
+<title>unit&#45;&gt;prop</title>
+<path fill="none" stroke="#4a6a8b" d="M116.38,-488.93C116.38,-481.76 116.38,-473.7 116.38,-466.54"/>
+</g>
+<!-- diff -->
+<g id="node3" class="node">
+<title>diff</title>
+<path fill="#fbeee0" stroke="#244366" d="M206.5,-401.5C206.5,-401.5 26.25,-401.5 26.25,-401.5 20.25,-401.5 14.25,-395.5 14.25,-389.5 14.25,-389.5 14.25,-371.75 14.25,-371.75 14.25,-365.75 20.25,-359.75 26.25,-359.75 26.25,-359.75 206.5,-359.75 206.5,-359.75 212.5,-359.75 218.5,-365.75 218.5,-371.75 218.5,-371.75 218.5,-389.5 218.5,-389.5 218.5,-395.5 212.5,-401.5 206.5,-401.5"/>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-388" font-family="Helvetica,sans-Serif" font-size="10.00">differential: engine vs independent oracle</text>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-376.75" font-family="Helvetica,sans-Serif" font-size="10.00">(&gt;100k legality checks, rent recomputation,</text>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-365.5" font-family="Helvetica,sans-Serif" font-size="10.00">event&#45;stream ledger reconstruction)</text>
+</g>
+<!-- prop&#45;&gt;diff -->
+<g id="edge2" class="edge">
+<title>prop&#45;&gt;diff</title>
+<path fill="none" stroke="#4a6a8b" d="M116.38,-424.18C116.38,-417.01 116.38,-408.95 116.38,-401.79"/>
+</g>
+<!-- learn -->
+<g id="node4" class="node">
+<title>learn</title>
+<path fill="#edf4fb" stroke="#244366" d="M199.38,-336.75C199.38,-336.75 33.37,-336.75 33.37,-336.75 27.37,-336.75 21.38,-330.75 21.38,-324.75 21.38,-324.75 21.38,-312.75 21.38,-312.75 21.38,-306.75 27.38,-300.75 33.38,-300.75 33.38,-300.75 199.38,-300.75 199.38,-300.75 205.38,-300.75 211.38,-306.75 211.38,-312.75 211.38,-312.75 211.38,-324.75 211.38,-324.75 211.38,-330.75 205.38,-336.75 199.38,-336.75"/>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-320.5" font-family="Helvetica,sans-Serif" font-size="10.00">learning: finite&#45;difference gradients,</text>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-309.25" font-family="Helvetica,sans-Serif" font-size="10.00">exact training resume, model id integrity</text>
+</g>
+<!-- diff&#45;&gt;learn -->
+<g id="edge3" class="edge">
+<title>diff&#45;&gt;learn</title>
+<path fill="none" stroke="#4a6a8b" d="M116.38,-359.35C116.38,-352.16 116.38,-344.14 116.38,-337.2"/>
+</g>
+<!-- server -->
+<g id="node5" class="node">
+<title>server</title>
+<path fill="#edf4fb" stroke="#244366" d="M211.38,-277.75C211.38,-277.75 21.38,-277.75 21.38,-277.75 15.38,-277.75 9.38,-271.75 9.38,-265.75 9.38,-265.75 9.38,-248 9.38,-248 9.38,-242 15.38,-236 21.38,-236 21.38,-236 211.38,-236 211.38,-236 217.38,-236 223.38,-242 223.38,-248 223.38,-248 223.38,-265.75 223.38,-265.75 223.38,-271.75 217.38,-277.75 211.38,-277.75"/>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-264.25" font-family="Helvetica,sans-Serif" font-size="10.00">server integration over real sockets:</text>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-253" font-family="Helvetica,sans-Serif" font-size="10.00">invite&#45;only, reconnect drops, duplicates,</text>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-241.75" font-family="Helvetica,sans-Serif" font-size="10.00">stale commands, restart restore, exact replay</text>
+</g>
+<!-- learn&#45;&gt;server -->
+<g id="edge4" class="edge">
+<title>learn&#45;&gt;server</title>
+<path fill="none" stroke="#4a6a8b" d="M116.38,-300.43C116.38,-293.39 116.38,-285.2 116.38,-277.9"/>
+</g>
+<!-- browser -->
+<g id="node6" class="node">
+<title>browser</title>
+<path fill="#edf4fb" stroke="#244366" d="M202,-213C202,-213 30.75,-213 30.75,-213 24.75,-213 18.75,-207 18.75,-201 18.75,-201 18.75,-189 18.75,-189 18.75,-183 24.75,-177 30.75,-177 30.75,-177 202,-177 202,-177 208,-177 214,-183 214,-189 214,-189 214,-201 214,-201 214,-207 208,-213 202,-213"/>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-196.75" font-family="Helvetica,sans-Serif" font-size="10.00">browser: integrated walkthrough,</text>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-185.5" font-family="Helvetica,sans-Serif" font-size="10.00">first&#45;session tasks on desktop and phone</text>
+</g>
+<!-- server&#45;&gt;browser -->
+<g id="edge5" class="edge">
+<title>server&#45;&gt;browser</title>
+<path fill="none" stroke="#4a6a8b" d="M116.38,-235.6C116.38,-228.41 116.38,-220.39 116.38,-213.45"/>
+</g>
+<!-- stress -->
+<g id="node7" class="node">
+<title>stress</title>
+<path fill="#edf4fb" stroke="#244366" d="M199.75,-154C199.75,-154 33,-154 33,-154 27,-154 21,-148 21,-142 21,-142 21,-130 21,-130 21,-124 27,-118 33,-118 33,-118 199.75,-118 199.75,-118 205.75,-118 211.75,-124 211.75,-130 211.75,-130 211.75,-142 211.75,-142 211.75,-148 205.75,-154 199.75,-154"/>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-137.75" font-family="Helvetica,sans-Serif" font-size="10.00">live stress: rooms, drops, server kill and</text>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-126.5" font-family="Helvetica,sans-Serif" font-size="10.00">restore, invariants and privacy on replay</text>
+</g>
+<!-- browser&#45;&gt;stress -->
+<g id="edge6" class="edge">
+<title>browser&#45;&gt;stress</title>
+<path fill="none" stroke="#4a6a8b" d="M116.38,-176.59C116.38,-169.52 116.38,-161.37 116.38,-154.3"/>
+</g>
+<!-- campaign -->
+<g id="node8" class="node">
+<title>campaign</title>
+<path fill="#edf4fb" stroke="#244366" d="M208.75,-95C208.75,-95 24,-95 24,-95 18,-95 12,-89 12,-83 12,-83 12,-71 12,-71 12,-65 18,-59 24,-59 24,-59 208.75,-59 208.75,-59 214.75,-59 220.75,-65 220.75,-71 220.75,-71 220.75,-83 220.75,-83 220.75,-89 214.75,-95 208.75,-95"/>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-78.75" font-family="Helvetica,sans-Serif" font-size="10.00">campaign: 11,240 planned games, rotations,</text>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-67.5" font-family="Helvetica,sans-Serif" font-size="10.00">cluster bootstrap intervals</text>
+</g>
+<!-- stress&#45;&gt;campaign -->
+<g id="edge7" class="edge">
+<title>stress&#45;&gt;campaign</title>
+<path fill="none" stroke="#4a6a8b" d="M116.38,-117.59C116.38,-110.52 116.38,-102.37 116.38,-95.3"/>
+</g>
+<!-- verify -->
+<g id="node9" class="node">
+<title>verify</title>
+<path fill="#dff0e4" stroke="#244366" d="M219.25,-36C219.25,-36 13.5,-36 13.5,-36 7.5,-36 1.5,-30 1.5,-24 1.5,-24 1.5,-12 1.5,-12 1.5,-6 7.5,0 13.5,0 13.5,0 219.25,0 219.25,0 225.25,0 231.25,-6 231.25,-12 231.25,-12 231.25,-24 231.25,-24 231.25,-30 225.25,-36 219.25,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-14.12" font-family="Helvetica,sans-Serif" font-size="10.00">independent verifier + semantic negative controls</text>
+</g>
+<!-- campaign&#45;&gt;verify -->
+<g id="edge8" class="edge">
+<title>campaign&#45;&gt;verify</title>
+<path fill="none" stroke="#4a6a8b" d="M116.38,-58.59C116.38,-51.52 116.38,-43.37 116.38,-36.3"/>
+</g>
+</g>
+</svg>

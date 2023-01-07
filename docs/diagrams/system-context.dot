@@ -1,0 +1,23 @@
+digraph SystemContext {
+  graph [rankdir=LR, bgcolor="white", pad=0.24, nodesep=0.4, ranksep=0.6, fontname="Helvetica", labelloc=t, fontsize=16, label="System context"];
+  node [shape=box, style="rounded,filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=11];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9];
+
+  player [label="Players in browsers\n(desktop or phone)", shape=ellipse, fillcolor="#fff6df"];
+  spectator [label="Spectators", shape=ellipse, fillcolor="#fff6df"];
+  local [label="Pass-and-play device\n(engine runs in the browser)", shape=ellipse, fillcolor="#fff6df"];
+  server [label="Deedline room server\n(one Node.js process)", fillcolor="#dff0e4"];
+  disk [label="Local data directory\nrooms/<id>/journal.jsonl ...", shape=cylinder];
+  researcher [label="Researcher running\nmake train / arena / acceptance", shape=ellipse, fillcolor="#fff6df"];
+  arena [label="Headless arena and trainer\n(worker threads)"];
+  github [label="GitHub repository\nand release assets", shape=component];
+  rules [label="Pinned rules PDF\n(hash only, not redistributed)", shape=note];
+
+  player -> server [label="HTTPS REST + WebSocket"];
+  spectator -> server [label="read-only token"];
+  server -> disk [label="append-only journal,\nsnapshots"];
+  researcher -> arena;
+  arena -> github [label="models, plans,\nevidence summary"];
+  rules -> researcher [style=dashed, label="feature matrix"];
+  local -> local [label="no network"];
+}
