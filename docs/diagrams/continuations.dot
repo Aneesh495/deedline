@@ -1,0 +1,38 @@
+digraph Continuations {
+  graph [rankdir=TB, bgcolor="white", pad=0.24, nodesep=0.3, ranksep=0.35, fontname="Helvetica", labelloc=t, fontsize=16, label="Continuation stack: decision frames wait, operation frames run"];
+  node [shape=box, style="rounded,filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=10];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9];
+
+  turn [label="turn {step: pre|post}\n(decision: roll / end turn,\nmanagement, trades)", fillcolor="#dff0e4"];
+  opLand [label="opLand {seat, space, mod, dice}", fillcolor="#fff6df"];
+  buy [label="buy {seat, space}", fillcolor="#dff0e4"];
+  auction [label="auction {item, bidders, high, leader, passed}", fillcolor="#dff0e4"];
+  debt [label="debt {debtor, creditor, amount}", fillcolor="#dff0e4"];
+  opPay [label="opPay {queue}\n(pay or collect from each player)", fillcolor="#fff6df"];
+  card [label="drawCard: return card to bottom,\nthen apply effect", shape=plaintext, fillcolor="white"];
+  opJail [label="opJailMove {seat, total}\n(after forced fine)", fillcolor="#fff6df"];
+  shortage [label="shortage {eligible, sealed declared}", fillcolor="#dff0e4"];
+  sale [label="opShortageSale {demand, remaining}", fillcolor="#fff6df"];
+  place [label="place {seat, type, price}", fillcolor="#dff0e4"];
+  queue [label="opAuctionQueue {spaces}\n(bank bankruptcy)", fillcolor="#fff6df"];
+  fee [label="transferFee {seat, spaces}\n(variant profile only)", fillcolor="#dff0e4"];
+
+  turn -> opLand [label="roll / jail doubles"];
+  turn -> opJail [label="third failed attempt"];
+  opJail -> opLand;
+  opLand -> buy [label="unowned deed"];
+  opLand -> debt [label="rent / tax short"];
+  opLand -> card [label="deck space"];
+  card -> opLand [label="movement card"];
+  card -> opPay [label="each player"];
+  card -> debt [label="payment short"];
+  opPay -> debt [label="payer short"];
+  buy -> auction [label="decline"];
+  turn -> shortage [label="build when contested"];
+  shortage -> sale [label="demand > stock"];
+  sale -> auction [label="one unit"];
+  auction -> place [label="building won"];
+  debt -> queue [label="bankrupt to bank"];
+  queue -> auction;
+  debt -> fee [label="bankrupt to player\n(variant)"];
+}

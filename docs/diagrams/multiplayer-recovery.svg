@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: Recovery Pages: 1 -->
+<svg width="908pt" height="367pt"
+ viewBox="0.00 0.00 908.00 367.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 350.03)">
+<title>Recovery</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-350.03 891.03,-350.03 891.03,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="436.88" y="-313.55" font-family="Helvetica,sans-Serif" font-size="16.00">Multiplayer recovery</text>
+<!-- drop -->
+<g id="node1" class="node">
+<title>drop</title>
+<path fill="#edf4fb" stroke="#244366" d="M233.62,-239.5C233.62,-239.5 167.38,-239.5 167.38,-239.5 161.38,-239.5 155.38,-233.5 155.38,-227.5 155.38,-227.5 155.38,-215.5 155.38,-215.5 155.38,-209.5 161.38,-203.5 167.38,-203.5 167.38,-203.5 233.62,-203.5 233.62,-203.5 239.62,-203.5 245.62,-209.5 245.62,-215.5 245.62,-215.5 245.62,-227.5 245.62,-227.5 245.62,-233.5 239.62,-239.5 233.62,-239.5"/>
+<text xml:space="preserve" text-anchor="middle" x="200.5" y="-217.62" font-family="Helvetica,sans-Serif" font-size="10.00">connection drops</text>
+</g>
+<!-- backoff -->
+<g id="node2" class="node">
+<title>backoff</title>
+<path fill="#edf4fb" stroke="#244366" d="M475.5,-173.62C475.5,-173.62 321.5,-173.62 321.5,-173.62 315.5,-173.62 309.5,-167.62 309.5,-161.62 309.5,-161.62 309.5,-149.62 309.5,-149.62 309.5,-143.62 315.5,-137.62 321.5,-137.62 321.5,-137.62 475.5,-137.62 475.5,-137.62 481.5,-137.62 487.5,-143.62 487.5,-149.62 487.5,-149.62 487.5,-161.62 487.5,-161.62 487.5,-167.62 481.5,-173.62 475.5,-173.62"/>
+<text xml:space="preserve" text-anchor="middle" x="398.5" y="-157.38" font-family="Helvetica,sans-Serif" font-size="10.00">client: reconnect with backoff</text>
+<text xml:space="preserve" text-anchor="middle" x="398.5" y="-146.12" font-family="Helvetica,sans-Serif" font-size="10.00">(300 ms doubling to 8 s), same token</text>
+</g>
+<!-- drop&#45;&gt;backoff -->
+<g id="edge1" class="edge">
+<title>drop&#45;&gt;backoff</title>
+<path fill="none" stroke="#4a6a8b" d="M245.93,-205.85C271.94,-197.45 305.03,-186.78 333.73,-177.52"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="334.61,-180.91 343.05,-174.51 332.46,-174.25 334.61,-180.91"/>
+</g>
+<!-- grace -->
+<g id="node4" class="node">
+<title>grace</title>
+<path fill="#edf4fb" stroke="#244366" d="M79,-173.62C79,-173.62 12,-173.62 12,-173.62 6,-173.62 0,-167.62 0,-161.62 0,-161.62 0,-149.62 0,-149.62 0,-143.62 6,-137.62 12,-137.62 12,-137.62 79,-137.62 79,-137.62 85,-137.62 91,-143.62 91,-149.62 91,-149.62 91,-161.62 91,-161.62 91,-167.62 85,-173.62 79,-173.62"/>
+<text xml:space="preserve" text-anchor="middle" x="45.5" y="-151.75" font-family="Helvetica,sans-Serif" font-size="10.00">20 s grace period</text>
+</g>
+<!-- drop&#45;&gt;grace -->
+<g id="edge3" class="edge">
+<title>drop&#45;&gt;grace</title>
+<path fill="none" stroke="#4a6a8b" d="M158.15,-203.05C139.69,-195.44 117.87,-186.45 98.36,-178.41"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="99.78,-175.21 89.2,-174.63 97.11,-181.68 99.78,-175.21"/>
+</g>
+<!-- host -->
+<g id="node7" class="node">
+<title>host</title>
+<path fill="#edf4fb" stroke="#244366" d="M272.62,-173.62C272.62,-173.62 128.38,-173.62 128.38,-173.62 122.38,-173.62 116.38,-167.62 116.38,-161.62 116.38,-161.62 116.38,-149.62 116.38,-149.62 116.38,-143.62 122.38,-137.62 128.38,-137.62 128.38,-137.62 272.62,-137.62 272.62,-137.62 278.62,-137.62 284.62,-143.62 284.62,-149.62 284.62,-149.62 284.62,-161.62 284.62,-161.62 284.62,-167.62 278.62,-173.62 272.62,-173.62"/>
+<text xml:space="preserve" text-anchor="middle" x="200.5" y="-157.38" font-family="Helvetica,sans-Serif" font-size="10.00">host disconnects: host role passes</text>
+<text xml:space="preserve" text-anchor="middle" x="200.5" y="-146.12" font-family="Helvetica,sans-Serif" font-size="10.00">to the next connected human</text>
+</g>
+<!-- drop&#45;&gt;host -->
+<g id="edge7" class="edge">
+<title>drop&#45;&gt;host</title>
+<path fill="none" stroke="#4a6a8b" stroke-dasharray="5,2" d="M200.5,-203.05C200.5,-197.55 200.5,-191.34 200.5,-185.28"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="204,-185.57 200.5,-175.57 197,-185.57 204,-185.57"/>
+</g>
+<!-- welcome -->
+<g id="node3" class="node">
+<title>welcome</title>
+<path fill="#edf4fb" stroke="#244366" d="M579.38,-99C579.38,-99 445.62,-99 445.62,-99 439.62,-99 433.62,-93 433.62,-87 433.62,-87 433.62,-75 433.62,-75 433.62,-69 439.62,-63 445.62,-63 445.62,-63 579.38,-63 579.38,-63 585.38,-63 591.38,-69 591.38,-75 591.38,-75 591.38,-87 591.38,-87 591.38,-93 585.38,-99 579.38,-99"/>
+<text xml:space="preserve" text-anchor="middle" x="512.5" y="-82.75" font-family="Helvetica,sans-Serif" font-size="10.00">server: welcome + full projection</text>
+<text xml:space="preserve" text-anchor="middle" x="512.5" y="-71.5" font-family="Helvetica,sans-Serif" font-size="10.00">(no event replay needed)</text>
+</g>
+<!-- backoff&#45;&gt;welcome -->
+<g id="edge2" class="edge">
+<title>backoff&#45;&gt;welcome</title>
+<path fill="none" stroke="#4a6a8b" d="M425.81,-137.23C440.89,-127.62 459.83,-115.55 476.16,-105.15"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="477.59,-108.39 484.14,-100.07 473.83,-102.49 477.59,-108.39"/>
+</g>
+<!-- dup -->
+<g id="node12" class="node">
+<title>dup</title>
+<path fill="#edf4fb" stroke="#244366" d="M396.62,-99C396.62,-99 252.38,-99 252.38,-99 246.38,-99 240.38,-93 240.38,-87 240.38,-87 240.38,-75 240.38,-75 240.38,-69 246.38,-63 252.38,-63 252.38,-63 396.62,-63 396.62,-63 402.62,-63 408.62,-69 408.62,-75 408.62,-75 408.62,-87 408.62,-87 408.62,-93 402.62,-99 396.62,-99"/>
+<text xml:space="preserve" text-anchor="middle" x="324.5" y="-82.75" font-family="Helvetica,sans-Serif" font-size="10.00">duplicate command id or stale seq:</text>
+<text xml:space="preserve" text-anchor="middle" x="324.5" y="-71.5" font-family="Helvetica,sans-Serif" font-size="10.00">reject, nothing applied</text>
+</g>
+<!-- backoff&#45;&gt;dup -->
+<g id="edge11" class="edge">
+<title>backoff&#45;&gt;dup</title>
+<path fill="none" stroke="#4a6a8b" stroke-dasharray="5,2" d="M380.96,-137.41C371.81,-128.43 360.45,-117.28 350.31,-107.33"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="352.84,-104.91 343.25,-100.4 347.93,-109.9 352.84,-104.91"/>
+<text xml:space="preserve" text-anchor="middle" x="397.84" y="-113.2" font-family="Helvetica,sans-Serif" font-size="9.00">resent command</text>
+</g>
+<!-- back -->
+<g id="node6" class="node">
+<title>back</title>
+<path fill="#edf4fb" stroke="#244366" d="M375.62,-36C375.62,-36 267.38,-36 267.38,-36 261.38,-36 255.38,-30 255.38,-24 255.38,-24 255.38,-12 255.38,-12 255.38,-6 261.38,0 267.38,0 267.38,0 375.62,0 375.62,0 381.62,0 387.62,-6 387.62,-12 387.62,-12 387.62,-24 387.62,-24 387.62,-30 381.62,-36 375.62,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="321.5" y="-14.12" font-family="Helvetica,sans-Serif" font-size="10.00">player returns: autopilot off</text>
+</g>
+<!-- welcome&#45;&gt;back -->
+<g id="edge6" class="edge">
+<title>welcome&#45;&gt;back</title>
+<path fill="none" stroke="#4a6a8b" d="M457.77,-62.52C435.69,-55.47 410.03,-47.27 386.98,-39.91"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="388.27,-36.65 377.68,-36.94 386.14,-43.32 388.27,-36.65"/>
+</g>
+<!-- autopilot -->
+<g id="node5" class="node">
+<title>autopilot</title>
+<path fill="#fff6df" stroke="#244366" d="M201.75,-99C201.75,-99 67.25,-99 67.25,-99 61.25,-99 55.25,-93 55.25,-87 55.25,-87 55.25,-75 55.25,-75 55.25,-69 61.25,-63 67.25,-63 67.25,-63 201.75,-63 201.75,-63 207.75,-63 213.75,-69 213.75,-75 213.75,-75 213.75,-87 213.75,-87 213.75,-93 207.75,-99 201.75,-99"/>
+<text xml:space="preserve" text-anchor="middle" x="134.5" y="-82.75" font-family="Helvetica,sans-Serif" font-size="10.00">bot plays the seat</text>
+<text xml:space="preserve" text-anchor="middle" x="134.5" y="-71.5" font-family="Helvetica,sans-Serif" font-size="10.00">(room setting; labeled on screen)</text>
+</g>
+<!-- grace&#45;&gt;autopilot -->
+<g id="edge4" class="edge">
+<title>grace&#45;&gt;autopilot</title>
+<path fill="none" stroke="#4a6a8b" d="M66.59,-137.41C77.93,-128.17 92.09,-116.61 104.55,-106.44"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="106.54,-109.33 112.08,-100.3 102.12,-103.91 106.54,-109.33"/>
+</g>
+<!-- autopilot&#45;&gt;back -->
+<g id="edge5" class="edge">
+<title>autopilot&#45;&gt;back</title>
+<path fill="none" stroke="#4a6a8b" d="M188.09,-62.52C209.6,-55.5 234.59,-47.35 257.09,-40.01"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="258.05,-43.38 266.47,-36.95 255.87,-36.73 258.05,-43.38"/>
+</g>
+<!-- timer -->
+<g id="node8" class="node">
+<title>timer</title>
+<path fill="#fff6df" stroke="#244366" d="M861.75,-308.25C861.75,-308.25 685.25,-308.25 685.25,-308.25 679.25,-308.25 673.25,-302.25 673.25,-296.25 673.25,-296.25 673.25,-278.5 673.25,-278.5 673.25,-272.5 679.25,-266.5 685.25,-266.5 685.25,-266.5 861.75,-266.5 861.75,-266.5 867.75,-266.5 873.75,-272.5 873.75,-278.5 873.75,-278.5 873.75,-296.25 873.75,-296.25 873.75,-302.25 867.75,-308.25 861.75,-308.25"/>
+<text xml:space="preserve" text-anchor="middle" x="773.5" y="-294.75" font-family="Helvetica,sans-Serif" font-size="10.00">decision timer expires:</text>
+<text xml:space="preserve" text-anchor="middle" x="773.5" y="-283.5" font-family="Helvetica,sans-Serif" font-size="10.00">standard bot&#39;s choice for that one decision</text>
+<text xml:space="preserve" text-anchor="middle" x="773.5" y="-272.25" font-family="Helvetica,sans-Serif" font-size="10.00">or the safe fallback</text>
+</g>
+<!-- crash -->
+<g id="node9" class="node">
+<title>crash</title>
+<path fill="#fbeee0" stroke="#244366" d="M636.25,-305.38C636.25,-305.38 558.75,-305.38 558.75,-305.38 552.75,-305.38 546.75,-299.38 546.75,-293.38 546.75,-293.38 546.75,-281.38 546.75,-281.38 546.75,-275.38 552.75,-269.38 558.75,-269.38 558.75,-269.38 636.25,-269.38 636.25,-269.38 642.25,-269.38 648.25,-275.38 648.25,-281.38 648.25,-281.38 648.25,-293.38 648.25,-293.38 648.25,-299.38 642.25,-305.38 636.25,-305.38"/>
+<text xml:space="preserve" text-anchor="middle" x="597.5" y="-283.5" font-family="Helvetica,sans-Serif" font-size="10.00">server process dies</text>
+</g>
+<!-- torn -->
+<g id="node11" class="node">
+<title>torn</title>
+<path fill="#edf4fb" stroke="#244366" d="M659.5,-239.5C659.5,-239.5 535.5,-239.5 535.5,-239.5 529.5,-239.5 523.5,-233.5 523.5,-227.5 523.5,-227.5 523.5,-215.5 523.5,-215.5 523.5,-209.5 529.5,-203.5 535.5,-203.5 535.5,-203.5 659.5,-203.5 659.5,-203.5 665.5,-203.5 671.5,-209.5 671.5,-215.5 671.5,-215.5 671.5,-227.5 671.5,-227.5 671.5,-233.5 665.5,-239.5 659.5,-239.5"/>
+<text xml:space="preserve" text-anchor="middle" x="597.5" y="-217.62" font-family="Helvetica,sans-Serif" font-size="10.00">torn final journal line discarded</text>
+</g>
+<!-- crash&#45;&gt;torn -->
+<g id="edge8" class="edge">
+<title>crash&#45;&gt;torn</title>
+<path fill="none" stroke="#4a6a8b" d="M597.5,-268.92C597.5,-263.43 597.5,-257.21 597.5,-251.15"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="601,-251.45 597.5,-241.45 594,-251.45 601,-251.45"/>
+</g>
+<!-- restore -->
+<g id="node10" class="node">
+<title>restore</title>
+<path fill="#edf4fb" stroke="#244366" d="M670.75,-176.5C670.75,-176.5 524.25,-176.5 524.25,-176.5 518.25,-176.5 512.25,-170.5 512.25,-164.5 512.25,-164.5 512.25,-146.75 512.25,-146.75 512.25,-140.75 518.25,-134.75 524.25,-134.75 524.25,-134.75 670.75,-134.75 670.75,-134.75 676.75,-134.75 682.75,-140.75 682.75,-146.75 682.75,-146.75 682.75,-164.5 682.75,-164.5 682.75,-170.5 676.75,-176.5 670.75,-176.5"/>
+<text xml:space="preserve" text-anchor="middle" x="597.5" y="-163" font-family="Helvetica,sans-Serif" font-size="10.00">restart: load meta, secret, journal;</text>
+<text xml:space="preserve" text-anchor="middle" x="597.5" y="-151.75" font-family="Helvetica,sans-Serif" font-size="10.00">restore from snapshot + journal tail,</text>
+<text xml:space="preserve" text-anchor="middle" x="597.5" y="-140.5" font-family="Helvetica,sans-Serif" font-size="10.00">verify every recorded state hash</text>
+</g>
+<!-- restore&#45;&gt;welcome -->
+<g id="edge10" class="edge">
+<title>restore&#45;&gt;welcome</title>
+<path fill="none" stroke="#4a6a8b" d="M573.82,-134.39C563.77,-125.8 551.95,-115.71 541.39,-106.68"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="543.91,-104.23 534.03,-100.39 539.36,-109.55 543.91,-104.23"/>
+</g>
+<!-- torn&#45;&gt;restore -->
+<g id="edge9" class="edge">
+<title>torn&#45;&gt;restore</title>
+<path fill="none" stroke="#4a6a8b" d="M597.5,-203.05C597.5,-198.35 597.5,-193.12 597.5,-187.91"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="601,-188.28 597.5,-178.28 594,-188.28 601,-188.28"/>
+</g>
+</g>
+</svg>

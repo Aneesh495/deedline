@@ -1,0 +1,26 @@
+digraph DataPath {
+  graph [rankdir=TB, bgcolor="white", pad=0.24, nodesep=0.3, ranksep=0.32, fontname="Helvetica", labelloc=t, fontsize=16, label="One command from click to every screen"];
+  node [shape=box, style="rounded,filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=10];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9];
+
+  click [label="Player clicks \"Bid 11\"\nActButton (DecisionPanel.tsx)"];
+  why [label="whyNot(): engine validate() on a\ndeterminized copy of the projection", fillcolor="#fff6df"];
+  send [label="RemoteSource.send()\n{t:'cmd', id, seq, action}"];
+  parse [label="parseClientMessage()\nshape, size and type checks"];
+  rate [label="Per-connection token bucket\n(rateLimited reject)"];
+  room [label="Room.command()\nduplicate id? stale seq?"];
+  validate [label="validate(ctx, state, seat, action)", fillcolor="#dff0e4"];
+  apply [label="apply(): execute + run() scheduler\nuntil a decision frame", fillcolor="#dff0e4"];
+  journal [label="append {n, seat, a, h} to journal.jsonl\nsnapshot every 200 commands"];
+  notify [label="bots notify(eventsFor(events, seat))"];
+  fan [label="for each connection:\nobserve(state, viewer), legalSet, eventsFor"];
+  ack [label="ack {id, seq}"];
+  screens [label="All screens re-render;\ndice, toasts and log from events"];
+
+  click -> why [style=dashed, label="before enabling"];
+  click -> send -> parse -> rate -> room -> validate;
+  validate -> apply [label="legal"];
+  validate -> ack [label="reject {code, params}", style=dashed];
+  apply -> journal -> notify -> fan -> screens;
+  apply -> ack;
+}

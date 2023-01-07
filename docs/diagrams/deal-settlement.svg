@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: Deal Pages: 1 -->
+<svg width="988pt" height="422pt"
+ viewBox="0.00 0.00 988.00 422.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 404.65)">
+<title>Deal</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-404.65 971.03,-404.65 971.03,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="476.88" y="-368.18" font-family="Helvetica,sans-Serif" font-size="16.00">Trade offer lifecycle and settlement</text>
+<!-- propose -->
+<g id="node1" class="node">
+<title>propose</title>
+<path fill="#edf4fb" stroke="#244366" d="M145.75,-228.12C145.75,-228.12 12,-228.12 12,-228.12 6,-228.12 0,-222.12 0,-216.12 0,-216.12 0,-175.88 0,-175.88 0,-169.88 6,-163.88 12,-163.88 12,-163.88 145.75,-163.88 145.75,-163.88 151.75,-163.88 157.75,-169.88 157.75,-175.88 157.75,-175.88 157.75,-216.12 157.75,-216.12 157.75,-222.12 151.75,-228.12 145.75,-228.12"/>
+<text xml:space="preserve" text-anchor="middle" x="78.88" y="-214.62" font-family="Helvetica,sans-Serif" font-size="10.00">propose</text>
+<text xml:space="preserve" text-anchor="middle" x="78.88" y="-203.38" font-family="Helvetica,sans-Serif" font-size="10.00">shape: &gt;= 1 deed or card,</text>
+<text xml:space="preserve" text-anchor="middle" x="78.88" y="-192.12" font-family="Helvetica,sans-Serif" font-size="10.00">no built sets, holders own items,</text>
+<text xml:space="preserve" text-anchor="middle" x="78.88" y="-180.88" font-family="Helvetica,sans-Serif" font-size="10.00">debt window: cash only inward;</text>
+<text xml:space="preserve" text-anchor="middle" x="78.88" y="-169.62" font-family="Helvetica,sans-Serif" font-size="10.00">fingerprint of named assets</text>
+</g>
+<!-- open -->
+<g id="node2" class="node">
+<title>open</title>
+<path fill="#edf4fb" stroke="#244366" d="M332.25,-214C332.25,-214 206.75,-214 206.75,-214 200.75,-214 194.75,-208 194.75,-202 194.75,-202 194.75,-190 194.75,-190 194.75,-184 200.75,-178 206.75,-178 206.75,-178 332.25,-178 332.25,-178 338.25,-178 344.25,-184 344.25,-190 344.25,-190 344.25,-202 344.25,-202 344.25,-208 338.25,-214 332.25,-214"/>
+<text xml:space="preserve" text-anchor="middle" x="269.5" y="-197.75" font-family="Helvetica,sans-Serif" font-size="10.00">open offer</text>
+<text xml:space="preserve" text-anchor="middle" x="269.5" y="-186.5" font-family="Helvetica,sans-Serif" font-size="10.00">(visible to the two parties only)</text>
+</g>
+<!-- propose&#45;&gt;open -->
+<g id="edge1" class="edge">
+<title>propose&#45;&gt;open</title>
+<path fill="none" stroke="#4a6a8b" d="M158.23,-196C166.35,-196 174.63,-196 182.82,-196"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="182.81,-199.5 192.81,-196 182.81,-192.5 182.81,-199.5"/>
+</g>
+<!-- accept -->
+<g id="node3" class="node">
+<title>accept</title>
+<path fill="#edf4fb" stroke="#244366" d="M542.5,-360C542.5,-360 426,-360 426,-360 420,-360 414,-354 414,-348 414,-348 414,-336 414,-336 414,-330 420,-324 426,-324 426,-324 542.5,-324 542.5,-324 548.5,-324 554.5,-330 554.5,-336 554.5,-336 554.5,-348 554.5,-348 554.5,-354 548.5,-360 542.5,-360"/>
+<text xml:space="preserve" text-anchor="middle" x="484.25" y="-343.75" font-family="Helvetica,sans-Serif" font-size="10.00">accept</text>
+<text xml:space="preserve" text-anchor="middle" x="484.25" y="-332.5" font-family="Helvetica,sans-Serif" font-size="10.00">recipient only; offer still valid</text>
+</g>
+<!-- open&#45;&gt;accept -->
+<g id="edge2" class="edge">
+<title>open&#45;&gt;accept</title>
+<path fill="none" stroke="#4a6a8b" stroke-dasharray="5,2" d="M286.97,-214.11C311.13,-239.73 358.61,-286.58 407.25,-315 409.41,-316.26 411.64,-317.48 413.92,-318.65"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="412.26,-321.74 422.79,-322.86 415.26,-315.41 412.26,-321.74"/>
+</g>
+<!-- declined -->
+<g id="node6" class="node">
+<title>declined</title>
+<path fill="#edf4fb" stroke="#244366" d="M499.25,-306C499.25,-306 469.25,-306 469.25,-306 463.25,-306 457.25,-300 457.25,-294 457.25,-294 457.25,-282 457.25,-282 457.25,-276 463.25,-270 469.25,-270 469.25,-270 499.25,-270 499.25,-270 505.25,-270 511.25,-276 511.25,-282 511.25,-282 511.25,-294 511.25,-294 511.25,-300 505.25,-306 499.25,-306"/>
+<text xml:space="preserve" text-anchor="middle" x="484.25" y="-284.12" font-family="Helvetica,sans-Serif" font-size="10.00">declined</text>
+</g>
+<!-- open&#45;&gt;declined -->
+<g id="edge5" class="edge">
+<title>open&#45;&gt;declined</title>
+<path fill="none" stroke="#4a6a8b" d="M306.58,-214.48C333.87,-228.13 372.47,-246.74 407.25,-261 419.88,-266.18 433.9,-271.32 446.43,-275.71"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="444.96,-278.91 455.56,-278.87 447.25,-272.29 444.96,-278.91"/>
+</g>
+<!-- counter -->
+<g id="node7" class="node">
+<title>counter</title>
+<path fill="#edf4fb" stroke="#244366" d="M514.38,-252C514.38,-252 454.12,-252 454.12,-252 448.12,-252 442.12,-246 442.12,-240 442.12,-240 442.12,-228 442.12,-228 442.12,-222 448.12,-216 454.12,-216 454.12,-216 514.38,-216 514.38,-216 520.38,-216 526.38,-222 526.38,-228 526.38,-228 526.38,-240 526.38,-240 526.38,-246 520.38,-252 514.38,-252"/>
+<text xml:space="preserve" text-anchor="middle" x="484.25" y="-235.75" font-family="Helvetica,sans-Serif" font-size="10.00">counter&#45;offer</text>
+<text xml:space="preserve" text-anchor="middle" x="484.25" y="-224.5" font-family="Helvetica,sans-Serif" font-size="10.00">(closes original)</text>
+</g>
+<!-- open&#45;&gt;counter -->
+<g id="edge6" class="edge">
+<title>open&#45;&gt;counter</title>
+<path fill="none" stroke="#4a6a8b" d="M323.87,-214.38C336.34,-218.09 349.66,-221.59 362.25,-224 384.35,-228.23 409.05,-230.68 430.35,-232.08"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="430.09,-235.57 440.28,-232.67 430.51,-228.59 430.09,-235.57"/>
+</g>
+<!-- cancelled -->
+<g id="node8" class="node">
+<title>cancelled</title>
+<path fill="#edf4fb" stroke="#244366" d="M529.38,-198C529.38,-198 439.12,-198 439.12,-198 433.12,-198 427.12,-192 427.12,-186 427.12,-186 427.12,-174 427.12,-174 427.12,-168 433.12,-162 439.12,-162 439.12,-162 529.38,-162 529.38,-162 535.38,-162 541.38,-168 541.38,-174 541.38,-174 541.38,-186 541.38,-186 541.38,-192 535.38,-198 529.38,-198"/>
+<text xml:space="preserve" text-anchor="middle" x="484.25" y="-176.12" font-family="Helvetica,sans-Serif" font-size="10.00">withdrawn by proposer</text>
+</g>
+<!-- open&#45;&gt;cancelled -->
+<g id="edge8" class="edge">
+<title>open&#45;&gt;cancelled</title>
+<path fill="none" stroke="#4a6a8b" d="M344.61,-190.43C367.69,-188.69 393.01,-186.79 415.63,-185.09"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="415.62,-188.6 425.33,-184.36 415.09,-181.62 415.62,-188.6"/>
+</g>
+<!-- stale -->
+<g id="node9" class="node">
+<title>stale</title>
+<path fill="#fbeee0" stroke="#244366" d="M549.25,-144C549.25,-144 419.25,-144 419.25,-144 413.25,-144 407.25,-138 407.25,-132 407.25,-132 407.25,-120 407.25,-120 407.25,-114 413.25,-108 419.25,-108 419.25,-108 549.25,-108 549.25,-108 555.25,-108 561.25,-114 561.25,-120 561.25,-120 561.25,-132 561.25,-132 561.25,-138 555.25,-144 549.25,-144"/>
+<text xml:space="preserve" text-anchor="middle" x="484.25" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">stale: a named asset changed</text>
+<text xml:space="preserve" text-anchor="middle" x="484.25" y="-116.5" font-family="Helvetica,sans-Serif" font-size="10.00">(checked after every command)</text>
+</g>
+<!-- open&#45;&gt;stale -->
+<g id="edge9" class="edge">
+<title>open&#45;&gt;stale</title>
+<path fill="none" stroke="#4a6a8b" d="M326.68,-177.52C354.18,-168.47 387.51,-157.5 416.32,-148.02"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="417.29,-151.39 425.69,-144.94 415.1,-144.74 417.29,-151.39"/>
+</g>
+<!-- expired -->
+<g id="node10" class="node">
+<title>expired</title>
+<path fill="#edf4fb" stroke="#244366" d="M535,-90C535,-90 433.5,-90 433.5,-90 427.5,-90 421.5,-84 421.5,-78 421.5,-78 421.5,-66 421.5,-66 421.5,-60 427.5,-54 433.5,-54 433.5,-54 535,-54 535,-54 541,-54 547,-60 547,-66 547,-66 547,-78 547,-78 547,-84 541,-90 535,-90"/>
+<text xml:space="preserve" text-anchor="middle" x="484.25" y="-68.12" font-family="Helvetica,sans-Serif" font-size="10.00">expired after 2 turn starts</text>
+</g>
+<!-- open&#45;&gt;expired -->
+<g id="edge10" class="edge">
+<title>open&#45;&gt;expired</title>
+<path fill="none" stroke="#4a6a8b" d="M292.02,-177.86C317.98,-156.69 363.6,-121.68 407.25,-99 409.95,-97.6 412.74,-96.24 415.59,-94.92"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="416.91,-98.17 424.69,-90.97 414.12,-91.74 416.91,-98.17"/>
+</g>
+<!-- void -->
+<g id="node11" class="node">
+<title>void</title>
+<path fill="#edf4fb" stroke="#244366" d="M535.38,-36C535.38,-36 433.12,-36 433.12,-36 427.12,-36 421.12,-30 421.12,-24 421.12,-24 421.12,-12 421.12,-12 421.12,-6 427.12,0 433.12,0 433.12,0 535.38,0 535.38,0 541.38,0 547.38,-6 547.38,-12 547.38,-12 547.38,-24 547.38,-24 547.38,-30 541.38,-36 535.38,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="484.25" y="-19.75" font-family="Helvetica,sans-Serif" font-size="10.00">void: party went bankrupt</text>
+<text xml:space="preserve" text-anchor="middle" x="484.25" y="-8.5" font-family="Helvetica,sans-Serif" font-size="10.00">or game ended</text>
+</g>
+<!-- open&#45;&gt;void -->
+<g id="edge11" class="edge">
+<title>open&#45;&gt;void</title>
+<path fill="none" stroke="#4a6a8b" d="M282.61,-177.51C304.11,-146.03 351.93,-81.89 407.25,-45 409.04,-43.81 410.89,-42.66 412.79,-41.55"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="414.02,-44.86 421.24,-37.11 410.76,-38.66 414.02,-44.86"/>
+</g>
+<!-- settle -->
+<g id="node4" class="node">
+<title>settle</title>
+<path fill="#dff0e4" stroke="#244366" d="M779.25,-362.88C779.25,-362.88 610.25,-362.88 610.25,-362.88 604.25,-362.88 598.25,-356.88 598.25,-350.88 598.25,-350.88 598.25,-333.12 598.25,-333.12 598.25,-327.12 604.25,-321.12 610.25,-321.12 610.25,-321.12 779.25,-321.12 779.25,-321.12 785.25,-321.12 791.25,-327.12 791.25,-333.12 791.25,-333.12 791.25,-350.88 791.25,-350.88 791.25,-356.88 785.25,-362.88 779.25,-362.88"/>
+<text xml:space="preserve" text-anchor="middle" x="694.75" y="-349.38" font-family="Helvetica,sans-Serif" font-size="10.00">settle atomically:</text>
+<text xml:space="preserve" text-anchor="middle" x="694.75" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00">cash both ways, deeds keep mortgages,</text>
+<text xml:space="preserve" text-anchor="middle" x="694.75" y="-326.88" font-family="Helvetica,sans-Serif" font-size="10.00">jail cards move</text>
+</g>
+<!-- accept&#45;&gt;settle -->
+<g id="edge3" class="edge">
+<title>accept&#45;&gt;settle</title>
+<path fill="none" stroke="#4a6a8b" stroke-dasharray="5,2" d="M554.97,-342C565.16,-342 575.85,-342 586.58,-342"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="586.24,-345.5 596.24,-342 586.24,-338.5 586.24,-345.5"/>
+</g>
+<!-- fee -->
+<g id="node5" class="node">
+<title>fee</title>
+<path fill="#fff6df" stroke="#244366" d="M941.75,-362.88C941.75,-362.88 840.25,-362.88 840.25,-362.88 834.25,-362.88 828.25,-356.88 828.25,-350.88 828.25,-350.88 828.25,-333.12 828.25,-333.12 828.25,-327.12 834.25,-321.12 840.25,-321.12 840.25,-321.12 941.75,-321.12 941.75,-321.12 947.75,-321.12 953.75,-327.12 953.75,-333.12 953.75,-333.12 953.75,-350.88 953.75,-350.88 953.75,-356.88 947.75,-362.88 941.75,-362.88"/>
+<text xml:space="preserve" text-anchor="middle" x="891" y="-349.38" font-family="Helvetica,sans-Serif" font-size="10.00">variant profile:</text>
+<text xml:space="preserve" text-anchor="middle" x="891" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00">fee or lift for each</text>
+<text xml:space="preserve" text-anchor="middle" x="891" y="-326.88" font-family="Helvetica,sans-Serif" font-size="10.00">mortgaged deed received</text>
+</g>
+<!-- settle&#45;&gt;fee -->
+<g id="edge4" class="edge">
+<title>settle&#45;&gt;fee</title>
+<path fill="none" stroke="#4a6a8b" stroke-dasharray="5,2" d="M791.74,-342C800.12,-342 808.51,-342 816.66,-342"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="816.49,-345.5 826.49,-342 816.49,-338.5 816.49,-345.5"/>
+</g>
+<!-- counter&#45;&gt;open -->
+<g id="edge7" class="edge">
+<title>counter&#45;&gt;open</title>
+<path fill="none" stroke="#4a6a8b" d="M441.74,-224.15C425.43,-220.46 406.51,-216.4 389.25,-213.25 378.41,-211.27 366.99,-209.37 355.68,-207.61"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="356.34,-204.17 345.93,-206.12 355.29,-211.09 356.34,-204.17"/>
+<text xml:space="preserve" text-anchor="middle" x="375.75" y="-214.45" font-family="Helvetica,sans-Serif" font-size="9.00">new id</text>
+</g>
+</g>
+</svg>

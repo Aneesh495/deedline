@@ -1,0 +1,17 @@
+digraph Testing {
+  graph [rankdir=TB, bgcolor="white", pad=0.24, nodesep=0.3, ranksep=0.32, fontname="Helvetica", labelloc=t, fontsize=16, label="Test and verification layers"];
+  node [shape=box, style="rounded,filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=10];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9, arrowhead=none];
+
+  unit [label="rule tests with loaded dice\nmovement, jail, cards, rent, auctions,\nbuildings, trades, bankruptcy"];
+  prop [label="property and random play:\ninvariants after every command,\nhidden-future invariance, SHA-256 vs node:crypto"];
+  diff [label="differential: engine vs independent oracle\n(>100k legality checks, rent recomputation,\nevent-stream ledger reconstruction)", fillcolor="#fbeee0"];
+  learn [label="learning: finite-difference gradients,\nexact training resume, model id integrity"];
+  server [label="server integration over real sockets:\ninvite-only, reconnect drops, duplicates,\nstale commands, restart restore, exact replay"];
+  browser [label="browser: integrated walkthrough,\nfirst-session tasks on desktop and phone"];
+  stress [label="live stress: rooms, drops, server kill and\nrestore, invariants and privacy on replay"];
+  campaign [label="campaign: 11,240 planned games, rotations,\ncluster bootstrap intervals"];
+  verify [label="independent verifier + semantic negative controls", fillcolor="#dff0e4"];
+
+  unit -> prop -> diff -> learn -> server -> browser -> stress -> campaign -> verify;
+}

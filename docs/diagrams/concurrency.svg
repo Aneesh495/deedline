@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: Concurrency Pages: 1 -->
+<svg width="598pt" height="399pt"
+ viewBox="0.00 0.00 598.00 399.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 381.78)">
+<title>Concurrency</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-381.78 580.78,-381.78 580.78,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="281.75" y="-345.3" font-family="Helvetica,sans-Serif" font-size="16.00">Concurrency: one event loop per server, bounded workers for headless work</text>
+<g id="clust1" class="cluster">
+<title>cluster_server</title>
+<polygon fill="white" stroke="#9fb3c8" points="63.88,-8 63.88,-139 499.62,-139 499.62,-8 63.88,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="281.75" y="-119.8" font-family="Helvetica,sans-Serif" font-size="16.00">Room server process (single thread)</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_arena</title>
+<polygon fill="white" stroke="#9fb3c8" points="86.38,-147 86.38,-332 485,-332 485,-147 86.38,-147"/>
+<text xml:space="preserve" text-anchor="middle" x="285.69" y="-312.8" font-family="Helvetica,sans-Serif" font-size="16.00">Arena / trainer process</text>
+</g>
+<!-- ws -->
+<g id="node1" class="node">
+<title>ws</title>
+<path fill="#edf4fb" stroke="#244366" d="M202.62,-52C202.62,-52 112.38,-52 112.38,-52 106.38,-52 100.38,-46 100.38,-40 100.38,-40 100.38,-28 100.38,-28 100.38,-22 106.38,-16 112.38,-16 112.38,-16 202.62,-16 202.62,-16 208.62,-16 214.62,-22 214.62,-28 214.62,-28 214.62,-40 214.62,-40 214.62,-46 208.62,-52 202.62,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="157.5" y="-30.12" font-family="Helvetica,sans-Serif" font-size="10.00">WebSocket messages</text>
+</g>
+<!-- room -->
+<g id="node3" class="node">
+<title>room</title>
+<path fill="#dff0e4" stroke="#244366" d="M479.62,-80.88C479.62,-80.88 371.38,-80.88 371.38,-80.88 365.38,-80.88 359.38,-74.88 359.38,-68.88 359.38,-68.88 359.38,-51.12 359.38,-51.12 359.38,-45.12 365.38,-39.12 371.38,-39.12 371.38,-39.12 479.62,-39.12 479.62,-39.12 485.62,-39.12 491.62,-45.12 491.62,-51.12 491.62,-51.12 491.62,-68.88 491.62,-68.88 491.62,-74.88 485.62,-80.88 479.62,-80.88"/>
+<text xml:space="preserve" text-anchor="middle" x="425.5" y="-67.38" font-family="Helvetica,sans-Serif" font-size="10.00">Room (serialized):</text>
+<text xml:space="preserve" text-anchor="middle" x="425.5" y="-56.12" font-family="Helvetica,sans-Serif" font-size="10.00">every state change runs to</text>
+<text xml:space="preserve" text-anchor="middle" x="425.5" y="-44.88" font-family="Helvetica,sans-Serif" font-size="10.00">completion before the next</text>
+</g>
+<!-- ws&#45;&gt;room -->
+<g id="edge1" class="edge">
+<title>ws&#45;&gt;room</title>
+<path fill="none" stroke="#4a6a8b" d="M214.91,-39.51C253.61,-43.3 305.42,-48.36 347.85,-52.51"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="347.47,-55.99 357.76,-53.48 348.15,-49.02 347.47,-55.99"/>
+</g>
+<!-- timers -->
+<g id="node2" class="node">
+<title>timers</title>
+<path fill="#edf4fb" stroke="#244366" d="M231.12,-106C231.12,-106 83.88,-106 83.88,-106 77.88,-106 71.88,-100 71.88,-94 71.88,-94 71.88,-82 71.88,-82 71.88,-76 77.88,-70 83.88,-70 83.88,-70 231.12,-70 231.12,-70 237.12,-70 243.12,-76 243.12,-82 243.12,-82 243.12,-94 243.12,-94 243.12,-100 237.12,-106 231.12,-106"/>
+<text xml:space="preserve" text-anchor="middle" x="157.5" y="-89.75" font-family="Helvetica,sans-Serif" font-size="10.00">Timers: bot pacing,</text>
+<text xml:space="preserve" text-anchor="middle" x="157.5" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00">decision deadline, disconnect grace</text>
+</g>
+<!-- timers&#45;&gt;room -->
+<g id="edge2" class="edge">
+<title>timers&#45;&gt;room</title>
+<path fill="none" stroke="#4a6a8b" d="M243.4,-79.06C276.85,-75.54 315.01,-71.53 347.64,-68.09"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="347.85,-71.59 357.43,-67.06 347.11,-64.63 347.85,-71.59"/>
+</g>
+<!-- main -->
+<g id="node4" class="node">
+<title>main</title>
+<path fill="#edf4fb" stroke="#244366" d="M208.62,-246C208.62,-246 106.38,-246 106.38,-246 100.38,-246 94.38,-240 94.38,-234 94.38,-234 94.38,-222 94.38,-222 94.38,-216 100.38,-210 106.38,-210 106.38,-210 208.62,-210 208.62,-210 214.62,-210 220.62,-216 220.62,-222 220.62,-222 220.62,-234 220.62,-234 220.62,-240 214.62,-246 208.62,-246"/>
+<text xml:space="preserve" text-anchor="middle" x="157.5" y="-229.75" font-family="Helvetica,sans-Serif" font-size="10.00">Main thread: plan, results</text>
+<text xml:space="preserve" text-anchor="middle" x="157.5" y="-218.5" font-family="Helvetica,sans-Serif" font-size="10.00">ordered by task index</text>
+</g>
+<!-- w1 -->
+<g id="node5" class="node">
+<title>w1</title>
+<path fill="#edf4fb" stroke="#244366" d="M463.5,-245C463.5,-245 387.5,-245 387.5,-245 381.5,-245 375.5,-239 375.5,-233 375.5,-233 375.5,-221 375.5,-221 375.5,-215 381.5,-209 387.5,-209 387.5,-209 463.5,-209 463.5,-209 469.5,-209 475.5,-215 475.5,-221 475.5,-221 475.5,-233 475.5,-233 475.5,-239 469.5,-245 463.5,-245"/>
+<text xml:space="preserve" text-anchor="middle" x="425.5" y="-228.75" font-family="Helvetica,sans-Serif" font-size="10.00">worker 1</text>
+<text xml:space="preserve" text-anchor="middle" x="425.5" y="-217.5" font-family="Helvetica,sans-Serif" font-size="10.00">one game at a time</text>
+</g>
+<!-- main&#45;&gt;w1 -->
+<g id="edge3" class="edge">
+<title>main&#45;&gt;w1</title>
+<path fill="none" stroke="#4a6a8b" d="M221.03,-217.56C234.23,-215.77 248.11,-214.18 261.12,-213.25 296.7,-210.71 305.83,-210.33 341.38,-213.25 348.82,-213.86 356.6,-214.78 364.29,-215.85"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="363.53,-219.27 373.94,-217.29 364.57,-212.35 363.53,-219.27"/>
+<text xml:space="preserve" text-anchor="middle" x="301.25" y="-214.45" font-family="Helvetica,sans-Serif" font-size="9.00">GameSpec</text>
+</g>
+<!-- w2 -->
+<g id="node6" class="node">
+<title>w2</title>
+<path fill="#edf4fb" stroke="#244366" d="M440.5,-191C440.5,-191 410.5,-191 410.5,-191 404.5,-191 398.5,-185 398.5,-179 398.5,-179 398.5,-167 398.5,-167 398.5,-161 404.5,-155 410.5,-155 410.5,-155 440.5,-155 440.5,-155 446.5,-155 452.5,-161 452.5,-167 452.5,-167 452.5,-179 452.5,-179 452.5,-185 446.5,-191 440.5,-191"/>
+<text xml:space="preserve" text-anchor="middle" x="425.5" y="-169.12" font-family="Helvetica,sans-Serif" font-size="10.00">worker 2</text>
+</g>
+<!-- main&#45;&gt;w2 -->
+<g id="edge4" class="edge">
+<title>main&#45;&gt;w2</title>
+<path fill="none" stroke="#4a6a8b" d="M219.86,-209.52C271.44,-197.32 343.51,-182.73 386.93,-175.9"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="387.24,-179.39 396.61,-174.44 386.2,-172.46 387.24,-179.39"/>
+</g>
+<!-- wn -->
+<g id="node7" class="node">
+<title>wn</title>
+<path fill="#edf4fb" stroke="#244366" d="M465,-299C465,-299 386,-299 386,-299 380,-299 374,-293 374,-287 374,-287 374,-275 374,-275 374,-269 380,-263 386,-263 386,-263 465,-263 465,-263 471,-263 477,-269 477,-275 477,-275 477,-287 477,-287 477,-293 471,-299 465,-299"/>
+<text xml:space="preserve" text-anchor="middle" x="425.5" y="-277.12" font-family="Helvetica,sans-Serif" font-size="10.00">worker N (cores &#45; 1)</text>
+</g>
+<!-- main&#45;&gt;wn -->
+<g id="edge5" class="edge">
+<title>main&#45;&gt;wn</title>
+<path fill="none" stroke="#4a6a8b" d="M221.1,-233.64C234.3,-236.37 248.15,-239.36 261.12,-242 294.6,-248.82 332.07,-255.75 362.68,-262.12"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="361.63,-265.48 372.14,-264.13 363.09,-258.63 361.63,-265.48"/>
+</g>
+<!-- w1&#45;&gt;main -->
+<g id="edge6" class="edge">
+<title>w1&#45;&gt;main</title>
+<path fill="none" stroke="#4a6a8b" d="M375.38,-227.18C335.23,-227.34 277.86,-227.55 232.2,-227.72"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="232.37,-224.22 222.38,-227.76 232.39,-231.22 232.37,-224.22"/>
+<text xml:space="preserve" text-anchor="middle" x="301.25" y="-238.54" font-family="Helvetica,sans-Serif" font-size="9.00">record + samples</text>
+<text xml:space="preserve" text-anchor="middle" x="301.25" y="-228.79" font-family="Helvetica,sans-Serif" font-size="9.00">(transferred buffers)</text>
+</g>
+<!-- w2&#45;&gt;main -->
+<g id="edge7" class="edge">
+<title>w2&#45;&gt;main</title>
+<path fill="none" stroke="#4a6a8b" d="M398.31,-182.64C360.05,-193.08 287.39,-208.73 232.04,-218.9"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="231.57,-215.43 222.35,-220.66 232.82,-222.32 231.57,-215.43"/>
+</g>
+<!-- wn&#45;&gt;main -->
+<g id="edge8" class="edge">
+<title>wn&#45;&gt;main</title>
+<path fill="none" stroke="#4a6a8b" d="M373.62,-279.92C341.34,-275.46 298.71,-267.66 261.12,-260 245.5,-256.82 228.6,-253.13 213.11,-249.3"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="214.14,-245.95 203.58,-246.86 212.4,-252.73 214.14,-245.95"/>
+</g>
+</g>
+</svg>

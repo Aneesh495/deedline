@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: Continuations Pages: 1 -->
+<svg width="589pt" height="728pt"
+ viewBox="0.00 0.00 589.00 728.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 711.03)">
+<title>Continuations</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-711.03 571.4,-711.03 571.4,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="277.06" y="-674.55" font-family="Helvetica,sans-Serif" font-size="16.00">Continuation stack: decision frames wait, operation frames run</text>
+<!-- turn -->
+<g id="node1" class="node">
+<title>turn</title>
+<path fill="#dff0e4" stroke="#244366" d="M350.38,-669.25C350.38,-669.25 253.38,-669.25 253.38,-669.25 247.38,-669.25 241.38,-663.25 241.38,-657.25 241.38,-657.25 241.38,-639.5 241.38,-639.5 241.38,-633.5 247.38,-627.5 253.38,-627.5 253.38,-627.5 350.38,-627.5 350.38,-627.5 356.38,-627.5 362.38,-633.5 362.38,-639.5 362.38,-639.5 362.38,-657.25 362.38,-657.25 362.38,-663.25 356.38,-669.25 350.38,-669.25"/>
+<text xml:space="preserve" text-anchor="middle" x="301.88" y="-655.75" font-family="Helvetica,sans-Serif" font-size="10.00">turn {step: pre|post}</text>
+<text xml:space="preserve" text-anchor="middle" x="301.88" y="-644.5" font-family="Helvetica,sans-Serif" font-size="10.00">(decision: roll / end turn,</text>
+<text xml:space="preserve" text-anchor="middle" x="301.88" y="-633.25" font-family="Helvetica,sans-Serif" font-size="10.00">management, trades)</text>
+</g>
+<!-- opLand -->
+<g id="node2" class="node">
+<title>opLand</title>
+<path fill="#fff6df" stroke="#244366" d="M223,-520C223,-520 90.75,-520 90.75,-520 84.75,-520 78.75,-514 78.75,-508 78.75,-508 78.75,-496 78.75,-496 78.75,-490 84.75,-484 90.75,-484 90.75,-484 223,-484 223,-484 229,-484 235,-490 235,-496 235,-496 235,-508 235,-508 235,-514 229,-520 223,-520"/>
+<text xml:space="preserve" text-anchor="middle" x="156.88" y="-498.12" font-family="Helvetica,sans-Serif" font-size="10.00">opLand {seat, space, mod, dice}</text>
+</g>
+<!-- turn&#45;&gt;opLand -->
+<g id="edge1" class="edge">
+<title>turn&#45;&gt;opLand</title>
+<path fill="none" stroke="#4a6a8b" d="M241.22,-637.48C213.61,-629.75 183.15,-616.03 165.12,-591.75 152.43,-574.65 151,-550.28 152.39,-531.4"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="155.85,-532.02 153.43,-521.7 148.89,-531.28 155.85,-532.02"/>
+<text xml:space="preserve" text-anchor="middle" x="198.5" y="-570.08" font-family="Helvetica,sans-Serif" font-size="9.00">roll / jail doubles</text>
+</g>
+<!-- opJail -->
+<g id="node8" class="node">
+<title>opJail</title>
+<path fill="#fff6df" stroke="#244366" d="M348.88,-591.75C348.88,-591.75 254.88,-591.75 254.88,-591.75 248.88,-591.75 242.88,-585.75 242.88,-579.75 242.88,-579.75 242.88,-567.75 242.88,-567.75 242.88,-561.75 248.88,-555.75 254.88,-555.75 254.88,-555.75 348.88,-555.75 348.88,-555.75 354.88,-555.75 360.88,-561.75 360.88,-567.75 360.88,-567.75 360.88,-579.75 360.88,-579.75 360.88,-585.75 354.88,-591.75 348.88,-591.75"/>
+<text xml:space="preserve" text-anchor="middle" x="301.88" y="-575.5" font-family="Helvetica,sans-Serif" font-size="10.00">opJailMove {seat, total}</text>
+<text xml:space="preserve" text-anchor="middle" x="301.88" y="-564.25" font-family="Helvetica,sans-Serif" font-size="10.00">(after forced fine)</text>
+</g>
+<!-- turn&#45;&gt;opJail -->
+<g id="edge2" class="edge">
+<title>turn&#45;&gt;opJail</title>
+<path fill="none" stroke="#4a6a8b" d="M301.88,-627.14C301.88,-619.79 301.88,-611.32 301.88,-603.38"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="305.38,-603.43 301.88,-593.43 298.38,-603.43 305.38,-603.43"/>
+<text xml:space="preserve" text-anchor="middle" x="339.38" y="-605.95" font-family="Helvetica,sans-Serif" font-size="9.00">third failed attempt</text>
+</g>
+<!-- shortage -->
+<g id="node9" class="node">
+<title>shortage</title>
+<path fill="#dff0e4" stroke="#244366" d="M537.25,-591.75C537.25,-591.75 394.5,-591.75 394.5,-591.75 388.5,-591.75 382.5,-585.75 382.5,-579.75 382.5,-579.75 382.5,-567.75 382.5,-567.75 382.5,-561.75 388.5,-555.75 394.5,-555.75 394.5,-555.75 537.25,-555.75 537.25,-555.75 543.25,-555.75 549.25,-561.75 549.25,-567.75 549.25,-567.75 549.25,-579.75 549.25,-579.75 549.25,-585.75 543.25,-591.75 537.25,-591.75"/>
+<text xml:space="preserve" text-anchor="middle" x="465.88" y="-569.88" font-family="Helvetica,sans-Serif" font-size="10.00">shortage {eligible, sealed declared}</text>
+</g>
+<!-- turn&#45;&gt;shortage -->
+<g id="edge12" class="edge">
+<title>turn&#45;&gt;shortage</title>
+<path fill="none" stroke="#4a6a8b" d="M352.4,-627.08C362.22,-623 372.4,-618.69 381.88,-614.5 394.33,-609 407.7,-602.81 420.02,-596.98"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="421.2,-600.29 428.73,-592.84 418.19,-593.97 421.2,-600.29"/>
+<text xml:space="preserve" text-anchor="middle" x="446.28" y="-605.95" font-family="Helvetica,sans-Serif" font-size="9.00">build when contested</text>
+</g>
+<!-- buy -->
+<g id="node3" class="node">
+<title>buy</title>
+<path fill="#dff0e4" stroke="#244366" d="M79.75,-373C79.75,-373 12,-373 12,-373 6,-373 0,-367 0,-361 0,-361 0,-349 0,-349 0,-343 6,-337 12,-337 12,-337 79.75,-337 79.75,-337 85.75,-337 91.75,-343 91.75,-349 91.75,-349 91.75,-361 91.75,-361 91.75,-367 85.75,-373 79.75,-373"/>
+<text xml:space="preserve" text-anchor="middle" x="45.88" y="-351.12" font-family="Helvetica,sans-Serif" font-size="10.00">buy {seat, space}</text>
+</g>
+<!-- opLand&#45;&gt;buy -->
+<g id="edge4" class="edge">
+<title>opLand&#45;&gt;buy</title>
+<path fill="none" stroke="#4a6a8b" d="M78.5,-487.6C62.28,-483.21 48.54,-477.7 43.38,-471 24.46,-446.44 29.4,-409.38 36.23,-384.01"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="39.49,-385.3 38.98,-374.72 32.78,-383.31 39.49,-385.3"/>
+<text xml:space="preserve" text-anchor="middle" x="74.12" y="-449.32" font-family="Helvetica,sans-Serif" font-size="9.00">unowned deed</text>
+</g>
+<!-- debt -->
+<g id="node5" class="node">
+<title>debt</title>
+<path fill="#dff0e4" stroke="#244366" d="M256.75,-252.25C256.75,-252.25 135,-252.25 135,-252.25 129,-252.25 123,-246.25 123,-240.25 123,-240.25 123,-228.25 123,-228.25 123,-222.25 129,-216.25 135,-216.25 135,-216.25 256.75,-216.25 256.75,-216.25 262.75,-216.25 268.75,-222.25 268.75,-228.25 268.75,-228.25 268.75,-240.25 268.75,-240.25 268.75,-246.25 262.75,-252.25 256.75,-252.25"/>
+<text xml:space="preserve" text-anchor="middle" x="195.88" y="-230.38" font-family="Helvetica,sans-Serif" font-size="10.00">debt {debtor, creditor, amount}</text>
+</g>
+<!-- opLand&#45;&gt;debt -->
+<g id="edge5" class="edge">
+<title>opLand&#45;&gt;debt</title>
+<path fill="none" stroke="#4a6a8b" d="M150.21,-483.77C148.88,-479.64 147.65,-475.21 146.88,-471 136.14,-412.41 133.73,-394.6 148.88,-337 155.84,-310.52 169.34,-282.41 180.1,-262.46"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="183.07,-264.32 184.85,-253.88 176.94,-260.93 183.07,-264.32"/>
+<text xml:space="preserve" text-anchor="middle" x="177.38" y="-351.32" font-family="Helvetica,sans-Serif" font-size="9.00">rent / tax short</text>
+</g>
+<!-- card -->
+<g id="node7" class="node">
+<title>card</title>
+<path fill="white" stroke="none" d="M301.75,-422C301.75,-422 168,-422 168,-422 162,-422 156,-416 156,-410 156,-410 156,-398 156,-398 156,-392 162,-386 168,-386 168,-386 301.75,-386 301.75,-386 307.75,-386 313.75,-392 313.75,-398 313.75,-398 313.75,-410 313.75,-410 313.75,-416 307.75,-422 301.75,-422"/>
+<text xml:space="preserve" text-anchor="middle" x="234.88" y="-405.75" font-family="Helvetica,sans-Serif" font-size="10.00">drawCard: return card to bottom,</text>
+<text xml:space="preserve" text-anchor="middle" x="234.88" y="-394.5" font-family="Helvetica,sans-Serif" font-size="10.00">then apply effect</text>
+</g>
+<!-- opLand&#45;&gt;card -->
+<g id="edge6" class="edge">
+<title>opLand&#45;&gt;card</title>
+<path fill="none" stroke="#4a6a8b" d="M153.36,-483.61C151.47,-469.22 151.29,-448.96 161.38,-435 163.03,-432.7 164.9,-430.58 166.93,-428.62"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="168.64,-431.74 174.3,-422.78 164.29,-426.25 168.64,-431.74"/>
+<text xml:space="preserve" text-anchor="middle" x="184.62" y="-449.32" font-family="Helvetica,sans-Serif" font-size="9.00">deck space</text>
+</g>
+<!-- auction -->
+<g id="node4" class="node">
+<title>auction</title>
+<path fill="#dff0e4" stroke="#244366" d="M261.75,-107.75C261.75,-107.75 80,-107.75 80,-107.75 74,-107.75 68,-101.75 68,-95.75 68,-95.75 68,-83.75 68,-83.75 68,-77.75 74,-71.75 80,-71.75 80,-71.75 261.75,-71.75 261.75,-71.75 267.75,-71.75 273.75,-77.75 273.75,-83.75 273.75,-83.75 273.75,-95.75 273.75,-95.75 273.75,-101.75 267.75,-107.75 261.75,-107.75"/>
+<text xml:space="preserve" text-anchor="middle" x="170.88" y="-85.88" font-family="Helvetica,sans-Serif" font-size="10.00">auction {item, bidders, high, leader, passed}</text>
+</g>
+<!-- buy&#45;&gt;auction -->
+<g id="edge11" class="edge">
+<title>buy&#45;&gt;auction</title>
+<path fill="none" stroke="#4a6a8b" d="M50.54,-336.68C54.61,-320.01 59.88,-294.03 59.88,-271.12 59.88,-271.12 59.88,-271.12 59.88,-151.75 59.88,-134.7 70.05,-122.39 84.25,-113.5"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="85.65,-116.72 92.76,-108.86 82.3,-110.58 85.65,-116.72"/>
+<text xml:space="preserve" text-anchor="middle" x="74.88" y="-230.57" font-family="Helvetica,sans-Serif" font-size="9.00">decline</text>
+</g>
+<!-- place -->
+<g id="node11" class="node">
+<title>place</title>
+<path fill="#dff0e4" stroke="#244366" d="M218.25,-36C218.25,-36 123.5,-36 123.5,-36 117.5,-36 111.5,-30 111.5,-24 111.5,-24 111.5,-12 111.5,-12 111.5,-6 117.5,0 123.5,0 123.5,0 218.25,0 218.25,0 224.25,0 230.25,-6 230.25,-12 230.25,-12 230.25,-24 230.25,-24 230.25,-30 224.25,-36 218.25,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="170.88" y="-14.12" font-family="Helvetica,sans-Serif" font-size="10.00">place {seat, type, price}</text>
+</g>
+<!-- auction&#45;&gt;place -->
+<g id="edge15" class="edge">
+<title>auction&#45;&gt;place</title>
+<path fill="none" stroke="#4a6a8b" d="M170.88,-71.51C170.88,-64.24 170.88,-55.6 170.88,-47.43"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="174.38,-47.56 170.88,-37.56 167.38,-47.56 174.38,-47.56"/>
+<text xml:space="preserve" text-anchor="middle" x="197.12" y="-50.2" font-family="Helvetica,sans-Serif" font-size="9.00">building won</text>
+</g>
+<!-- queue -->
+<g id="node12" class="node">
+<title>queue</title>
+<path fill="#fff6df" stroke="#244366" d="M223.12,-170.75C223.12,-170.75 118.62,-170.75 118.62,-170.75 112.63,-170.75 106.62,-164.75 106.62,-158.75 106.62,-158.75 106.62,-146.75 106.62,-146.75 106.62,-140.75 112.62,-134.75 118.62,-134.75 118.62,-134.75 223.12,-134.75 223.12,-134.75 229.12,-134.75 235.12,-140.75 235.12,-146.75 235.12,-146.75 235.12,-158.75 235.12,-158.75 235.12,-164.75 229.12,-170.75 223.12,-170.75"/>
+<text xml:space="preserve" text-anchor="middle" x="170.88" y="-154.5" font-family="Helvetica,sans-Serif" font-size="10.00">opAuctionQueue {spaces}</text>
+<text xml:space="preserve" text-anchor="middle" x="170.88" y="-143.25" font-family="Helvetica,sans-Serif" font-size="10.00">(bank bankruptcy)</text>
+</g>
+<!-- debt&#45;&gt;queue -->
+<g id="edge16" class="edge">
+<title>debt&#45;&gt;queue</title>
+<path fill="none" stroke="#4a6a8b" d="M190.45,-216C187.33,-206.07 183.32,-193.34 179.75,-181.98"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="183.17,-181.17 176.83,-172.69 176.49,-183.27 183.17,-181.17"/>
+<text xml:space="preserve" text-anchor="middle" x="220.47" y="-189.82" font-family="Helvetica,sans-Serif" font-size="9.00">bankrupt to bank</text>
+</g>
+<!-- fee -->
+<g id="node13" class="node">
+<title>fee</title>
+<path fill="#dff0e4" stroke="#244366" d="M376.25,-170.75C376.25,-170.75 269.5,-170.75 269.5,-170.75 263.5,-170.75 257.5,-164.75 257.5,-158.75 257.5,-158.75 257.5,-146.75 257.5,-146.75 257.5,-140.75 263.5,-134.75 269.5,-134.75 269.5,-134.75 376.25,-134.75 376.25,-134.75 382.25,-134.75 388.25,-140.75 388.25,-146.75 388.25,-146.75 388.25,-158.75 388.25,-158.75 388.25,-164.75 382.25,-170.75 376.25,-170.75"/>
+<text xml:space="preserve" text-anchor="middle" x="322.88" y="-154.5" font-family="Helvetica,sans-Serif" font-size="10.00">transferFee {seat, spaces}</text>
+<text xml:space="preserve" text-anchor="middle" x="322.88" y="-143.25" font-family="Helvetica,sans-Serif" font-size="10.00">(variant profile only)</text>
+</g>
+<!-- debt&#45;&gt;fee -->
+<g id="edge18" class="edge">
+<title>debt&#45;&gt;fee</title>
+<path fill="none" stroke="#4a6a8b" d="M236.55,-215.89C244.46,-212.04 252.56,-207.76 259.88,-203.25 271.78,-195.91 284.05,-186.7 294.57,-178.23"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="296.64,-181.05 302.13,-171.99 292.19,-175.65 296.64,-181.05"/>
+<text xml:space="preserve" text-anchor="middle" x="323.6" y="-194.7" font-family="Helvetica,sans-Serif" font-size="9.00">bankrupt to player</text>
+<text xml:space="preserve" text-anchor="middle" x="323.6" y="-184.95" font-family="Helvetica,sans-Serif" font-size="9.00">(variant)</text>
+</g>
+<!-- opPay -->
+<g id="node6" class="node">
+<title>opPay</title>
+<path fill="#fff6df" stroke="#244366" d="M420,-324C420,-324 287.75,-324 287.75,-324 281.75,-324 275.75,-318 275.75,-312 275.75,-312 275.75,-300 275.75,-300 275.75,-294 281.75,-288 287.75,-288 287.75,-288 420,-288 420,-288 426,-288 432,-294 432,-300 432,-300 432,-312 432,-312 432,-318 426,-324 420,-324"/>
+<text xml:space="preserve" text-anchor="middle" x="353.88" y="-307.75" font-family="Helvetica,sans-Serif" font-size="10.00">opPay {queue}</text>
+<text xml:space="preserve" text-anchor="middle" x="353.88" y="-296.5" font-family="Helvetica,sans-Serif" font-size="10.00">(pay or collect from each player)</text>
+</g>
+<!-- opPay&#45;&gt;debt -->
+<g id="edge10" class="edge">
+<title>opPay&#45;&gt;debt</title>
+<path fill="none" stroke="#4a6a8b" d="M314.41,-287.58C293.58,-278.38 267.81,-267.01 245.62,-257.21"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="247.33,-254.14 236.77,-253.3 244.5,-260.54 247.33,-254.14"/>
+<text xml:space="preserve" text-anchor="middle" x="307.21" y="-266.45" font-family="Helvetica,sans-Serif" font-size="9.00">payer short</text>
+</g>
+<!-- card&#45;&gt;opLand -->
+<g id="edge7" class="edge">
+<title>card&#45;&gt;opLand</title>
+<path fill="none" stroke="#4a6a8b" d="M231.54,-421.81C227.97,-436.21 221.1,-456.82 208.88,-471 207.22,-472.92 205.4,-474.75 203.48,-476.49"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="201.4,-473.67 195.66,-482.57 205.7,-479.19 201.4,-473.67"/>
+<text xml:space="preserve" text-anchor="middle" x="259.01" y="-449.32" font-family="Helvetica,sans-Serif" font-size="9.00">movement card</text>
+</g>
+<!-- card&#45;&gt;debt -->
+<g id="edge9" class="edge">
+<title>card&#45;&gt;debt</title>
+<path fill="none" stroke="#4a6a8b" d="M227.74,-386.05C221.38,-370.26 212.3,-345.93 207.12,-324 202.45,-304.2 199.61,-281.43 197.96,-263.91"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="201.45,-263.63 197.1,-253.96 194.47,-264.23 201.45,-263.63"/>
+<text xml:space="preserve" text-anchor="middle" x="236" y="-302.32" font-family="Helvetica,sans-Serif" font-size="9.00">payment short</text>
+</g>
+<!-- card&#45;&gt;opPay -->
+<g id="edge8" class="edge">
+<title>card&#45;&gt;opPay</title>
+<path fill="none" stroke="#4a6a8b" d="M255.88,-386.06C274.59,-370.96 302.21,-348.68 323.37,-331.61"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="325.52,-334.37 331.1,-325.37 321.12,-328.93 325.52,-334.37"/>
+<text xml:space="preserve" text-anchor="middle" x="339.38" y="-351.32" font-family="Helvetica,sans-Serif" font-size="9.00">each player</text>
+</g>
+<!-- opJail&#45;&gt;opLand -->
+<g id="edge3" class="edge">
+<title>opJail&#45;&gt;opLand</title>
+<path fill="none" stroke="#4a6a8b" d="M265.66,-555.33C246.8,-546.26 223.53,-535.06 203.36,-525.36"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="205.02,-522.28 194.5,-521.1 201.99,-528.59 205.02,-522.28"/>
+</g>
+<!-- sale -->
+<g id="node10" class="node">
+<title>sale</title>
+<path fill="#fff6df" stroke="#244366" d="M542.12,-471C542.12,-471 389.62,-471 389.62,-471 383.62,-471 377.62,-465 377.62,-459 377.62,-459 377.62,-447 377.62,-447 377.62,-441 383.62,-435 389.62,-435 389.62,-435 542.12,-435 542.12,-435 548.12,-435 554.12,-441 554.12,-447 554.12,-447 554.12,-459 554.12,-459 554.12,-465 548.12,-471 542.12,-471"/>
+<text xml:space="preserve" text-anchor="middle" x="465.88" y="-449.12" font-family="Helvetica,sans-Serif" font-size="10.00">opShortageSale {demand, remaining}</text>
+</g>
+<!-- shortage&#45;&gt;sale -->
+<g id="edge13" class="edge">
+<title>shortage&#45;&gt;sale</title>
+<path fill="none" stroke="#4a6a8b" d="M465.88,-555.48C465.88,-536.4 465.88,-505.36 465.88,-482.62"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="469.38,-482.8 465.88,-472.8 462.38,-482.8 469.38,-482.8"/>
+<text xml:space="preserve" text-anchor="middle" x="498.12" y="-534.2" font-family="Helvetica,sans-Serif" font-size="9.00">demand &gt; stock</text>
+</g>
+<!-- sale&#45;&gt;auction -->
+<g id="edge14" class="edge">
+<title>sale&#45;&gt;auction</title>
+<path fill="none" stroke="#4a6a8b" d="M465.88,-434.66C465.88,-415.43 465.88,-383.5 465.88,-356 465.88,-356 465.88,-356 465.88,-151.75 465.88,-113.25 368.3,-98.86 285.38,-93.58"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="285.75,-90.09 275.56,-93 285.34,-97.08 285.75,-90.09"/>
+<text xml:space="preserve" text-anchor="middle" x="482.38" y="-266.45" font-family="Helvetica,sans-Serif" font-size="9.00">one unit</text>
+</g>
+<!-- queue&#45;&gt;auction -->
+<g id="edge17" class="edge">
+<title>queue&#45;&gt;auction</title>
+<path fill="none" stroke="#4a6a8b" d="M170.88,-134.43C170.88,-129.63 170.88,-124.28 170.88,-119.02"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="174.38,-119.41 170.88,-109.41 167.38,-119.41 174.38,-119.41"/>
+</g>
+</g>
+</svg>

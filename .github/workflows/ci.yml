@@ -1,0 +1,58 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Type check and build the client
+        run: make build
+      - name: Doctor
+        run: make doctor
+      - name: Model artifacts match the plan
+        run: make data
+      - name: Unit, property, differential and server tests
+        run: npx vitest run
+      - name: Headless demo with replay and ledger audit
+        run: make demo
+      - name: Documentation links and prose
+        run: |
+          sudo apt-get install -y graphviz > /dev/null
+          node tools/docs.ts --check
+      - name: Browser walkthrough and first-session tasks
+        run: |
+          npx playwright install --with-deps chromium-headless-shell
+          npx playwright test
+        env:
+          EVIDENCE_DIR: ci-evidence
+      - name: Diagnostic acceptance bundle and verifier negative controls
+        run: |
+          node tools/acceptance.ts --run-id ci-${{ github.run_id }} --profile diag --negative true || test $? -eq 3
+      - name: Release packaging
+        run: |
+          git status --porcelain
+          tools/release.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-evidence
+          path: |
+            ci-evidence
+            evidence/diag-ci-*/VERIFY.json
+            evidence/diag-ci-*/NEGATIVE_CONTROLS.json
+          retention-days: 14

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: DataPath Pages: 1 -->
+<svg width="417pt" height="723pt"
+ viewBox="0.00 0.00 417.00 723.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 705.28)">
+<title>DataPath</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-705.28 399.74,-705.28 399.74,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="191.23" y="-668.8" font-family="Helvetica,sans-Serif" font-size="16.00">One command from click to every screen</text>
+<!-- click -->
+<g id="node1" class="node">
+<title>click</title>
+<path fill="#edf4fb" stroke="#244366" d="M187.12,-663.5C187.12,-663.5 63.13,-663.5 63.13,-663.5 57.13,-663.5 51.12,-657.5 51.12,-651.5 51.12,-651.5 51.12,-639.5 51.12,-639.5 51.12,-633.5 57.12,-627.5 63.12,-627.5 63.12,-627.5 187.12,-627.5 187.12,-627.5 193.12,-627.5 199.12,-633.5 199.12,-639.5 199.12,-639.5 199.12,-651.5 199.12,-651.5 199.12,-657.5 193.12,-663.5 187.12,-663.5"/>
+<text xml:space="preserve" text-anchor="middle" x="125.12" y="-647.25" font-family="Helvetica,sans-Serif" font-size="10.00">Player clicks &quot;Bid 11&quot;</text>
+<text xml:space="preserve" text-anchor="middle" x="125.12" y="-636" font-family="Helvetica,sans-Serif" font-size="10.00">ActButton (DecisionPanel.tsx)</text>
+</g>
+<!-- why -->
+<g id="node2" class="node">
+<title>why</title>
+<path fill="#fff6df" stroke="#244366" d="M156.25,-593.75C156.25,-593.75 12,-593.75 12,-593.75 6,-593.75 0,-587.75 0,-581.75 0,-581.75 0,-569.75 0,-569.75 0,-563.75 6,-557.75 12,-557.75 12,-557.75 156.25,-557.75 156.25,-557.75 162.25,-557.75 168.25,-563.75 168.25,-569.75 168.25,-569.75 168.25,-581.75 168.25,-581.75 168.25,-587.75 162.25,-593.75 156.25,-593.75"/>
+<text xml:space="preserve" text-anchor="middle" x="84.12" y="-577.5" font-family="Helvetica,sans-Serif" font-size="10.00">whyNot(): engine validate() on a</text>
+<text xml:space="preserve" text-anchor="middle" x="84.12" y="-566.25" font-family="Helvetica,sans-Serif" font-size="10.00">determinized copy of the projection</text>
+</g>
+<!-- click&#45;&gt;why -->
+<g id="edge1" class="edge">
+<title>click&#45;&gt;why</title>
+<path fill="none" stroke="#4a6a8b" stroke-dasharray="5,2" d="M114.57,-627.05C110.23,-619.89 105.11,-611.42 100.32,-603.5"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="103.46,-601.94 95.29,-595.2 97.47,-605.57 103.46,-601.94"/>
+<text xml:space="preserve" text-anchor="middle" x="139.33" y="-606.95" font-family="Helvetica,sans-Serif" font-size="9.00">before enabling</text>
+</g>
+<!-- send -->
+<g id="node3" class="node">
+<title>send</title>
+<path fill="#edf4fb" stroke="#244366" d="M297.5,-593.75C297.5,-593.75 202.75,-593.75 202.75,-593.75 196.75,-593.75 190.75,-587.75 190.75,-581.75 190.75,-581.75 190.75,-569.75 190.75,-569.75 190.75,-563.75 196.75,-557.75 202.75,-557.75 202.75,-557.75 297.5,-557.75 297.5,-557.75 303.5,-557.75 309.5,-563.75 309.5,-569.75 309.5,-569.75 309.5,-581.75 309.5,-581.75 309.5,-587.75 303.5,-593.75 297.5,-593.75"/>
+<text xml:space="preserve" text-anchor="middle" x="250.12" y="-577.5" font-family="Helvetica,sans-Serif" font-size="10.00">RemoteSource.send()</text>
+<text xml:space="preserve" text-anchor="middle" x="250.12" y="-566.25" font-family="Helvetica,sans-Serif" font-size="10.00">{t:&#39;cmd&#39;, id, seq, action}</text>
+</g>
+<!-- click&#45;&gt;send -->
+<g id="edge2" class="edge">
+<title>click&#45;&gt;send</title>
+<path fill="none" stroke="#4a6a8b" d="M157.32,-627.05C172.77,-618.68 191.49,-608.53 208.06,-599.55"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="209.59,-602.7 216.71,-594.86 206.25,-596.55 209.59,-602.7"/>
+</g>
+<!-- parse -->
+<g id="node4" class="node">
+<title>parse</title>
+<path fill="#edf4fb" stroke="#244366" d="M308.75,-532.75C308.75,-532.75 191.5,-532.75 191.5,-532.75 185.5,-532.75 179.5,-526.75 179.5,-520.75 179.5,-520.75 179.5,-508.75 179.5,-508.75 179.5,-502.75 185.5,-496.75 191.5,-496.75 191.5,-496.75 308.75,-496.75 308.75,-496.75 314.75,-496.75 320.75,-502.75 320.75,-508.75 320.75,-508.75 320.75,-520.75 320.75,-520.75 320.75,-526.75 314.75,-532.75 308.75,-532.75"/>
+<text xml:space="preserve" text-anchor="middle" x="250.12" y="-516.5" font-family="Helvetica,sans-Serif" font-size="10.00">parseClientMessage()</text>
+<text xml:space="preserve" text-anchor="middle" x="250.12" y="-505.25" font-family="Helvetica,sans-Serif" font-size="10.00">shape, size and type checks</text>
+</g>
+<!-- send&#45;&gt;parse -->
+<g id="edge3" class="edge">
+<title>send&#45;&gt;parse</title>
+<path fill="none" stroke="#4a6a8b" d="M250.12,-557.37C250.12,-553.32 250.12,-548.91 250.12,-544.52"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="253.63,-544.73 250.13,-534.73 246.63,-544.73 253.63,-544.73"/>
+</g>
+<!-- rate -->
+<g id="node5" class="node">
+<title>rate</title>
+<path fill="#edf4fb" stroke="#244366" d="M308.38,-471.75C308.38,-471.75 191.88,-471.75 191.88,-471.75 185.88,-471.75 179.88,-465.75 179.88,-459.75 179.88,-459.75 179.88,-447.75 179.88,-447.75 179.88,-441.75 185.88,-435.75 191.88,-435.75 191.88,-435.75 308.38,-435.75 308.38,-435.75 314.38,-435.75 320.38,-441.75 320.38,-447.75 320.38,-447.75 320.38,-459.75 320.38,-459.75 320.38,-465.75 314.38,-471.75 308.38,-471.75"/>
+<text xml:space="preserve" text-anchor="middle" x="250.12" y="-455.5" font-family="Helvetica,sans-Serif" font-size="10.00">Per&#45;connection token bucket</text>
+<text xml:space="preserve" text-anchor="middle" x="250.12" y="-444.25" font-family="Helvetica,sans-Serif" font-size="10.00">(rateLimited reject)</text>
+</g>
+<!-- parse&#45;&gt;rate -->
+<g id="edge4" class="edge">
+<title>parse&#45;&gt;rate</title>
+<path fill="none" stroke="#4a6a8b" d="M250.12,-496.37C250.12,-492.32 250.12,-487.91 250.12,-483.52"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="253.63,-483.73 250.13,-473.73 246.63,-483.73 253.63,-483.73"/>
+</g>
+<!-- room -->
+<g id="node6" class="node">
+<title>room</title>
+<path fill="#edf4fb" stroke="#244366" d="M297.5,-410.75C297.5,-410.75 202.75,-410.75 202.75,-410.75 196.75,-410.75 190.75,-404.75 190.75,-398.75 190.75,-398.75 190.75,-386.75 190.75,-386.75 190.75,-380.75 196.75,-374.75 202.75,-374.75 202.75,-374.75 297.5,-374.75 297.5,-374.75 303.5,-374.75 309.5,-380.75 309.5,-386.75 309.5,-386.75 309.5,-398.75 309.5,-398.75 309.5,-404.75 303.5,-410.75 297.5,-410.75"/>
+<text xml:space="preserve" text-anchor="middle" x="250.12" y="-394.5" font-family="Helvetica,sans-Serif" font-size="10.00">Room.command()</text>
+<text xml:space="preserve" text-anchor="middle" x="250.12" y="-383.25" font-family="Helvetica,sans-Serif" font-size="10.00">duplicate id? stale seq?</text>
+</g>
+<!-- rate&#45;&gt;room -->
+<g id="edge5" class="edge">
+<title>rate&#45;&gt;room</title>
+<path fill="none" stroke="#4a6a8b" d="M250.12,-435.37C250.12,-431.32 250.12,-426.91 250.12,-422.52"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="253.63,-422.73 250.13,-412.73 246.63,-422.73 253.63,-422.73"/>
+</g>
+<!-- validate -->
+<g id="node7" class="node">
+<title>validate</title>
+<path fill="#dff0e4" stroke="#244366" d="M315.12,-349.75C315.12,-349.75 185.12,-349.75 185.12,-349.75 179.12,-349.75 173.12,-343.75 173.12,-337.75 173.12,-337.75 173.12,-325.75 173.12,-325.75 173.12,-319.75 179.12,-313.75 185.12,-313.75 185.12,-313.75 315.12,-313.75 315.12,-313.75 321.12,-313.75 327.12,-319.75 327.12,-325.75 327.12,-325.75 327.12,-337.75 327.12,-337.75 327.12,-343.75 321.12,-349.75 315.12,-349.75"/>
+<text xml:space="preserve" text-anchor="middle" x="250.12" y="-327.88" font-family="Helvetica,sans-Serif" font-size="10.00">validate(ctx, state, seat, action)</text>
+</g>
+<!-- room&#45;&gt;validate -->
+<g id="edge6" class="edge">
+<title>room&#45;&gt;validate</title>
+<path fill="none" stroke="#4a6a8b" d="M250.12,-374.37C250.12,-370.32 250.12,-365.91 250.12,-361.52"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="253.63,-361.73 250.13,-351.73 246.63,-361.73 253.63,-361.73"/>
+</g>
+<!-- apply -->
+<g id="node8" class="node">
+<title>apply</title>
+<path fill="#dff0e4" stroke="#244366" d="M257.25,-280C257.25,-280 119,-280 119,-280 113,-280 107,-274 107,-268 107,-268 107,-256 107,-256 107,-250 113,-244 119,-244 119,-244 257.25,-244 257.25,-244 263.25,-244 269.25,-250 269.25,-256 269.25,-256 269.25,-268 269.25,-268 269.25,-274 263.25,-280 257.25,-280"/>
+<text xml:space="preserve" text-anchor="middle" x="188.12" y="-263.75" font-family="Helvetica,sans-Serif" font-size="10.00">apply(): execute + run() scheduler</text>
+<text xml:space="preserve" text-anchor="middle" x="188.12" y="-252.5" font-family="Helvetica,sans-Serif" font-size="10.00">until a decision frame</text>
+</g>
+<!-- validate&#45;&gt;apply -->
+<g id="edge7" class="edge">
+<title>validate&#45;&gt;apply</title>
+<path fill="none" stroke="#4a6a8b" d="M234.16,-313.3C227.23,-305.74 218.99,-296.73 211.41,-288.44"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="214.18,-286.28 204.84,-281.27 209.01,-291.01 214.18,-286.28"/>
+<text xml:space="preserve" text-anchor="middle" x="232.96" y="-293.2" font-family="Helvetica,sans-Serif" font-size="9.00">legal</text>
+</g>
+<!-- ack -->
+<g id="node12" class="node">
+<title>ack</title>
+<path fill="#edf4fb" stroke="#244366" d="M336.12,-219C336.12,-219 290.12,-219 290.12,-219 284.12,-219 278.12,-213 278.12,-207 278.12,-207 278.12,-195 278.12,-195 278.12,-189 284.12,-183 290.12,-183 290.12,-183 336.12,-183 336.12,-183 342.12,-183 348.12,-189 348.12,-195 348.12,-195 348.12,-207 348.12,-207 348.12,-213 342.12,-219 336.12,-219"/>
+<text xml:space="preserve" text-anchor="middle" x="313.12" y="-197.12" font-family="Helvetica,sans-Serif" font-size="10.00">ack {id, seq}</text>
+</g>
+<!-- validate&#45;&gt;ack -->
+<g id="edge8" class="edge">
+<title>validate&#45;&gt;ack</title>
+<path fill="none" stroke="#4a6a8b" stroke-dasharray="5,2" d="M260.98,-313.69C266.96,-303.99 274.32,-291.51 280.12,-280 288.3,-263.78 296.27,-245.06 302.33,-230.02"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="305.57,-231.33 306,-220.75 299.06,-228.75 305.57,-231.33"/>
+<text xml:space="preserve" text-anchor="middle" x="339.34" y="-258.32" font-family="Helvetica,sans-Serif" font-size="9.00">reject {code, params}</text>
+</g>
+<!-- journal -->
+<g id="node9" class="node">
+<title>journal</title>
+<path fill="#edf4fb" stroke="#244366" d="M243.62,-219C243.62,-219 92.63,-219 92.63,-219 86.62,-219 80.62,-213 80.62,-207 80.62,-207 80.62,-195 80.62,-195 80.62,-189 86.62,-183 92.62,-183 92.62,-183 243.62,-183 243.62,-183 249.62,-183 255.62,-189 255.62,-195 255.62,-195 255.62,-207 255.62,-207 255.62,-213 249.62,-219 243.62,-219"/>
+<text xml:space="preserve" text-anchor="middle" x="168.12" y="-202.75" font-family="Helvetica,sans-Serif" font-size="10.00">append {n, seat, a, h} to journal.jsonl</text>
+<text xml:space="preserve" text-anchor="middle" x="168.12" y="-191.5" font-family="Helvetica,sans-Serif" font-size="10.00">snapshot every 200 commands</text>
+</g>
+<!-- apply&#45;&gt;journal -->
+<g id="edge9" class="edge">
+<title>apply&#45;&gt;journal</title>
+<path fill="none" stroke="#4a6a8b" d="M182.23,-243.62C180.78,-239.33 179.19,-234.64 177.61,-229.99"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="181.06,-229.24 174.53,-220.9 174.43,-231.49 181.06,-229.24"/>
+</g>
+<!-- apply&#45;&gt;ack -->
+<g id="edge13" class="edge">
+<title>apply&#45;&gt;ack</title>
+<path fill="none" stroke="#4a6a8b" d="M224.95,-243.62C238.27,-237.33 253.46,-230.16 267.44,-223.56"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="268.93,-226.73 276.48,-219.3 265.94,-220.4 268.93,-226.73"/>
+</g>
+<!-- notify -->
+<g id="node10" class="node">
+<title>notify</title>
+<path fill="#edf4fb" stroke="#244366" d="M241.75,-158C241.75,-158 94.5,-158 94.5,-158 88.5,-158 82.5,-152 82.5,-146 82.5,-146 82.5,-134 82.5,-134 82.5,-128 88.5,-122 94.5,-122 94.5,-122 241.75,-122 241.75,-122 247.75,-122 253.75,-128 253.75,-134 253.75,-134 253.75,-146 253.75,-146 253.75,-152 247.75,-158 241.75,-158"/>
+<text xml:space="preserve" text-anchor="middle" x="168.12" y="-136.12" font-family="Helvetica,sans-Serif" font-size="10.00">bots notify(eventsFor(events, seat))</text>
+</g>
+<!-- journal&#45;&gt;notify -->
+<g id="edge10" class="edge">
+<title>journal&#45;&gt;notify</title>
+<path fill="none" stroke="#4a6a8b" d="M168.12,-182.62C168.12,-178.57 168.12,-174.16 168.12,-169.77"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="171.63,-169.98 168.13,-159.98 164.63,-169.98 171.63,-169.98"/>
+</g>
+<!-- fan -->
+<g id="node11" class="node">
+<title>fan</title>
+<path fill="#edf4fb" stroke="#244366" d="M257.88,-97C257.88,-97 78.38,-97 78.38,-97 72.38,-97 66.38,-91 66.38,-85 66.38,-85 66.38,-73 66.38,-73 66.38,-67 72.38,-61 78.38,-61 78.38,-61 257.88,-61 257.88,-61 263.88,-61 269.88,-67 269.88,-73 269.88,-73 269.88,-85 269.88,-85 269.88,-91 263.88,-97 257.88,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="168.12" y="-80.75" font-family="Helvetica,sans-Serif" font-size="10.00">for each connection:</text>
+<text xml:space="preserve" text-anchor="middle" x="168.12" y="-69.5" font-family="Helvetica,sans-Serif" font-size="10.00">observe(state, viewer), legalSet, eventsFor</text>
+</g>
+<!-- notify&#45;&gt;fan -->
+<g id="edge11" class="edge">
+<title>notify&#45;&gt;fan</title>
+<path fill="none" stroke="#4a6a8b" d="M168.12,-121.62C168.12,-117.57 168.12,-113.16 168.12,-108.77"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="171.63,-108.98 168.13,-98.98 164.63,-108.98 171.63,-108.98"/>
+</g>
+<!-- screens -->
+<g id="node13" class="node">
+<title>screens</title>
+<path fill="#edf4fb" stroke="#244366" d="M234.25,-36C234.25,-36 102,-36 102,-36 96,-36 90,-30 90,-24 90,-24 90,-12 90,-12 90,-6 96,0 102,0 102,0 234.25,0 234.25,0 240.25,0 246.25,-6 246.25,-12 246.25,-12 246.25,-24 246.25,-24 246.25,-30 240.25,-36 234.25,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="168.12" y="-19.75" font-family="Helvetica,sans-Serif" font-size="10.00">All screens re&#45;render;</text>
+<text xml:space="preserve" text-anchor="middle" x="168.12" y="-8.5" font-family="Helvetica,sans-Serif" font-size="10.00">dice, toasts and log from events</text>
+</g>
+<!-- fan&#45;&gt;screens -->
+<g id="edge12" class="edge">
+<title>fan&#45;&gt;screens</title>
+<path fill="none" stroke="#4a6a8b" d="M168.12,-60.62C168.12,-56.57 168.12,-52.16 168.12,-47.77"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="171.63,-47.98 168.13,-37.98 164.63,-47.98 171.63,-47.98"/>
+</g>
+</g>
+</svg>

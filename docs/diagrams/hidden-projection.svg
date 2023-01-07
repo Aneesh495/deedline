@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: Hidden Pages: 1 -->
+<svg width="2185pt" height="152pt"
+ viewBox="0.00 0.00 2185.00 152.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 134.78)">
+<title>Hidden</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-134.78 2168.03,-134.78 2168.03,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="1075.38" y="-98.3" font-family="Helvetica,sans-Serif" font-size="16.00">Hidden information and how agents sample it</text>
+<!-- full -->
+<g id="node1" class="node">
+<title>full</title>
+<path fill="#fbeee0" stroke="#244366" d="M12,-14.5C12,-14.5 540.5,-14.5 540.5,-14.5 546.5,-14.5 552.5,-20.5 552.5,-26.5 552.5,-26.5 552.5,-38.5 552.5,-38.5 552.5,-44.5 546.5,-50.5 540.5,-50.5 540.5,-50.5 12,-50.5 12,-50.5 6,-50.5 0,-44.5 0,-38.5 0,-38.5 0,-26.5 0,-26.5 0,-20.5 6,-14.5 12,-14.5"/>
+<text xml:space="preserve" text-anchor="middle" x="42.12" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00">Canonical state</text>
+<polyline fill="none" stroke="#244366" points="84.25,-15.25 84.25,-50.5"/>
+<text xml:space="preserve" text-anchor="middle" x="141" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00">rng words (future dice)</text>
+<polyline fill="none" stroke="#244366" points="197.75,-15.25 197.75,-50.5"/>
+<text xml:space="preserve" text-anchor="middle" x="273.25" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00">deck order of never&#45;seen cards</text>
+<polyline fill="none" stroke="#244366" points="348.75,-15.25 348.75,-50.5"/>
+<text xml:space="preserve" text-anchor="middle" x="392" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00">every open offer</text>
+<polyline fill="none" stroke="#244366" points="435.25,-15.25 435.25,-50.5"/>
+<text xml:space="preserve" text-anchor="middle" x="493.88" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00">sealed shortage counts</text>
+</g>
+<!-- public -->
+<g id="node2" class="node">
+<title>public</title>
+<path fill="#dff0e4" stroke="#244366" d="M639.5,-45.5C639.5,-45.5 1312,-45.5 1312,-45.5 1318,-45.5 1324,-51.5 1324,-57.5 1324,-57.5 1324,-69.5 1324,-69.5 1324,-75.5 1318,-81.5 1312,-81.5 1312,-81.5 639.5,-81.5 639.5,-81.5 633.5,-81.5 627.5,-75.5 627.5,-69.5 627.5,-69.5 627.5,-57.5 627.5,-57.5 627.5,-51.5 633.5,-45.5 639.5,-45.5"/>
+<text xml:space="preserve" text-anchor="middle" x="679.38" y="-60" font-family="Helvetica,sans-Serif" font-size="10.00">Projection for seat s</text>
+<polyline fill="none" stroke="#244366" points="731.25,-46.25 731.25,-81.5"/>
+<text xml:space="preserve" text-anchor="middle" x="822.5" y="-60" font-family="Helvetica,sans-Serif" font-size="10.00">deck: size, unseen count, returned tail</text>
+<polyline fill="none" stroke="#244366" points="913.75,-46.25 913.75,-81.5"/>
+<text xml:space="preserve" text-anchor="middle" x="974.62" y="-60" font-family="Helvetica,sans-Serif" font-size="10.00">offers where s is a party</text>
+<polyline fill="none" stroke="#244366" points="1035.5,-46.25 1035.5,-81.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1122.25" y="-60" font-family="Helvetica,sans-Serif" font-size="10.00">shortage: who answered, own count</text>
+<polyline fill="none" stroke="#244366" points="1209,-46.25 1209,-81.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1266.5" y="-60" font-family="Helvetica,sans-Serif" font-size="10.00">everything on the table</text>
+</g>
+<!-- full&#45;&gt;public -->
+<g id="edge1" class="edge">
+<title>full&#45;&gt;public</title>
+<path fill="none" stroke="#4a6a8b" d="M552.92,-44.75C573.58,-45.67 594.59,-46.6 615.66,-47.54"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="615.36,-51.03 625.51,-47.98 615.67,-44.04 615.36,-51.03"/>
+<text xml:space="preserve" text-anchor="middle" x="590" y="-48.27" font-family="Helvetica,sans-Serif" font-size="9.00">observe()</text>
+</g>
+<!-- test -->
+<g id="node5" class="node">
+<title>test</title>
+<path fill="#fff6df" stroke="#244366" d="M1536.12,-0.5C1536.12,-0.5 1751.12,-0.5 1751.12,-0.5 1757.12,-0.5 1763.12,-6.5 1763.12,-12.5 1763.12,-12.5 1763.12,-24.5 1763.12,-24.5 1763.12,-30.5 1757.12,-36.5 1751.12,-36.5 1751.12,-36.5 1536.12,-36.5 1536.12,-36.5 1530.12,-36.5 1524.12,-30.5 1524.12,-24.5 1524.12,-24.5 1524.12,-12.5 1524.12,-12.5 1524.12,-6.5 1530.12,-0.5 1536.12,-0.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1564.38" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">Invariance test</text>
+<polyline fill="none" stroke="#244366" points="1604.62,-1 1604.62,-36.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1683.88" y="-20.5" font-family="Helvetica,sans-Serif" font-size="10.00">shuffle hidden part, new rng:</text>
+<text xml:space="preserve" text-anchor="middle" x="1683.88" y="-9.25" font-family="Helvetica,sans-Serif" font-size="10.00">observe() identical for every seat</text>
+</g>
+<!-- full&#45;&gt;test -->
+<g id="edge4" class="edge">
+<title>full&#45;&gt;test</title>
+<path fill="none" stroke="#4a6a8b" stroke-dasharray="5,2" d="M552.73,-29.68C844.64,-26.68 1293.09,-22.08 1512.56,-19.83"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="1512.32,-23.34 1522.29,-19.73 1512.25,-16.34 1512.32,-23.34"/>
+</g>
+<!-- sample -->
+<g id="node3" class="node">
+<title>sample</title>
+<path fill="#edf4fb" stroke="#244366" d="M1426,-56.5C1426,-56.5 1861.25,-56.5 1861.25,-56.5 1867.25,-56.5 1873.25,-62.5 1873.25,-68.5 1873.25,-68.5 1873.25,-80.5 1873.25,-80.5 1873.25,-86.5 1867.25,-92.5 1861.25,-92.5 1861.25,-92.5 1426,-92.5 1426,-92.5 1420,-92.5 1414,-86.5 1414,-80.5 1414,-80.5 1414,-68.5 1414,-68.5 1414,-62.5 1420,-56.5 1426,-56.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1468.12" y="-70.88" font-family="Helvetica,sans-Serif" font-size="10.00">Determinized world k</text>
+<polyline fill="none" stroke="#244366" points="1522.25,-57 1522.25,-92.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1605.62" y="-76.5" font-family="Helvetica,sans-Serif" font-size="10.00">unseen cards: random permutation</text>
+<text xml:space="preserve" text-anchor="middle" x="1605.62" y="-65.25" font-family="Helvetica,sans-Serif" font-size="10.00">from the agent&#39;s generator</text>
+<polyline fill="none" stroke="#244366" points="1689,-57 1689,-92.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1730.75" y="-70.88" font-family="Helvetica,sans-Serif" font-size="10.00">fresh rng words</text>
+<polyline fill="none" stroke="#244366" points="1772.5,-57 1772.5,-92.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1822.88" y="-70.88" font-family="Helvetica,sans-Serif" font-size="10.00">answered claims: 0</text>
+</g>
+<!-- public&#45;&gt;sample -->
+<g id="edge2" class="edge">
+<title>public&#45;&gt;sample</title>
+<path fill="none" stroke="#4a6a8b" d="M1324.31,-69.24C1350.68,-69.68 1376.93,-70.11 1402.39,-70.53"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="1402.07,-74.03 1412.13,-70.69 1402.19,-67.03 1402.07,-74.03"/>
+<text xml:space="preserve" text-anchor="middle" x="1369" y="-71.51" font-family="Helvetica,sans-Serif" font-size="9.00">determinize()</text>
+</g>
+<!-- public&#45;&gt;test -->
+<g id="edge5" class="edge">
+<title>public&#45;&gt;test</title>
+<path fill="none" stroke="#4a6a8b" stroke-dasharray="5,2" d="M1250.47,-45C1341.06,-38.88 1437.69,-32.35 1512.36,-27.3"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="1512.43,-30.81 1522.17,-26.64 1511.96,-23.82 1512.43,-30.81"/>
+</g>
+<!-- eval -->
+<g id="node4" class="node">
+<title>eval</title>
+<path fill="#edf4fb" stroke="#244366" d="M1922.25,-56.5C1922.25,-56.5 2138.75,-56.5 2138.75,-56.5 2144.75,-56.5 2150.75,-62.5 2150.75,-68.5 2150.75,-68.5 2150.75,-80.5 2150.75,-80.5 2150.75,-86.5 2144.75,-92.5 2138.75,-92.5 2138.75,-92.5 1922.25,-92.5 1922.25,-92.5 1916.25,-92.5 1910.25,-86.5 1910.25,-80.5 1910.25,-80.5 1910.25,-68.5 1910.25,-68.5 1910.25,-62.5 1916.25,-56.5 1922.25,-56.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1941.12" y="-70.88" font-family="Helvetica,sans-Serif" font-size="10.00">Evaluation</text>
+<polyline fill="none" stroke="#244366" points="1972,-57 1972,-92.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2061.38" y="-76.5" font-family="Helvetica,sans-Serif" font-size="10.00">afterstate value (learned)</text>
+<text xml:space="preserve" text-anchor="middle" x="2061.38" y="-65.25" font-family="Helvetica,sans-Serif" font-size="10.00">rollouts with common worlds (search)</text>
+</g>
+<!-- sample&#45;&gt;eval -->
+<g id="edge3" class="edge">
+<title>sample&#45;&gt;eval</title>
+<path fill="none" stroke="#4a6a8b" d="M1873.51,-74.5C1881.96,-74.5 1890.31,-74.5 1898.5,-74.5"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="1898.44,-78 1908.44,-74.5 1898.44,-71 1898.44,-78"/>
+</g>
+</g>
+</svg>

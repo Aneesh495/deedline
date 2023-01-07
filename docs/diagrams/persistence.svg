@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: Persistence Pages: 1 -->
+<svg width="666pt" height="248pt"
+ viewBox="0.00 0.00 666.00 248.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 231.16)">
+<title>Persistence</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-231.16 648.78,-231.16 648.78,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="315.75" y="-194.68" font-family="Helvetica,sans-Serif" font-size="16.00">Persistence layout and write order</text>
+<!-- meta -->
+<g id="node1" class="node">
+<title>meta</title>
+<polygon fill="#edf4fb" stroke="#244366" points="145,-53 0,-53 0,0 151,0 151,-47 145,-53"/>
+<polyline fill="none" stroke="#244366" points="145,-53 145,-47"/>
+<polyline fill="none" stroke="#244366" points="151,-47 145,-47"/>
+<text xml:space="preserve" text-anchor="middle" x="75.5" y="-39.5" font-family="Helvetica,sans-Serif" font-size="10.00">meta.json</text>
+<text xml:space="preserve" text-anchor="middle" x="75.5" y="-28.25" font-family="Helvetica,sans-Serif" font-size="10.00">settings, seats (token hashes),</text>
+<text xml:space="preserve" text-anchor="middle" x="75.5" y="-17" font-family="Helvetica,sans-Serif" font-size="10.00">journal header</text>
+<text xml:space="preserve" text-anchor="middle" x="75.5" y="-5.75" font-family="Helvetica,sans-Serif" font-size="10.00">(atomic rename)</text>
+</g>
+<!-- secret -->
+<g id="node2" class="node">
+<title>secret</title>
+<polygon fill="#edf4fb" stroke="#244366" points="128.5,-124 16.5,-124 16.5,-71 134.5,-71 134.5,-118 128.5,-124"/>
+<polyline fill="none" stroke="#244366" points="128.5,-124 128.5,-118"/>
+<polyline fill="none" stroke="#244366" points="134.5,-118 128.5,-118"/>
+<text xml:space="preserve" text-anchor="middle" x="75.5" y="-110.5" font-family="Helvetica,sans-Serif" font-size="10.00">secret.json</text>
+<text xml:space="preserve" text-anchor="middle" x="75.5" y="-99.25" font-family="Helvetica,sans-Serif" font-size="10.00">invite code, seed, salt,</text>
+<text xml:space="preserve" text-anchor="middle" x="75.5" y="-88" font-family="Helvetica,sans-Serif" font-size="10.00">spectator token hashes</text>
+<text xml:space="preserve" text-anchor="middle" x="75.5" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">(never served)</text>
+</g>
+<!-- journal -->
+<g id="node3" class="node">
+<title>journal</title>
+<polygon fill="#edf4fb" stroke="#244366" points="408.5,-128.38 259.75,-128.38 259.75,-86.62 414.5,-86.62 414.5,-122.38 408.5,-128.38"/>
+<polyline fill="none" stroke="#244366" points="408.5,-128.38 408.5,-122.38"/>
+<polyline fill="none" stroke="#244366" points="414.5,-122.38 408.5,-122.38"/>
+<text xml:space="preserve" text-anchor="middle" x="337.12" y="-114.88" font-family="Helvetica,sans-Serif" font-size="10.00">journal.jsonl</text>
+<text xml:space="preserve" text-anchor="middle" x="337.12" y="-103.62" font-family="Helvetica,sans-Serif" font-size="10.00">one line per accepted command</text>
+<text xml:space="preserve" text-anchor="middle" x="337.12" y="-92.38" font-family="Helvetica,sans-Serif" font-size="10.00">{n, seat, a, h} (append)</text>
+</g>
+<!-- secret&#45;&gt;journal -->
+<g id="edge1" class="edge">
+<title>secret&#45;&gt;journal</title>
+<path fill="none" stroke="#4a6a8b" d="M134.76,-99.74C168.09,-101.03 210.58,-102.66 247.92,-104.1"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="247.69,-107.6 257.82,-104.48 247.96,-100.6 247.69,-107.6"/>
+<text xml:space="preserve" text-anchor="middle" x="205.38" y="-114.64" font-family="Helvetica,sans-Serif" font-size="9.00">seed committed</text>
+<text xml:space="preserve" text-anchor="middle" x="205.38" y="-104.89" font-family="Helvetica,sans-Serif" font-size="9.00">before the first roll</text>
+</g>
+<!-- replay -->
+<g id="node5" class="node">
+<title>replay</title>
+<path fill="#dff0e4" stroke="#244366" d="M610.5,-79.38C610.5,-79.38 504.5,-79.38 504.5,-79.38 498.5,-79.38 492.5,-73.38 492.5,-67.38 492.5,-67.38 492.5,-49.62 492.5,-49.62 492.5,-43.62 498.5,-37.62 504.5,-37.62 504.5,-37.62 610.5,-37.62 610.5,-37.62 616.5,-37.62 622.5,-43.62 622.5,-49.62 622.5,-49.62 622.5,-67.38 622.5,-67.38 622.5,-73.38 616.5,-79.38 610.5,-79.38"/>
+<text xml:space="preserve" text-anchor="middle" x="557.5" y="-65.88" font-family="Helvetica,sans-Serif" font-size="10.00">GET /api/replays/&lt;id&gt;</text>
+<text xml:space="preserve" text-anchor="middle" x="557.5" y="-54.62" font-family="Helvetica,sans-Serif" font-size="10.00">header + entries + reveal</text>
+<text xml:space="preserve" text-anchor="middle" x="557.5" y="-43.38" font-family="Helvetica,sans-Serif" font-size="10.00">(only after the game ends)</text>
+</g>
+<!-- secret&#45;&gt;replay -->
+<g id="edge4" class="edge">
+<title>secret&#45;&gt;replay</title>
+<path fill="none" stroke="#4a6a8b" d="M134.84,-86.04C170.72,-79.49 217.72,-71.8 259.75,-67.75 334.7,-60.53 420.74,-58.54 480.81,-58.16"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="480.6,-61.66 490.58,-58.11 480.56,-54.66 480.6,-61.66"/>
+<text xml:space="preserve" text-anchor="middle" x="337.12" y="-68.95" font-family="Helvetica,sans-Serif" font-size="9.00">reveal</text>
+</g>
+<!-- snap -->
+<g id="node4" class="node">
+<title>snap</title>
+<polygon fill="#edf4fb" stroke="#244366" points="625.5,-139.38 483.5,-139.38 483.5,-97.62 631.5,-97.62 631.5,-133.38 625.5,-139.38"/>
+<polyline fill="none" stroke="#244366" points="625.5,-139.38 625.5,-133.38"/>
+<polyline fill="none" stroke="#244366" points="631.5,-133.38 625.5,-133.38"/>
+<text xml:space="preserve" text-anchor="middle" x="557.5" y="-125.88" font-family="Helvetica,sans-Serif" font-size="10.00">snapshot.json</text>
+<text xml:space="preserve" text-anchor="middle" x="557.5" y="-114.62" font-family="Helvetica,sans-Serif" font-size="10.00">{seq, canonical state + hash}</text>
+<text xml:space="preserve" text-anchor="middle" x="557.5" y="-103.38" font-family="Helvetica,sans-Serif" font-size="10.00">every 200 commands (atomic)</text>
+</g>
+<!-- journal&#45;&gt;snap -->
+<g id="edge2" class="edge">
+<title>journal&#45;&gt;snap</title>
+<path fill="none" stroke="#4a6a8b" d="M414.81,-111.36C433.32,-112.29 453.2,-113.3 472.04,-114.25"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="471.63,-117.73 481.79,-114.74 471.98,-110.74 471.63,-117.73"/>
+<text xml:space="preserve" text-anchor="middle" x="449" y="-114.86" font-family="Helvetica,sans-Serif" font-size="9.00">periodic</text>
+</g>
+<!-- journal&#45;&gt;replay -->
+<g id="edge3" class="edge">
+<title>journal&#45;&gt;replay</title>
+<path fill="none" stroke="#4a6a8b" d="M414.81,-90.29C436.37,-85.46 459.79,-80.2 481.26,-75.38"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="481.82,-78.84 490.81,-73.24 480.29,-72.01 481.82,-78.84"/>
+</g>
+<!-- ckpt -->
+<g id="node6" class="node">
+<title>ckpt</title>
+<polygon fill="#edf4fb" stroke="#244366" points="142.75,-189.38 2.25,-189.38 2.25,-147.62 148.75,-147.62 148.75,-183.38 142.75,-189.38"/>
+<polyline fill="none" stroke="#244366" points="142.75,-189.38 142.75,-183.38"/>
+<polyline fill="none" stroke="#244366" points="148.75,-183.38 142.75,-183.38"/>
+<text xml:space="preserve" text-anchor="middle" x="75.5" y="-175.88" font-family="Helvetica,sans-Serif" font-size="10.00">runs/&lt;run&gt;/latest.json</text>
+<text xml:space="preserve" text-anchor="middle" x="75.5" y="-164.62" font-family="Helvetica,sans-Serif" font-size="10.00">model, optimizer, RNG, buffer</text>
+<text xml:space="preserve" text-anchor="middle" x="75.5" y="-153.38" font-family="Helvetica,sans-Serif" font-size="10.00">(atomic rename)</text>
+</g>
+<!-- model -->
+<g id="node7" class="node">
+<title>model</title>
+<polygon fill="#edf4fb" stroke="#244366" points="397.62,-186.5 270.62,-186.5 270.62,-150.5 403.62,-150.5 403.62,-180.5 397.62,-186.5"/>
+<polyline fill="none" stroke="#244366" points="397.62,-186.5 397.62,-180.5"/>
+<polyline fill="none" stroke="#244366" points="403.62,-180.5 397.62,-180.5"/>
+<text xml:space="preserve" text-anchor="middle" x="337.12" y="-170.25" font-family="Helvetica,sans-Serif" font-size="10.00">models/*.model.json</text>
+<text xml:space="preserve" text-anchor="middle" x="337.12" y="-159" font-family="Helvetica,sans-Serif" font-size="10.00">content&#45;addressed weights</text>
+</g>
+<!-- ckpt&#45;&gt;model -->
+<g id="edge5" class="edge">
+<title>ckpt&#45;&gt;model</title>
+<path fill="none" stroke="#4a6a8b" d="M149.17,-168.5C183.41,-168.5 224.29,-168.5 259.07,-168.5"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="258.62,-172 268.62,-168.5 258.62,-165 258.62,-172"/>
+<text xml:space="preserve" text-anchor="middle" x="205.38" y="-169.7" font-family="Helvetica,sans-Serif" font-size="9.00">final</text>
+</g>
+</g>
+</svg>

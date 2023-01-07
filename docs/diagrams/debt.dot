@@ -1,0 +1,30 @@
+digraph Debt {
+  graph [rankdir=TB, bgcolor="white", pad=0.24, nodesep=0.35, ranksep=0.35, fontname="Helvetica", labelloc=t, fontsize=16, label="Debt and bankruptcy"];
+  node [shape=box, style="rounded,filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=10];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9];
+
+  charge [label="charge(from, to, amount)"];
+  paid [label="cash >= amount: transfer", fillcolor="#dff0e4"];
+  debt [label="debt frame\nonly the debtor acts"];
+  raise [label="raise cash: sell buildings evenly,\nsell set down, mortgage,\ndeals that bring cash in"];
+  pay [label="payDebt", fillcolor="#dff0e4"];
+  test [label="liquidation value < amount?", shape=diamond];
+  bankrupt [label="bankrupt: sell every building\nto the bank at half cost"];
+  toPlayer [label="creditor is a player:\nmortgage the rest, give cash,\nall deeds and jail cards"];
+  toBank [label="creditor is the bank:\ncash to bank, deeds back unmortgaged,\njail cards to deck bottoms"];
+  auctions [label="opAuctionQueue: auction each\nreturned deed in board order"];
+  cancel [label="cancel pending frames that name\nthe seat; void its offers;\nend its turn"];
+  last [label="one solvent seat left: finished", fillcolor="#dff0e4"];
+
+  charge -> paid [label="enough"];
+  charge -> debt [label="short"];
+  debt -> raise -> debt;
+  debt -> pay [label="cash covers"];
+  debt -> test [label="bankrupt?"];
+  test -> raise [label="no: rejected (canStillRaise)"];
+  test -> bankrupt [label="yes"];
+  bankrupt -> toPlayer; bankrupt -> toBank;
+  toBank -> auctions;
+  toPlayer -> cancel; auctions -> cancel;
+  cancel -> last [style=dashed];
+}

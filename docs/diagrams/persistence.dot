@@ -1,0 +1,19 @@
+digraph Persistence {
+  graph [rankdir=LR, bgcolor="white", pad=0.24, fontname="Helvetica", labelloc=t, fontsize=16, label="Persistence layout and write order"];
+  node [shape=note, style="filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=10];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9];
+
+  meta [label="meta.json\nsettings, seats (token hashes),\njournal header\n(atomic rename)"];
+  secret [label="secret.json\ninvite code, seed, salt,\nspectator token hashes\n(never served)"];
+  journal [label="journal.jsonl\none line per accepted command\n{n, seat, a, h} (append)"];
+  snap [label="snapshot.json\n{seq, canonical state + hash}\nevery 200 commands (atomic)"];
+  replay [label="GET /api/replays/<id>\nheader + entries + reveal\n(only after the game ends)", shape=box, style="rounded,filled", fillcolor="#dff0e4"];
+  ckpt [label="runs/<run>/latest.json\nmodel, optimizer, RNG, buffer\n(atomic rename)"];
+  model [label="models/*.model.json\ncontent-addressed weights"];
+
+  secret -> journal [label="seed committed\nbefore the first roll"];
+  journal -> snap [label="periodic"];
+  journal -> replay;
+  secret -> replay [label="reveal"];
+  ckpt -> model [label="final"];
+}

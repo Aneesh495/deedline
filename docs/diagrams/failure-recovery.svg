@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: Failure Pages: 1 -->
+<svg width="1163pt" height="156pt"
+ viewBox="0.00 0.00 1163.00 156.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 138.78)">
+<title>Failure</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-138.78 1146.15,-138.78 1146.15,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="564.44" y="-102.3" font-family="Helvetica,sans-Serif" font-size="16.00">Failure handling outside live rooms</text>
+<!-- agentErr -->
+<g id="node1" class="node">
+<title>agentErr</title>
+<path fill="#edf4fb" stroke="#244366" d="M191.5,-97C191.5,-97 12,-97 12,-97 6,-97 0,-91 0,-85 0,-85 0,-73 0,-73 0,-67 6,-61 12,-61 12,-61 191.5,-61 191.5,-61 197.5,-61 203.5,-67 203.5,-73 203.5,-73 203.5,-85 203.5,-85 203.5,-91 197.5,-97 191.5,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="101.75" y="-75.12" font-family="Helvetica,sans-Serif" font-size="10.00">agent throws or returns an illegal command</text>
+</g>
+<!-- fallback -->
+<g id="node2" class="node">
+<title>fallback</title>
+<path fill="#dff0e4" stroke="#244366" d="M182.5,-36C182.5,-36 21,-36 21,-36 15,-36 9,-30 9,-24 9,-24 9,-12 9,-12 9,-6 15,0 21,0 21,0 182.5,0 182.5,0 188.5,0 194.5,-6 194.5,-12 194.5,-12 194.5,-24 194.5,-24 194.5,-30 188.5,-36 182.5,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="101.75" y="-19.75" font-family="Helvetica,sans-Serif" font-size="10.00">safeFallback(legal): decline, pass, pay,</text>
+<text xml:space="preserve" text-anchor="middle" x="101.75" y="-8.5" font-family="Helvetica,sans-Serif" font-size="10.00">cheapest raise step; counted per game</text>
+</g>
+<!-- agentErr&#45;&gt;fallback -->
+<g id="edge1" class="edge">
+<title>agentErr&#45;&gt;fallback</title>
+<path fill="none" stroke="#4a6a8b" d="M101.75,-60.62C101.75,-56.57 101.75,-52.16 101.75,-47.77"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="105.25,-47.98 101.75,-37.98 98.25,-47.98 105.25,-47.98"/>
+</g>
+<!-- workerCrash -->
+<g id="node3" class="node">
+<title>workerCrash</title>
+<path fill="#edf4fb" stroke="#244366" d="M363.12,-97C363.12,-97 274.38,-97 274.38,-97 268.38,-97 262.38,-91 262.38,-85 262.38,-85 262.38,-73 262.38,-73 262.38,-67 268.38,-61 274.38,-61 274.38,-61 363.12,-61 363.12,-61 369.12,-61 375.12,-67 375.12,-73 375.12,-73 375.12,-85 375.12,-85 375.12,-91 369.12,-97 363.12,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="318.75" y="-75.12" font-family="Helvetica,sans-Serif" font-size="10.00">worker thread crashes</text>
+</g>
+<!-- replace -->
+<g id="node4" class="node">
+<title>replace</title>
+<path fill="#edf4fb" stroke="#244366" d="M409.25,-36C409.25,-36 228.25,-36 228.25,-36 222.25,-36 216.25,-30 216.25,-24 216.25,-24 216.25,-12 216.25,-12 216.25,-6 222.25,0 228.25,0 228.25,0 409.25,0 409.25,0 415.25,0 421.25,-6 421.25,-12 421.25,-12 421.25,-24 421.25,-24 421.25,-30 415.25,-36 409.25,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="318.75" y="-19.75" font-family="Helvetica,sans-Serif" font-size="10.00">pool replaces the worker;</text>
+<text xml:space="preserve" text-anchor="middle" x="318.75" y="-8.5" font-family="Helvetica,sans-Serif" font-size="10.00">game reported failed, counted as attempted</text>
+</g>
+<!-- workerCrash&#45;&gt;replace -->
+<g id="edge2" class="edge">
+<title>workerCrash&#45;&gt;replace</title>
+<path fill="none" stroke="#4a6a8b" d="M318.75,-60.62C318.75,-56.57 318.75,-52.16 318.75,-47.77"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="322.25,-47.98 318.75,-37.98 315.25,-47.98 322.25,-47.98"/>
+</g>
+<!-- trainKill -->
+<g id="node5" class="node">
+<title>trainKill</title>
+<path fill="#edf4fb" stroke="#244366" d="M558,-97C558,-97 471.5,-97 471.5,-97 465.5,-97 459.5,-91 459.5,-85 459.5,-85 459.5,-73 459.5,-73 459.5,-67 465.5,-61 471.5,-61 471.5,-61 558,-61 558,-61 564,-61 570,-67 570,-73 570,-73 570,-85 570,-85 570,-91 564,-97 558,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="514.75" y="-75.12" font-family="Helvetica,sans-Serif" font-size="10.00">training process killed</text>
+</g>
+<!-- resume -->
+<g id="node6" class="node">
+<title>resume</title>
+<path fill="#dff0e4" stroke="#244366" d="M574.5,-36C574.5,-36 455,-36 455,-36 449,-36 443,-30 443,-24 443,-24 443,-12 443,-12 443,-6 449,0 455,0 455,0 574.5,0 574.5,0 580.5,0 586.5,-6 586.5,-12 586.5,-12 586.5,-24 586.5,-24 586.5,-30 580.5,-36 574.5,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="514.75" y="-19.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;&#45;resume from latest.json:</text>
+<text xml:space="preserve" text-anchor="middle" x="514.75" y="-8.5" font-family="Helvetica,sans-Serif" font-size="10.00">identical continuation (tested)</text>
+</g>
+<!-- trainKill&#45;&gt;resume -->
+<g id="edge3" class="edge">
+<title>trainKill&#45;&gt;resume</title>
+<path fill="none" stroke="#4a6a8b" d="M514.75,-60.62C514.75,-56.57 514.75,-52.16 514.75,-47.77"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="518.25,-47.98 514.75,-37.98 511.25,-47.98 518.25,-47.98"/>
+</g>
+<!-- badModel -->
+<g id="node7" class="node">
+<title>badModel</title>
+<path fill="#edf4fb" stroke="#244366" d="M765.88,-97C765.88,-97 621.62,-97 621.62,-97 615.62,-97 609.62,-91 609.62,-85 609.62,-85 609.62,-73 609.62,-73 609.62,-67 615.62,-61 621.62,-61 621.62,-61 765.88,-61 765.88,-61 771.88,-61 777.88,-67 777.88,-73 777.88,-73 777.88,-85 777.88,-85 777.88,-91 771.88,-97 765.88,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="693.75" y="-75.12" font-family="Helvetica,sans-Serif" font-size="10.00">model file altered or wrong encoder</text>
+</g>
+<!-- refuse -->
+<g id="node8" class="node">
+<title>refuse</title>
+<path fill="#edf4fb" stroke="#244366" d="M767.38,-36C767.38,-36 620.12,-36 620.12,-36 614.12,-36 608.12,-30 608.12,-24 608.12,-24 608.12,-12 608.12,-12 608.12,-6 614.12,0 620.12,0 620.12,0 767.38,0 767.38,0 773.38,0 779.38,-6 779.38,-12 779.38,-12 779.38,-24 779.38,-24 779.38,-30 773.38,-36 767.38,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="693.75" y="-19.75" font-family="Helvetica,sans-Serif" font-size="10.00">loadModel / NetValue.check refuse;</text>
+<text xml:space="preserve" text-anchor="middle" x="693.75" y="-8.5" font-family="Helvetica,sans-Serif" font-size="10.00">expert bot falls back to search</text>
+</g>
+<!-- badModel&#45;&gt;refuse -->
+<g id="edge4" class="edge">
+<title>badModel&#45;&gt;refuse</title>
+<path fill="none" stroke="#4a6a8b" d="M693.75,-60.62C693.75,-56.57 693.75,-52.16 693.75,-47.77"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="697.25,-47.98 693.75,-37.98 690.25,-47.98 697.25,-47.98"/>
+</g>
+<!-- badSnap -->
+<g id="node9" class="node">
+<title>badSnap</title>
+<path fill="#edf4fb" stroke="#244366" d="M943.5,-97C943.5,-97 812,-97 812,-97 806,-97 800,-91 800,-85 800,-85 800,-73 800,-73 800,-67 806,-61 812,-61 812,-61 943.5,-61 943.5,-61 949.5,-61 955.5,-67 955.5,-73 955.5,-73 955.5,-85 955.5,-85 955.5,-91 949.5,-97 943.5,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="877.75" y="-75.12" font-family="Helvetica,sans-Serif" font-size="10.00">snapshot tampered or oversized</text>
+</g>
+<!-- replayJ -->
+<g id="node10" class="node">
+<title>replayJ</title>
+<path fill="#edf4fb" stroke="#244366" d="M938.62,-36C938.62,-36 816.88,-36 816.88,-36 810.88,-36 804.88,-30 804.88,-24 804.88,-24 804.88,-12 804.88,-12 804.88,-6 810.88,0 816.88,0 816.88,0 938.62,0 938.62,0 944.62,0 950.62,-6 950.62,-12 950.62,-12 950.62,-24 950.62,-24 950.62,-30 944.62,-36 938.62,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="877.75" y="-19.75" font-family="Helvetica,sans-Serif" font-size="10.00">readSnapshot rejects; restore</text>
+<text xml:space="preserve" text-anchor="middle" x="877.75" y="-8.5" font-family="Helvetica,sans-Serif" font-size="10.00">replays the full journal instead</text>
+</g>
+<!-- badSnap&#45;&gt;replayJ -->
+<g id="edge5" class="edge">
+<title>badSnap&#45;&gt;replayJ</title>
+<path fill="none" stroke="#4a6a8b" d="M877.75,-60.62C877.75,-56.57 877.75,-52.16 877.75,-47.77"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="881.25,-47.98 877.75,-37.98 874.25,-47.98 881.25,-47.98"/>
+</g>
+<!-- stall -->
+<g id="node11" class="node">
+<title>stall</title>
+<path fill="#edf4fb" stroke="#244366" d="M1088.38,-97C1088.38,-97 1013.12,-97 1013.12,-97 1007.12,-97 1001.12,-91 1001.12,-85 1001.12,-85 1001.12,-73 1001.12,-73 1001.12,-67 1007.12,-61 1013.12,-61 1013.12,-61 1088.38,-61 1088.38,-61 1094.38,-61 1100.38,-67 1100.38,-73 1100.38,-73 1100.38,-85 1100.38,-85 1100.38,-91 1094.38,-97 1088.38,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="1050.75" y="-75.12" font-family="Helvetica,sans-Serif" font-size="10.00">game does not end</text>
+</g>
+<!-- cap -->
+<g id="node12" class="node">
+<title>cap</title>
+<path fill="#fff6df" stroke="#244366" d="M1116.88,-36C1116.88,-36 984.62,-36 984.62,-36 978.62,-36 972.62,-30 972.62,-24 972.62,-24 972.62,-12 972.62,-12 972.62,-6 978.62,0 984.62,0 984.62,0 1116.88,0 1116.88,0 1122.88,0 1128.88,-6 1128.88,-12 1128.88,-12 1128.88,-24 1128.88,-24 1128.88,-30 1122.88,-36 1116.88,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="1050.75" y="-19.75" font-family="Helvetica,sans-Serif" font-size="10.00">arena turn cap: status capped,</text>
+<text xml:space="preserve" text-anchor="middle" x="1050.75" y="-8.5" font-family="Helvetica,sans-Serif" font-size="10.00">no winner, censored in statistics</text>
+</g>
+<!-- stall&#45;&gt;cap -->
+<g id="edge6" class="edge">
+<title>stall&#45;&gt;cap</title>
+<path fill="none" stroke="#4a6a8b" d="M1050.75,-60.62C1050.75,-56.57 1050.75,-52.16 1050.75,-47.77"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="1054.25,-47.98 1050.75,-37.98 1047.25,-47.98 1054.25,-47.98"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+digraph Deployment {
+  graph [rankdir=LR, bgcolor="white", pad=0.24, fontname="Helvetica", labelloc=t, fontsize=16, label="Deployment"];
+  node [shape=box, style="rounded,filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=10];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9];
+
+  browser [label="browser", shape=ellipse, fillcolor="#fff6df"];
+  proxy [label="optional TLS reverse proxy\n(forwards /api and /ws)", style="rounded,dashed"];
+  node1 [label="node packages/server/src/main.ts\nPORT, HOST, DATA_DIR, STATIC_DIR,\nEXPERT_MODEL, MAX_ROOMS", fillcolor="#dff0e4"];
+  static [label="packages/client/dist\n(vite build, hashed assets)", shape=folder];
+  data [label="DATA_DIR/rooms/*", shape=cylinder];
+  model [label="models/L-A.model.json", shape=note];
+
+  browser -> proxy -> node1;
+  browser -> node1 [style=dashed, label="local play"];
+  node1 -> static [label="serves"];
+  node1 -> data [label="journals"];
+  node1 -> model [label="expert bots"];
+}

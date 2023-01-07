@@ -11,7 +11,8 @@ coverage/
 # runtime data and large local artifacts
 data/
 runs/
-evidence/*/raw-large/
+evidence/
+ci-evidence/
 artifacts/cache/
 playwright-report/
 test-results/

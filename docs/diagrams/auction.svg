@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: Auction Pages: 1 -->
+<svg width="858pt" height="298pt"
+ viewBox="0.00 0.00 858.00 298.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 280.65)">
+<title>Auction</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-280.65 840.53,-280.65 840.53,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="411.62" y="-244.18" font-family="Helvetica,sans-Serif" font-size="16.00">Auction frame (deeds and scarce buildings)</text>
+<!-- open -->
+<g id="node1" class="node">
+<title>open</title>
+<path fill="#edf4fb" stroke="#244366" d="M133,-171.5C133,-171.5 12,-171.5 12,-171.5 6,-171.5 0,-165.5 0,-159.5 0,-159.5 0,-130.5 0,-130.5 0,-124.5 6,-118.5 12,-118.5 12,-118.5 133,-118.5 133,-118.5 139,-118.5 145,-124.5 145,-130.5 145,-130.5 145,-159.5 145,-159.5 145,-165.5 139,-171.5 133,-171.5"/>
+<text xml:space="preserve" text-anchor="middle" x="72.5" y="-158" font-family="Helvetica,sans-Serif" font-size="10.00">open</text>
+<text xml:space="preserve" text-anchor="middle" x="72.5" y="-146.75" font-family="Helvetica,sans-Serif" font-size="10.00">leader = bank, high = 0</text>
+<text xml:space="preserve" text-anchor="middle" x="72.5" y="-135.5" font-family="Helvetica,sans-Serif" font-size="10.00">bidders = every solvent seat</text>
+<text xml:space="preserve" text-anchor="middle" x="72.5" y="-124.25" font-family="Helvetica,sans-Serif" font-size="10.00">(shortage: interested builders)</text>
+</g>
+<!-- pending -->
+<g id="node2" class="node">
+<title>pending</title>
+<path fill="#edf4fb" stroke="#244366" d="M305.25,-163C305.25,-163 194,-163 194,-163 188,-163 182,-157 182,-151 182,-151 182,-139 182,-139 182,-133 188,-127 194,-127 194,-127 305.25,-127 305.25,-127 311.25,-127 317.25,-133 317.25,-139 317.25,-139 317.25,-151 317.25,-151 317.25,-157 311.25,-163 305.25,-163"/>
+<text xml:space="preserve" text-anchor="middle" x="249.62" y="-146.75" font-family="Helvetica,sans-Serif" font-size="10.00">pending = bidders</text>
+<text xml:space="preserve" text-anchor="middle" x="249.62" y="-135.5" font-family="Helvetica,sans-Serif" font-size="10.00">minus leader minus passed</text>
+</g>
+<!-- open&#45;&gt;pending -->
+<g id="edge1" class="edge">
+<title>open&#45;&gt;pending</title>
+<path fill="none" stroke="#4a6a8b" d="M145.49,-145C153.73,-145 162.15,-145 170.46,-145"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="170.19,-148.5 180.19,-145 170.19,-141.5 170.19,-148.5"/>
+</g>
+<!-- bid -->
+<g id="node3" class="node">
+<title>bid</title>
+<path fill="#edf4fb" stroke="#244366" d="M556,-238.88C556,-238.88 438,-238.88 438,-238.88 432,-238.88 426,-232.88 426,-226.88 426,-226.88 426,-209.12 426,-209.12 426,-203.12 432,-197.12 438,-197.12 438,-197.12 556,-197.12 556,-197.12 562,-197.12 568,-203.12 568,-209.12 568,-209.12 568,-226.88 568,-226.88 568,-232.88 562,-238.88 556,-238.88"/>
+<text xml:space="preserve" text-anchor="middle" x="497" y="-225.38" font-family="Helvetica,sans-Serif" font-size="10.00">bid b</text>
+<text xml:space="preserve" text-anchor="middle" x="497" y="-214.12" font-family="Helvetica,sans-Serif" font-size="10.00">b &gt;= opening (10) or high + 1</text>
+<text xml:space="preserve" text-anchor="middle" x="497" y="-202.88" font-family="Helvetica,sans-Serif" font-size="10.00">b &lt;= bidder cash</text>
+</g>
+<!-- pending&#45;&gt;bid -->
+<g id="edge2" class="edge">
+<title>pending&#45;&gt;bid</title>
+<path fill="none" stroke="#4a6a8b" d="M273.62,-163.29C289.88,-175.21 312.71,-189.98 335.25,-198 360.18,-206.86 388.49,-211.91 414.34,-214.76"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="413.83,-218.22 424.13,-215.73 414.52,-211.26 413.83,-218.22"/>
+<text xml:space="preserve" text-anchor="middle" x="371.62" y="-224.49" font-family="Helvetica,sans-Serif" font-size="9.00">any pending seat,</text>
+<text xml:space="preserve" text-anchor="middle" x="371.62" y="-214.74" font-family="Helvetica,sans-Serif" font-size="9.00">any order</text>
+</g>
+<!-- pass -->
+<g id="node4" class="node">
+<title>pass</title>
+<path fill="#edf4fb" stroke="#244366" d="M547.75,-177C547.75,-177 446.25,-177 446.25,-177 440.25,-177 434.25,-171 434.25,-165 434.25,-165 434.25,-153 434.25,-153 434.25,-147 440.25,-141 446.25,-141 446.25,-141 547.75,-141 547.75,-141 553.75,-141 559.75,-147 559.75,-153 559.75,-153 559.75,-165 559.75,-165 559.75,-171 553.75,-177 547.75,-177"/>
+<text xml:space="preserve" text-anchor="middle" x="497" y="-160.75" font-family="Helvetica,sans-Serif" font-size="10.00">pass</text>
+<text xml:space="preserve" text-anchor="middle" x="497" y="-149.5" font-family="Helvetica,sans-Serif" font-size="10.00">(recorded until a new bid)</text>
+</g>
+<!-- pending&#45;&gt;pass -->
+<g id="edge4" class="edge">
+<title>pending&#45;&gt;pass</title>
+<path fill="none" stroke="#4a6a8b" d="M317.67,-142.73C350.31,-143.77 389.61,-145.96 423,-148.6"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="422.32,-152.06 432.57,-149.39 422.89,-145.08 422.32,-152.06"/>
+</g>
+<!-- auto -->
+<g id="node5" class="node">
+<title>auto</title>
+<path fill="#fff6df" stroke="#244366" d="M553.75,-122.88C553.75,-122.88 440.25,-122.88 440.25,-122.88 434.25,-122.88 428.25,-116.88 428.25,-110.88 428.25,-110.88 428.25,-93.12 428.25,-93.12 428.25,-87.12 434.25,-81.12 440.25,-81.12 440.25,-81.12 553.75,-81.12 553.75,-81.12 559.75,-81.12 565.75,-87.12 565.75,-93.12 565.75,-93.12 565.75,-110.88 565.75,-110.88 565.75,-116.88 559.75,-122.88 553.75,-122.88"/>
+<text xml:space="preserve" text-anchor="middle" x="497" y="-109.38" font-family="Helvetica,sans-Serif" font-size="10.00">auto&#45;pass: cannot reach the</text>
+<text xml:space="preserve" text-anchor="middle" x="497" y="-98.12" font-family="Helvetica,sans-Serif" font-size="10.00">next bid even after selling</text>
+<text xml:space="preserve" text-anchor="middle" x="497" y="-86.88" font-family="Helvetica,sans-Serif" font-size="10.00">and mortgaging everything</text>
+</g>
+<!-- pending&#45;&gt;auto -->
+<g id="edge6" class="edge">
+<title>pending&#45;&gt;auto</title>
+<path fill="none" stroke="#4a6a8b" stroke-dasharray="5,2" d="M317.67,-127.16C348.27,-121.02 384.71,-114.54 416.66,-109.54"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="416.9,-113.05 426.26,-108.07 415.84,-106.13 416.9,-113.05"/>
+</g>
+<!-- close -->
+<g id="node6" class="node">
+<title>close</title>
+<path fill="#dff0e4" stroke="#244366" d="M544.75,-63C544.75,-63 449.25,-63 449.25,-63 443.25,-63 437.25,-57 437.25,-51 437.25,-51 437.25,-39 437.25,-39 437.25,-33 443.25,-27 449.25,-27 449.25,-27 544.75,-27 544.75,-27 550.75,-27 556.75,-33 556.75,-39 556.75,-39 556.75,-51 556.75,-51 556.75,-57 550.75,-63 544.75,-63"/>
+<text xml:space="preserve" text-anchor="middle" x="497" y="-41.12" font-family="Helvetica,sans-Serif" font-size="10.00">close: pending is empty</text>
+</g>
+<!-- pending&#45;&gt;close -->
+<g id="edge8" class="edge">
+<title>pending&#45;&gt;close</title>
+<path fill="none" stroke="#4a6a8b" d="M294.1,-126.53C329.51,-111.58 380.85,-90.1 426,-72 429.62,-70.55 433.34,-69.07 437.1,-67.59"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="438.29,-70.88 446.33,-63.98 435.74,-64.36 438.29,-70.88"/>
+</g>
+<!-- bid&#45;&gt;pending -->
+<g id="edge3" class="edge">
+<title>bid&#45;&gt;pending</title>
+<path fill="none" stroke="#4a6a8b" d="M437.03,-196.72C427.37,-193.43 417.43,-190.16 408,-187.25 382.33,-179.33 354.06,-171.48 328.64,-164.72"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="329.58,-161.35 319.02,-162.19 327.8,-168.12 329.58,-161.35"/>
+<text xml:space="preserve" text-anchor="middle" x="371.62" y="-188.45" font-family="Helvetica,sans-Serif" font-size="9.00">passes cleared</text>
+</g>
+<!-- pass&#45;&gt;pending -->
+<g id="edge5" class="edge">
+<title>pass&#45;&gt;pending</title>
+<path fill="none" stroke="#4a6a8b" d="M434.08,-161.42C402.19,-160.51 362.96,-158.4 328.98,-155.81"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="329.43,-152.34 319.18,-155.04 328.88,-159.32 329.43,-152.34"/>
+</g>
+<!-- auto&#45;&gt;pending -->
+<g id="edge7" class="edge">
+<title>auto&#45;&gt;pending</title>
+<path fill="none" stroke="#4a6a8b" d="M427.75,-120.08C397.01,-126.23 360.55,-132.69 328.72,-137.65"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="328.53,-134.14 319.17,-139.11 329.59,-141.06 328.53,-134.14"/>
+</g>
+<!-- bankkeep -->
+<g id="node7" class="node">
+<title>bankkeep</title>
+<path fill="#edf4fb" stroke="#244366" d="M811.25,-90C811.25,-90 672.25,-90 672.25,-90 666.25,-90 660.25,-84 660.25,-78 660.25,-78 660.25,-66 660.25,-66 660.25,-60 666.25,-54 672.25,-54 672.25,-54 811.25,-54 811.25,-54 817.25,-54 823.25,-60 823.25,-66 823.25,-66 823.25,-78 823.25,-78 823.25,-84 817.25,-90 811.25,-90"/>
+<text xml:space="preserve" text-anchor="middle" x="741.75" y="-73.75" font-family="Helvetica,sans-Serif" font-size="10.00">no bids: deed stays with the bank</text>
+<text xml:space="preserve" text-anchor="middle" x="741.75" y="-62.5" font-family="Helvetica,sans-Serif" font-size="10.00">(shortage: sale ends)</text>
+</g>
+<!-- close&#45;&gt;bankkeep -->
+<g id="edge9" class="edge">
+<title>close&#45;&gt;bankkeep</title>
+<path fill="none" stroke="#4a6a8b" d="M557.07,-51.57C584.57,-54.63 617.92,-58.34 648.62,-61.75"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="647.96,-65.2 658.29,-62.83 648.74,-58.24 647.96,-65.2"/>
+<text xml:space="preserve" text-anchor="middle" x="614.12" y="-62.12" font-family="Helvetica,sans-Serif" font-size="9.00">leader = bank</text>
+</g>
+<!-- win -->
+<g id="node8" class="node">
+<title>win</title>
+<path fill="#edf4fb" stroke="#244366" d="M802.62,-36C802.62,-36 680.88,-36 680.88,-36 674.88,-36 668.88,-30 668.88,-24 668.88,-24 668.88,-12 668.88,-12 668.88,-6 674.88,0 680.88,0 680.88,0 802.62,0 802.62,0 808.62,0 814.62,-6 814.62,-12 814.62,-12 814.62,-24 814.62,-24 814.62,-30 808.62,-36 802.62,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="741.75" y="-19.75" font-family="Helvetica,sans-Serif" font-size="10.00">leader pays the bank;</text>
+<text xml:space="preserve" text-anchor="middle" x="741.75" y="-8.5" font-family="Helvetica,sans-Serif" font-size="10.00">deed to leader / place building</text>
+</g>
+<!-- close&#45;&gt;win -->
+<g id="edge10" class="edge">
+<title>close&#45;&gt;win</title>
+<path fill="none" stroke="#4a6a8b" d="M557.07,-38.43C587.21,-35.08 624.37,-30.94 657.37,-27.27"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="657.33,-30.8 666.88,-26.22 656.56,-23.84 657.33,-30.8"/>
+<text xml:space="preserve" text-anchor="middle" x="614.12" y="-35.91" font-family="Helvetica,sans-Serif" font-size="9.00">leader = seat</text>
+</g>
+</g>
+</svg>

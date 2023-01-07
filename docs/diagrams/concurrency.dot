@@ -1,0 +1,22 @@
+digraph Concurrency {
+  graph [rankdir=LR, bgcolor="white", pad=0.24, fontname="Helvetica", labelloc=t, fontsize=16, label="Concurrency: one event loop per server, bounded workers for headless work"];
+  node [shape=box, style="rounded,filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=10];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9];
+
+  subgraph cluster_server {
+    label="Room server process (single thread)"; fontname="Helvetica"; color="#9fb3c8";
+    ws [label="WebSocket messages"];
+    timers [label="Timers: bot pacing,\ndecision deadline, disconnect grace"];
+    room [label="Room (serialized):\nevery state change runs to\ncompletion before the next", fillcolor="#dff0e4"];
+    ws -> room; timers -> room;
+  }
+  subgraph cluster_arena {
+    label="Arena / trainer process"; fontname="Helvetica"; color="#9fb3c8";
+    main [label="Main thread: plan, results\nordered by task index"];
+    w1 [label="worker 1\none game at a time"];
+    w2 [label="worker 2"];
+    wn [label="worker N (cores - 1)"];
+    main -> w1 [label="GameSpec"]; main -> w2; main -> wn;
+    w1 -> main [label="record + samples\n(transferred buffers)"]; w2 -> main; wn -> main;
+  }
+}

@@ -1,0 +1,23 @@
+digraph Auction {
+  graph [rankdir=LR, bgcolor="white", pad=0.24, fontname="Helvetica", labelloc=t, fontsize=16, label="Auction frame (deeds and scarce buildings)"];
+  node [shape=box, style="rounded,filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=10];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9];
+
+  open [label="open\nleader = bank, high = 0\nbidders = every solvent seat\n(shortage: interested builders)"];
+  pending [label="pending = bidders\nminus leader minus passed"];
+  bid [label="bid b\nb >= opening (10) or high + 1\nb <= bidder cash"];
+  pass [label="pass\n(recorded until a new bid)"];
+  auto [label="auto-pass: cannot reach the\nnext bid even after selling\nand mortgaging everything", fillcolor="#fff6df"];
+  close [label="close: pending is empty", fillcolor="#dff0e4"];
+  bankkeep [label="no bids: deed stays with the bank\n(shortage: sale ends)"];
+  win [label="leader pays the bank;\ndeed to leader / place building"];
+
+  open -> pending;
+  pending -> bid [label="any pending seat,\nany order"];
+  bid -> pending [label="passes cleared"];
+  pending -> pass; pass -> pending;
+  pending -> auto [style=dashed]; auto -> pending;
+  pending -> close;
+  close -> bankkeep [label="leader = bank"];
+  close -> win [label="leader = seat"];
+}

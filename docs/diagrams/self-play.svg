@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: SelfPlay Pages: 1 -->
+<svg width="603pt" height="556pt"
+ viewBox="0.00 0.00 603.00 556.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 539.03)">
+<title>SelfPlay</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-539.03 585.53,-539.03 585.53,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="284.12" y="-502.55" font-family="Helvetica,sans-Serif" font-size="16.00">Self&#45;play training loop (one run)</text>
+<!-- init -->
+<g id="node1" class="node">
+<title>init</title>
+<path fill="#edf4fb" stroke="#244366" d="M213.25,-497.25C213.25,-497.25 12,-497.25 12,-497.25 6,-497.25 0,-491.25 0,-485.25 0,-485.25 0,-473.25 0,-473.25 0,-467.25 6,-461.25 12,-461.25 12,-461.25 213.25,-461.25 213.25,-461.25 219.25,-461.25 225.25,-467.25 225.25,-473.25 225.25,-473.25 225.25,-485.25 225.25,-485.25 225.25,-491.25 219.25,-497.25 213.25,-497.25"/>
+<text xml:space="preserve" text-anchor="middle" x="112.62" y="-481" font-family="Helvetica,sans-Serif" font-size="10.00">random initialization</text>
+<text xml:space="preserve" text-anchor="middle" x="112.62" y="-469.75" font-family="Helvetica,sans-Serif" font-size="10.00">Mlp(441 &#45;&gt; 128 &#45;&gt; 64 &#45;&gt; 6), seed init:&lt;run seed&gt;</text>
+</g>
+<!-- boot -->
+<g id="node2" class="node">
+<title>boot</title>
+<path fill="#edf4fb" stroke="#244366" d="M208.75,-434.25C208.75,-434.25 16.5,-434.25 16.5,-434.25 10.5,-434.25 4.5,-428.25 4.5,-422.25 4.5,-422.25 4.5,-410.25 4.5,-410.25 4.5,-404.25 10.5,-398.25 16.5,-398.25 16.5,-398.25 208.75,-398.25 208.75,-398.25 214.75,-398.25 220.75,-404.25 220.75,-410.25 220.75,-410.25 220.75,-422.25 220.75,-422.25 220.75,-428.25 214.75,-434.25 208.75,-434.25"/>
+<text xml:space="preserve" text-anchor="middle" x="112.62" y="-418" font-family="Helvetica,sans-Serif" font-size="10.00">stage 1: 1,200 games among heuristic styles</text>
+<text xml:space="preserve" text-anchor="middle" x="112.62" y="-406.75" font-family="Helvetica,sans-Serif" font-size="10.00">turn&#45;start observations labeled with the winner</text>
+</g>
+<!-- init&#45;&gt;boot -->
+<g id="edge1" class="edge">
+<title>init&#45;&gt;boot</title>
+<path fill="none" stroke="#4a6a8b" d="M112.62,-460.93C112.62,-456.13 112.62,-450.78 112.62,-445.52"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="116.13,-445.91 112.63,-435.91 109.13,-445.91 116.13,-445.91"/>
+</g>
+<!-- buffer -->
+<g id="node6" class="node">
+<title>buffer</title>
+<path fill="#edf4fb" stroke="#244366" d="M185.5,-371.25C185.5,-371.25 39.75,-371.25 39.75,-371.25 33.75,-371.25 27.75,-365.25 27.75,-359.25 27.75,-359.25 27.75,-347.25 27.75,-347.25 27.75,-341.25 33.75,-335.25 39.75,-335.25 39.75,-335.25 185.5,-335.25 185.5,-335.25 191.5,-335.25 197.5,-341.25 197.5,-347.25 197.5,-347.25 197.5,-359.25 197.5,-359.25 197.5,-365.25 191.5,-371.25 185.5,-371.25"/>
+<text xml:space="preserve" text-anchor="middle" x="112.62" y="-349.38" font-family="Helvetica,sans-Serif" font-size="10.00">replay buffer (60,000 samples, ring)</text>
+</g>
+<!-- boot&#45;&gt;buffer -->
+<g id="edge2" class="edge">
+<title>boot&#45;&gt;buffer</title>
+<path fill="none" stroke="#4a6a8b" d="M112.62,-397.93C112.62,-393.13 112.62,-387.78 112.62,-382.52"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="116.13,-382.91 112.63,-372.91 109.13,-382.91 116.13,-382.91"/>
+</g>
+<!-- league -->
+<g id="node3" class="node">
+<title>league</title>
+<path fill="#edf4fb" stroke="#244366" d="M350.5,-173.5C350.5,-173.5 144.75,-173.5 144.75,-173.5 138.75,-173.5 132.75,-167.5 132.75,-161.5 132.75,-161.5 132.75,-143.75 132.75,-143.75 132.75,-137.75 138.75,-131.75 144.75,-131.75 144.75,-131.75 350.5,-131.75 350.5,-131.75 356.5,-131.75 362.5,-137.75 362.5,-143.75 362.5,-143.75 362.5,-161.5 362.5,-161.5 362.5,-167.5 356.5,-173.5 350.5,-173.5"/>
+<text xml:space="preserve" text-anchor="middle" x="247.62" y="-160" font-family="Helvetica,sans-Serif" font-size="10.00">league draw (seeded):</text>
+<text xml:space="preserve" text-anchor="middle" x="247.62" y="-148.75" font-family="Helvetica,sans-Serif" font-size="10.00">50% all current network, 35% vs heuristic styles,</text>
+<text xml:space="preserve" text-anchor="middle" x="247.62" y="-137.5" font-family="Helvetica,sans-Serif" font-size="10.00">15% vs recent checkpoints; boards, seat counts</text>
+</g>
+<!-- play -->
+<g id="node4" class="node">
+<title>play</title>
+<path fill="#edf4fb" stroke="#244366" d="M318.88,-104.75C318.88,-104.75 154.38,-104.75 154.38,-104.75 148.38,-104.75 142.38,-98.75 142.38,-92.75 142.38,-92.75 142.38,-75 142.38,-75 142.38,-69 148.38,-63 154.38,-63 154.38,-63 318.88,-63 318.88,-63 324.88,-63 330.88,-69 330.88,-75 330.88,-75 330.88,-92.75 330.88,-92.75 330.88,-98.75 324.88,-104.75 318.88,-104.75"/>
+<text xml:space="preserve" text-anchor="middle" x="236.62" y="-91.25" font-family="Helvetica,sans-Serif" font-size="10.00">worker pool plays 48 games</text>
+<text xml:space="preserve" text-anchor="middle" x="236.62" y="-80" font-family="Helvetica,sans-Serif" font-size="10.00">learned seats record chosen afterstates</text>
+<text xml:space="preserve" text-anchor="middle" x="236.62" y="-68.75" font-family="Helvetica,sans-Serif" font-size="10.00">and their own predictions</text>
+</g>
+<!-- league&#45;&gt;play -->
+<g id="edge6" class="edge">
+<title>league&#45;&gt;play</title>
+<path fill="none" stroke="#4a6a8b" d="M244.32,-131.6C243.52,-126.71 242.64,-121.37 241.77,-116.1"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="245.25,-115.68 240.17,-106.38 238.34,-116.82 245.25,-115.68"/>
+</g>
+<!-- td -->
+<g id="node5" class="node">
+<title>td</title>
+<path fill="#edf4fb" stroke="#244366" d="M212.88,-36C212.88,-36 12.38,-36 12.38,-36 6.37,-36 0.38,-30 0.38,-24 0.38,-24 0.38,-12 0.38,-12 0.38,-6 6.38,0 12.38,0 12.38,0 212.88,0 212.88,0 218.88,0 224.88,-6 224.88,-12 224.88,-12 224.88,-24 224.88,-24 224.88,-30 218.88,-36 212.88,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="112.62" y="-19.75" font-family="Helvetica,sans-Serif" font-size="10.00">TD(lambda = 0.7) targets backward from the</text>
+<text xml:space="preserve" text-anchor="middle" x="112.62" y="-8.5" font-family="Helvetica,sans-Serif" font-size="10.00">observed winner; capped games give no targets</text>
+</g>
+<!-- play&#45;&gt;td -->
+<g id="edge7" class="edge">
+<title>play&#45;&gt;td</title>
+<path fill="none" stroke="#4a6a8b" d="M197.39,-62.66C184.39,-55.97 169.83,-48.47 156.5,-41.6"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="158.43,-38.66 147.94,-37.19 155.22,-44.88 158.43,-38.66"/>
+</g>
+<!-- td&#45;&gt;buffer -->
+<g id="edge8" class="edge">
+<title>td&#45;&gt;buffer</title>
+<path fill="none" stroke="#4a6a8b" d="M106.69,-36.4C102.87,-49.12 98.62,-66.87 98.62,-82.88 98.62,-291.25 98.62,-291.25 98.62,-291.25 98.62,-302.14 100.77,-313.86 103.39,-324.09"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="99.94,-324.75 106.03,-333.42 106.67,-322.84 99.94,-324.75"/>
+</g>
+<!-- sgd -->
+<g id="node7" class="node">
+<title>sgd</title>
+<path fill="#edf4fb" stroke="#244366" d="M318.88,-308.25C318.88,-308.25 154.38,-308.25 154.38,-308.25 148.38,-308.25 142.38,-302.25 142.38,-296.25 142.38,-296.25 142.38,-284.25 142.38,-284.25 142.38,-278.25 148.38,-272.25 154.38,-272.25 154.38,-272.25 318.88,-272.25 318.88,-272.25 324.88,-272.25 330.88,-278.25 330.88,-284.25 330.88,-284.25 330.88,-296.25 330.88,-296.25 330.88,-302.25 324.88,-308.25 318.88,-308.25"/>
+<text xml:space="preserve" text-anchor="middle" x="236.62" y="-292" font-family="Helvetica,sans-Serif" font-size="10.00">40 Adam steps, batch 256,</text>
+<text xml:space="preserve" text-anchor="middle" x="236.62" y="-280.75" font-family="Helvetica,sans-Serif" font-size="10.00">masked softmax cross&#45;entropy, clipping</text>
+</g>
+<!-- buffer&#45;&gt;sgd -->
+<g id="edge3" class="edge">
+<title>buffer&#45;&gt;sgd</title>
+<path fill="none" stroke="#4a6a8b" d="M148.16,-334.77C161.52,-328.2 176.9,-320.63 191.05,-313.67"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="192.3,-316.96 199.73,-309.4 189.21,-310.67 192.3,-316.96"/>
+</g>
+<!-- ckpt -->
+<g id="node8" class="node">
+<title>ckpt</title>
+<path fill="#edf4fb" stroke="#244366" d="M340,-245.25C340,-245.25 155.25,-245.25 155.25,-245.25 149.25,-245.25 143.25,-239.25 143.25,-233.25 143.25,-233.25 143.25,-221.25 143.25,-221.25 143.25,-215.25 149.25,-209.25 155.25,-209.25 155.25,-209.25 340,-209.25 340,-209.25 346,-209.25 352,-215.25 352,-221.25 352,-221.25 352,-233.25 352,-233.25 352,-239.25 346,-245.25 340,-245.25"/>
+<text xml:space="preserve" text-anchor="middle" x="247.62" y="-229" font-family="Helvetica,sans-Serif" font-size="10.00">every 10 iterations: model + optimizer +</text>
+<text xml:space="preserve" text-anchor="middle" x="247.62" y="-217.75" font-family="Helvetica,sans-Serif" font-size="10.00">RNG + buffer written atomically (latest.json)</text>
+</g>
+<!-- sgd&#45;&gt;ckpt -->
+<g id="edge4" class="edge">
+<title>sgd&#45;&gt;ckpt</title>
+<path fill="none" stroke="#4a6a8b" d="M239.75,-271.93C240.61,-267.13 241.58,-261.78 242.53,-256.52"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="245.93,-257.35 244.26,-246.89 239.04,-256.11 245.93,-257.35"/>
+</g>
+<!-- ckpt&#45;&gt;league -->
+<g id="edge5" class="edge">
+<title>ckpt&#45;&gt;league</title>
+<path fill="none" stroke="#4a6a8b" d="M247.62,-209.04C247.62,-201.85 247.62,-193.28 247.62,-185.04"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="251.13,-185.32 247.63,-175.32 244.13,-185.32 251.13,-185.32"/>
+<text xml:space="preserve" text-anchor="middle" x="273.88" y="-187.7" font-family="Helvetica,sans-Serif" font-size="9.00">next iteration</text>
+</g>
+<!-- final -->
+<g id="node9" class="node">
+<title>final</title>
+<path fill="#dff0e4" stroke="#244366" d="M556.25,-170.62C556.25,-170.62 397,-170.62 397,-170.62 391,-170.62 385,-164.62 385,-158.62 385,-158.62 385,-146.62 385,-146.62 385,-140.62 391,-134.62 397,-134.62 397,-134.62 556.25,-134.62 556.25,-134.62 562.25,-134.62 568.25,-140.62 568.25,-146.62 568.25,-146.62 568.25,-158.62 568.25,-158.62 568.25,-164.62 562.25,-170.62 556.25,-170.62"/>
+<text xml:space="preserve" text-anchor="middle" x="476.62" y="-154.38" font-family="Helvetica,sans-Serif" font-size="10.00">final.model.json</text>
+<text xml:space="preserve" text-anchor="middle" x="476.62" y="-143.12" font-family="Helvetica,sans-Serif" font-size="10.00">content id = SHA&#45;256(spec + weights)</text>
+</g>
+<!-- ckpt&#45;&gt;final -->
+<g id="edge9" class="edge">
+<title>ckpt&#45;&gt;final</title>
+<path fill="none" stroke="#4a6a8b" d="M302.77,-208.76C335.25,-198.46 376.54,-185.37 410.73,-174.52"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="411.65,-177.9 420.12,-171.54 409.53,-171.23 411.65,-177.9"/>
+<text xml:space="preserve" text-anchor="middle" x="395.62" y="-187.7" font-family="Helvetica,sans-Serif" font-size="9.00">6,000 games</text>
+</g>
+</g>
+</svg>

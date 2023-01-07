@@ -1,0 +1,22 @@
+digraph Deal {
+  graph [rankdir=LR, bgcolor="white", pad=0.24, fontname="Helvetica", labelloc=t, fontsize=16, label="Trade offer lifecycle and settlement"];
+  node [shape=box, style="rounded,filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=10];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9];
+
+  propose [label="propose\nshape: >= 1 deed or card,\nno built sets, holders own items,\ndebt window: cash only inward;\nfingerprint of named assets"];
+  open [label="open offer\n(visible to the two parties only)"];
+  accept [label="accept\nrecipient only; offer still valid"];
+  settle [label="settle atomically:\ncash both ways, deeds keep mortgages,\njail cards move", fillcolor="#dff0e4"];
+  fee [label="variant profile:\nfee or lift for each\nmortgaged deed received", fillcolor="#fff6df"];
+  declined [label="declined"];
+  counter [label="counter-offer\n(closes original)"];
+  cancelled [label="withdrawn by proposer"];
+  stale [label="stale: a named asset changed\n(checked after every command)", fillcolor="#fbeee0"];
+  expired [label="expired after 2 turn starts"];
+  void [label="void: party went bankrupt\nor game ended"];
+
+  propose -> open;
+  open -> accept -> settle -> fee [style=dashed];
+  open -> declined; open -> counter; counter -> open [label="new id"];
+  open -> cancelled; open -> stale; open -> expired; open -> void;
+}
