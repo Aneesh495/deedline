@@ -10,6 +10,7 @@ import { determinize } from '@deedline/agents';
 import { Rng } from '@deedline/engine';
 import { money, t } from '../i18n/index.ts';
 import { seatName, spaceName, whyNot } from '../game/explain.ts';
+import { Coach } from './Coach.tsx';
 
 export interface PanelProps {
   ctx: EngineContext;
@@ -19,6 +20,21 @@ export interface PanelProps {
   act: (a: Action) => void;
   openDeeds: () => void;
   openTrade: () => void;
+  /** Standing "pass this auction" instruction, keyed by auction identity. */
+  autoPass?: string | null;
+  setAutoPass?: (key: string | null) => void;
+}
+
+/** Identity of the auction on top of the stack, stable across bids. */
+export function auctionKey(obs: Observation): string | null {
+  const f = obs.stack[obs.stack.length - 1];
+  return f?.k === 'auction' ? `${obs.turn}:${f.reason}:${JSON.stringify(f.item)}` : null;
+}
+
+/** Why the trade builder cannot open right now, in plain words. */
+function tradeClosedReason(props: PanelProps): string | null {
+  if (props.legal?.canPropose) return null;
+  return t('trade.closed');
 }
 
 /** A button that is disabled with a visible reason when the engine says no. */
@@ -104,9 +120,7 @@ function TurnPanel(props: PanelProps & { frame: Extract<PublicFrame, { k: 'turn'
           <button type="button" onClick={props.openDeeds}>
             {t('act.deeds')} <kbd>M</kbd>
           </button>
-          <button type="button" onClick={props.openTrade} disabled={!props.legal?.canPropose}>
-            {t('act.trade')} <kbd>T</kbd>
-          </button>
+          <TradeButton {...props} />
         </div>
       </div>
     );
@@ -132,11 +146,21 @@ function TurnPanel(props: PanelProps & { frame: Extract<PublicFrame, { k: 'turn'
         <button type="button" onClick={props.openDeeds}>
           {t('act.deeds')} <kbd>M</kbd>
         </button>
-        <button type="button" onClick={props.openTrade} disabled={!props.legal?.canPropose}>
-          {t('act.trade')} <kbd>T</kbd>
-        </button>
+        <TradeButton {...props} />
       </div>
     </div>
+  );
+}
+
+function TradeButton(props: PanelProps): ReactElement {
+  const why = tradeClosedReason(props);
+  return (
+    <span className="act">
+      <button type="button" onClick={props.openTrade} disabled={why !== null}>
+        {t('act.trade')} <kbd>T</kbd>
+      </button>
+      {why && <span className="why">{why}</span>}
+    </span>
   );
 }
 
@@ -148,6 +172,7 @@ function BuyPanel(props: PanelProps & { space: number }): ReactElement {
   return (
     <div className="decision">
       <h2>{t('buy.title', { name: def.name })}</h2>
+      <Coach id="buy" />
       <p>{t('buy.price', { price: money(def.price) })}</p>
       {short > 0 ? <p className="warn">{t('buy.short', { need: money(short) })}</p> : <p>{t('buy.after', { cash: money(cash - def.price) })}</p>}
       <p className="hint">{t('buy.auctionNote')}</p>
@@ -155,11 +180,34 @@ function BuyPanel(props: PanelProps & { space: number }): ReactElement {
         <ActButton label={t('act.buy', { price: money(def.price) })} action={{ t: 'buy' }} props={props} primary hotkey="B" />
         <ActButton label={t('act.decline')} action={{ t: 'decline' }} props={props} hotkey="D" />
       </div>
-      {short > 0 && (
+      {short > 0 && <RaiseCash {...props} need={short} />}
+    </div>
+  );
+}
+
+/**
+ * Inline cash raising for purchase and auction decisions: the deeds that
+ * can be mortgaged right now, cheapest income loss first, so a player who is
+ * short does not have to leave the decision to find them.
+ */
+function RaiseCash(props: PanelProps & { need?: number }): ReactElement | null {
+  const { ctx, legal } = props;
+  if (!legal || (!legal.mortgage.length && !legal.sell.length)) return null;
+  const options = legal.mortgage
+    .map((i) => ({ i, value: propertyDef(ctx.b, i).mortgage }))
+    .sort((a, b) => a.value - b.value)
+    .slice(0, 3);
+  return (
+    <div className="raise">
+      <h3>{props.need ? t('raise.titleNeed', { need: money(props.need) }) : t('raise.title')}</h3>
+      <div className="row">
+        {options.map((o) => (
+          <ActButton key={o.i} label={t('raise.mortgage', { name: spaceName(ctx, o.i), value: money(o.value) })} action={{ t: 'mortgage', space: o.i }} props={props} />
+        ))}
         <button type="button" onClick={props.openDeeds}>
           {t('act.deeds')}
         </button>
-      )}
+      </div>
     </div>
   );
 }
@@ -176,9 +224,11 @@ function AuctionPanel(props: PanelProps & { frame: Extract<PublicFrame, { k: 'au
   const passed = seat !== null && frame.passed.includes(seat);
   const min = legal?.bid?.min ?? (frame.leader === BANK ? ctx.r.auction.openingBid : frame.high + ctx.r.auction.increment);
   const pending = frame.bidders.filter((b) => b !== frame.leader && !frame.passed.includes(b));
+  const customWhy = custom ? whyNot(ctx, obs, seat, { t: 'bid', amount: Number(custom) }) : t('auction.typeAmount', { min: money(min) });
   return (
     <div className="decision auction" aria-live="polite">
       <h2>{t('auction.title', { item: itemName(ctx, frame.item) })}</h2>
+      {isBidder && <Coach id="auction" />}
       <p className="high">{frame.leader === BANK ? t('auction.none', { min: money(min) }) : t('auction.high', { amount: money(frame.high), name: seatName(obs, frame.leader) })}</p>
       <p className="hint">{t('auction.help')}</p>
       {isBidder && seat !== null && <p>{t('auction.yourCash', { cash: money(obs.players[seat]!.cash) })}</p>}
@@ -188,7 +238,14 @@ function AuctionPanel(props: PanelProps & { frame: Extract<PublicFrame, { k: 'au
         <>
           <div className="row">
             {[0, 9, 49].map((step, k) => (
-              <ActButton key={step} label={t('act.bid', { amount: money(min + step) })} action={{ t: 'bid', amount: min + step }} props={props} primary={k === 0} hotkey={String(k + 1)} />
+              <ActButton
+                key={step}
+                label={frame.leader === BANK ? t('act.bid', { amount: money(min + step) }) : `${t('act.bid', { amount: money(min + step) })} (${t('auction.raiseBy', { step: money(min + step - frame.high) })})`}
+                action={{ t: 'bid', amount: min + step }}
+                props={props}
+                primary={k === 0}
+                hotkey={String(k + 1)}
+              />
             ))}
             {!passed && <ActButton label={t('act.pass')} action={{ t: 'pass' }} props={props} hotkey="P" />}
           </div>
@@ -204,16 +261,23 @@ function AuctionPanel(props: PanelProps & { frame: Extract<PublicFrame, { k: 'au
               {t('auction.custom')}
               <input inputMode="numeric" value={custom} onChange={(e) => setCustom(e.target.value.replace(/\D/g, ''))} aria-describedby="custom-why" />
             </label>
-            <button type="submit" disabled={!custom || whyNot(ctx, obs, seat, { t: 'bid', amount: Number(custom) }) !== null}>
-              {t('act.bid', { amount: custom ? money(Number(custom)) : '' })}
-            </button>
-            {custom && <span className="why" id="custom-why">{whyNot(ctx, obs, seat, { t: 'bid', amount: Number(custom) }) ?? ''}</span>}
+            <span className="act">
+              <button type="submit" disabled={customWhy !== null}>
+                {t('act.bid', { amount: custom ? money(Number(custom)) : '' })}
+              </button>
+              {customWhy && (
+                <span className="why" id="custom-why">
+                  {customWhy}
+                </span>
+              )}
+            </span>
           </form>
-          {legal && legal.mortgage.length > 0 && (
-            <button type="button" onClick={props.openDeeds}>
-              {t('act.mortgage')}
-            </button>
+          {!passed && props.setAutoPass && (
+            <label className="autopass">
+              <input type="checkbox" checked={props.autoPass === auctionKey(obs)} onChange={(e) => props.setAutoPass!(e.target.checked ? auctionKey(obs) : null)} /> {t('auction.autoPass')}
+            </label>
           )}
+          {seat !== null && obs.players[seat]!.cash < min + 50 && <RaiseCash {...props} />}
         </>
       )}
       {!isBidder && <p>{t('turn.waitingFor', { name: pending.map((s) => seatName(obs, s)).join(', ') })}</p>}
@@ -241,6 +305,7 @@ function DebtPanel(props: PanelProps & { frame: Extract<PublicFrame, { k: 'debt'
   return (
     <div className="decision debt" role="region" aria-label={t('debt.title', { amount: money(frame.amount), creditor })}>
       <h2>{t('debt.title', { amount: money(frame.amount), creditor })}</h2>
+      <Coach id="debt" />
       <p>
         {t('debt.cash', { cash: money(me.cash) })} · {t('debt.need', { need: money(need) })}
       </p>
@@ -262,9 +327,7 @@ function DebtPanel(props: PanelProps & { frame: Extract<PublicFrame, { k: 'debt'
         </>
       )}
       <div className="row">
-        <button type="button" onClick={props.openTrade} disabled={!legal?.canPropose}>
-          {t('act.trade')}
-        </button>
+        <TradeButton {...props} />
       </div>
       {maxRaise < frame.amount && (
         <>
@@ -283,14 +346,14 @@ function ShortagePanel(props: PanelProps & { frame: Extract<PublicFrame, { k: 's
   return (
     <div className="decision">
       <h2>{t(frame.type === 'house' ? 'shortage.title' : 'shortage.titleHotel')}</h2>
+      {range && <Coach id="shortage" />}
       <p>{t('shortage.body', { available })}</p>
       {range && seat !== null ? (
         <div className="row">
-          {Array.from({ length: range.max - range.min + 1 }, (_, k) => range.min + k)
-            .slice(0, 8)
-            .map((c) => (
-              <ActButton key={c} label={t('shortage.declare', { count: c })} action={{ t: 'declare', count: c }} props={props} />
-            ))}
+          {/* The smallest few counts plus the most you could use, so the full demand is one click. */}
+          {[...new Set([...Array.from({ length: Math.min(4, range.max - range.min + 1) }, (_, k) => range.min + k), range.max])].map((c) => (
+            <ActButton key={c} label={t('shortage.declare', { count: c })} action={{ t: 'declare', count: c }} props={props} />
+          ))}
         </div>
       ) : (
         <p>{t('shortage.waiting')}</p>

@@ -10,6 +10,7 @@ import type { Action, Observation, Seat, TradeOffer, TradeSide } from '@deedline
 import { money, t } from '../i18n/index.ts';
 import { seatName, spaceName, whyNot } from '../game/explain.ts';
 import type { PanelProps } from './DecisionPanel.tsx';
+import { Coach } from './Coach.tsx';
 
 function sideText(p: PanelProps, side: TradeSide): string {
   const parts: string[] = [];
@@ -76,6 +77,7 @@ export function TradeBuilder({ props, onClose, counter }: { props: PanelProps; o
           ×
         </button>
       </div>
+      <Coach id="trade" />
       <label>
         {t('trade.with')}{' '}
         <select value={to} onChange={(e) => { setTo(Number(e.target.value)); setTake([]); setTakeCards([]); }} disabled={!!counter}>
