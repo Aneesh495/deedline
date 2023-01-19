@@ -2,10 +2,11 @@
 // invite-only room with three bots and starts it. Private rooms, joining by
 // link, pass-and-play and replays are one step further.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactElement } from 'react';
+import type { RoomView } from '@deedline/protocol';
 import { t } from '../i18n/index.ts';
-import { createRoom, parseInvite, saveToken } from '../net/api.ts';
+import { createRoom, openRooms, parseInvite, saveToken } from '../net/api.ts';
 import type { Prefs } from '../prefs.ts';
 import type { LocalSeat } from '../game/local.ts';
 
@@ -39,6 +40,17 @@ export function Home({ prefs, setPrefs, go, startLocal }: HomeProps): ReactEleme
   };
 
   const parsed = parseInvite(code);
+  const [open, setOpen] = useState<RoomView[] | null>(null);
+  useEffect(() => {
+    let live = true;
+    const load = () => openRooms().then((r) => live && setOpen(r)).catch(() => live && setOpen([]));
+    load();
+    const h = setInterval(load, 10_000);
+    return () => {
+      live = false;
+      clearInterval(h);
+    };
+  }, []);
   return (
     <main className="home">
       <header>
@@ -103,6 +115,17 @@ export function Home({ prefs, setPrefs, go, startLocal }: HomeProps): ReactEleme
         </section>
       </div>
       {error && <p className="error" role="alert">{error}</p>}
+      <section className="how open-rooms" aria-live="polite">
+        <h2>{t('home.openRooms')}</h2>
+        {open && open.length === 0 && <p className="hint">{t('home.openRoomsNone')}</p>}
+        <div className="row">
+          {(open ?? []).map((r) => (
+            <button key={r.id} type="button" disabled={r.seats.length >= 6} onClick={() => go(`/r/${r.id}?invite=open`)}>
+              {t('home.joinOpen', { name: r.name, seats: r.seats.length })}
+            </button>
+          ))}
+        </div>
+      </section>
       <section className="how">
         <h2>{t('home.how')}</h2>
         <ol>

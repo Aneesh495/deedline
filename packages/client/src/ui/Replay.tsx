@@ -22,10 +22,11 @@ interface ReplayData {
   rules: string;
 }
 
-export function Replay({ room, prefs }: { room: string; prefs: Prefs }): ReactElement {
+export function Replay({ room, prefs, startStep = 0 }: { room: string; prefs: Prefs; startStep?: number }): ReactElement {
   const [data, setData] = useState<ReplayData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [step, setStep] = useState(0);
+  // A shared link (?step=N) opens the replay at that command.
+  const [step, setStep] = useState(Math.max(0, Math.floor(startStep)));
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
     getReplay(room)
@@ -58,7 +59,8 @@ export function Replay({ room, prefs }: { room: string; prefs: Prefs }): ReactEl
 
   if (error) return <p className="error" role="alert">{error}</p>;
   if (!built) return <p className="loading">...</p>;
-  const s = built.states[step]!;
+  if (step >= built.states.length) setStep(built.states.length - 1);
+  const s = built.states[Math.min(step, built.states.length - 1)]!;
   const obs = observe(s, SPECTATOR);
   const lines = built.events
     .slice(Math.max(0, step - 30), step + 1)
@@ -84,6 +86,9 @@ export function Replay({ room, prefs }: { room: string; prefs: Prefs }): ReactEl
               </button>
               <button type="button" onClick={() => setStep((x) => Math.min(built.states.length - 1, x + 1))}>
                 ▶
+              </button>
+              <button type="button" onClick={() => void navigator.clipboard?.writeText(`${location.origin}/replay/${room}?step=${step}`)}>
+                {t('replay.share')}
               </button>
             </div>
           </div>
