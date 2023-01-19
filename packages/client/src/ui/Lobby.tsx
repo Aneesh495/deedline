@@ -6,7 +6,7 @@ import type { ReactElement } from 'react';
 import type { Seat } from '@deedline/engine';
 import type { RoomView } from '@deedline/protocol';
 import { t } from '../i18n/index.ts';
-import { inviteLink } from '../net/api.ts';
+import { inviteLink, spectatorLink } from '../net/api.ts';
 import type { GameSource } from '../game/source.ts';
 import { SEAT_COLORS } from './Board.tsx';
 
@@ -39,6 +39,12 @@ export function Lobby({ room, seat, invite, source }: { room: RoomView; seat: Se
         <p className="hint">
           {t('lobby.code')}: <code>{room.id}/{invite}</code>
         </p>
+        <div className="row">
+          <button type="button" onClick={() => void navigator.clipboard?.writeText(spectatorLink(room.id, invite))}>
+            {t('lobby.copyWatch')}
+          </button>
+          <span className="hint">{t('lobby.watchHint')}</span>
+        </div>
       </section>
       <section>
         <h2>{t('lobby.seats')} ({room.seats.length}/6)</h2>

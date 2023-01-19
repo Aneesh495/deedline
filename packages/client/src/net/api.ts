@@ -50,6 +50,20 @@ export function getReplay(room: string): Promise<unknown> {
   return call('GET', `/api/replays/${encodeURIComponent(room)}`);
 }
 
+export function spectateRoom(room: string, invite: string): Promise<JoinResponse> {
+  return call<JoinResponse>('POST', `/api/rooms/${encodeURIComponent(room)}/spectate`, { invite });
+}
+
+/** Open rooms still in their lobby, for quick joining from the home page. */
+export async function openRooms(): Promise<RoomView[]> {
+  const r = await call<{ rooms: RoomView[] }>('GET', '/api/open');
+  return r.rooms;
+}
+
+export function spectatorLink(room: string, invite: string): string {
+  return `${location.origin}/r/${room}?invite=${invite}&watch=1`;
+}
+
 /** Accepts a full invite link, "room/code" or "room?invite=code". */
 export function parseInvite(text: string): { room: string; invite: string } | null {
   const s = text.trim();
