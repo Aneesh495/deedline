@@ -137,7 +137,7 @@ function isAuctionText(text: string): boolean {
   return text.startsWith('Auction') || text.includes('\nAuction');
 }
 
-export async function firstSession(page: Page, opts: { decisions: number; keyboardEvery: number }): Promise<SessionMetrics> {
+export async function firstSession(page: Page, opts: { decisions: number; keyboardEvery: number; budgetMs?: number; progress?: (s: string) => void }): Promise<SessionMetrics> {
   const vp = page.viewportSize()!;
   const m: SessionMetrics = {
     viewport: vp,
@@ -177,8 +177,10 @@ export async function firstSession(page: Page, opts: { decisions: number; keyboa
   const board = await page.locator('.board').boundingBox();
   m.boardFits = !!board && board.width <= vp.width + 1 && board.x >= -1;
   let firstRoll = false;
-  for (let i = 0; i < opts.decisions * 6 && m.decisions < opts.decisions; i++) {
+  const deadline = t0 + (opts.budgetMs ?? 150_000);
+  for (let i = 0; i < opts.decisions * 6 && m.decisions < opts.decisions && Date.now() < deadline; i++) {
     if (await page.getByText('Game over').isVisible().catch(() => false)) break;
+    opts.progress?.(`${Math.round((Date.now() - t0) / 1000)}s i=${i} decisions=${m.decisions}`);
     const panel = page.locator('.decision').first();
     const text = (await panel.innerText().catch(() => '')) ?? '';
     const candidates = page.locator('.decision button:enabled, .offers button:enabled');

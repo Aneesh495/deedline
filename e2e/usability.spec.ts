@@ -3,7 +3,7 @@
 // docs/ux/data for the iteration log.
 
 import { expect, test } from '@playwright/test';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { firstSession } from './first-session.ts';
 
@@ -21,7 +21,8 @@ function save(name: string, data: unknown): void {
 
 test('first session on a desktop screen', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('deedline.prefs.v1', JSON.stringify({ name: 'Newcomer', lowMotion: true, sound: false })));
-  const m = await firstSession(page, { decisions: 40, keyboardEvery: 4 });
+  mkdirSync(join(OUT, 'usability'), { recursive: true });
+  const m = await firstSession(page, { decisions: 40, keyboardEvery: 4, progress: (s) => appendFileSync(join(OUT, 'usability', 'progress.log'), `desktop ${s}\n`) });
   await page.screenshot({ path: join(OUT, 'usability', 'desktop-session.png') });
   save('first-session', { device: 'desktop', ...m });
   expect(m.decisions).toBeGreaterThan(10);
