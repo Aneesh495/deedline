@@ -9,7 +9,7 @@ coverage/
 .agent-local/
 
 # runtime data and large local artifacts
-data/
+/data/
 runs/
 evidence/
 ci-evidence/

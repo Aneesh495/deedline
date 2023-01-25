@@ -1,0 +1,39 @@
+{
+ "iteration": 1,
+ "device": "desktop",
+ "viewport": {
+  "width": 1366,
+  "height": 860
+ },
+ "msToBoard": 275,
+ "clicksToFirstRoll": 1,
+ "decisions": 40,
+ "clicks": 30,
+ "keyboardDecisions": 10,
+ "offscreenMandatory": 0,
+ "stuck": 70,
+ "unexplainedDisabled": 36,
+ "disabledSeen": 36,
+ "auctionDecisions": 36,
+ "auctionClicks": 27,
+ "debtDecisions": 0,
+ "debtClicks": 0,
+ "boardFits": true,
+ "msTotal": 25140,
+ "tabsToDecision": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "auctionTask": {
+  "ok": true,
+  "actions": 4,
+  "ms": 99
+ },
+ "mortgageTask": null,
+ "explained": 37,
+ "panelsSeen": 40
+}
