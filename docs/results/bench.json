@@ -1,0 +1,64 @@
+{
+ "schema": "deedline.bench/1",
+ "at": "2026-12-04T20:34:53.077Z",
+ "node": "v24.21.0",
+ "cpu": "Apple M2",
+ "cores": 8,
+ "singleThread": true,
+ "results": {
+  "engine commands (random legal)": {
+   "perSecond": 321258,
+   "repeats": 5
+  },
+  "state clone": {
+   "perSecond": 2872136,
+   "repeats": 5
+  },
+  "seat observation": {
+   "perSecond": 1963126,
+   "repeats": 5
+  },
+  "legal set": {
+   "perSecond": 11956974,
+   "repeats": 5
+  },
+  "invariant check": {
+   "perSecond": 167887,
+   "repeats": 5
+  },
+  "state hash": {
+   "perSecond": 34083,
+   "repeats": 5
+  },
+  "snapshot write and verified read": {
+   "perSecond": 12178,
+   "repeats": 3
+  },
+  "observation encoding": {
+   "perSecond": 40906,
+   "repeats": 5
+  },
+  "value network evaluation": {
+   "perSecond": 11809,
+   "repeats": 5
+  },
+  "games heuristic x4": {
+   "games": 20,
+   "gamesPerSecond": 18.94,
+   "turnsPerSecond": 5095,
+   "candidateMsPerCommand": 0.045
+  },
+  "games learned + 3 heuristic": {
+   "games": 10,
+   "gamesPerSecond": 2.38,
+   "turnsPerSecond": 844,
+   "candidateMsPerCommand": 0.655
+  },
+  "games search + 3 heuristic": {
+   "games": 4,
+   "gamesPerSecond": 0.47,
+   "turnsPerSecond": 221,
+   "candidateMsPerCommand": 3.181
+  }
+ }
+}

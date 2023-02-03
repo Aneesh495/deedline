@@ -37,7 +37,8 @@ try {
   add('disk', false, true, 'could not read free space');
 }
 add('npm dependencies', existsSync('node_modules/vitest') && existsSync('node_modules/react'), true, existsSync('node_modules') ? 'installed' : 'run make bootstrap');
-const dot = tryRun('dot', ['-V']) ?? tryRun('sh', ['-c', 'dot -V 2>&1']);
+// dot prints its version on stderr, so ask a shell to merge the streams.
+const dot = tryRun('sh', ['-c', 'dot -V 2>&1']) || null;
 add('graphviz', dot !== null, false, dot ?? 'not found: needed only by make docs to render diagrams');
 const cache = join(os.homedir(), os.platform() === 'darwin' ? 'Library/Caches/ms-playwright' : '.cache/ms-playwright');
 const browsers = existsSync(cache) ? readdirSync(cache).filter((d) => d.startsWith('chromium')) : [];
