@@ -69,14 +69,14 @@ async function auditDisabled(page: Page, m: SessionMetrics): Promise<void> {
 
 /** In the viewport and actually hit-testable at its center (not clipped by a scrolled container). */
 async function inView(page: Page, sel: ReturnType<Page['locator']>): Promise<boolean> {
-  const box = await sel.boundingBox();
+  const box = await sel.boundingBox({ timeout: 1500 }).catch(() => null);
   if (!box) return false;
   const vp = page.viewportSize()!;
   if (box.y < 0 || box.y + box.height > vp.height || box.x < 0 || box.x + box.width > vp.width) return false;
   return sel.evaluate((el, p) => {
     const hit = document.elementFromPoint(p.x, p.y);
     return !!hit && (hit === el || el.contains(hit));
-  }, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
+  }, { x: box.x + box.width / 2, y: box.y + box.height / 2 }, { timeout: 1500 }).catch(() => false);
 }
 
 /**
@@ -184,35 +184,42 @@ export async function firstSession(page: Page, opts: { decisions: number; keyboa
     const panel = page.locator('.decision').first();
     const text = (await panel.innerText().catch(() => '')) ?? '';
     const candidates = page.locator('.decision button:enabled, .offers button:enabled');
-    const count = await candidates.count();
-    let target: ReturnType<Page['locator']> | null = null;
+    // Read every label in one evaluation: the panel can change between a
+    // count and a per-button read when a bot acts, which would leave nth(k)
+    // pointing at nothing.
+    const names = (await candidates.allInnerTexts().catch(() => [] as string[])).map((x) => x.trim());
+    const count = names.length;
+    let label: string | null = null;
     for (let k = 0; k < count; k++) {
-      const b = candidates.nth(k);
-      const name = (await b.innerText()).trim();
+      const name = names[k]!;
       if (!PRIMARY.test(name)) continue;
       // Simple newcomer preferences: buy when offered, pass auctions, pay debts.
       if (/^Decline/.test(name) && text.includes('short')) {
-        target = b;
+        label = name;
         break;
       }
       if (/^Buy for/.test(name) || /^Pay /.test(name) || /^Roll|^Doubles|^End turn|^Declare |^Keep/.test(name)) {
-        target = b;
+        label = name;
         break;
       }
-      if (/^Pass/.test(name) && !target) target = b;
-      if (/^Mortgage |^Sell /.test(name) && !target) target = b;
-      if (/^Declare bankruptcy/.test(name) && !target) target = b;
+      if (/^Pass/.test(name) && !label) label = name;
+      if (/^Mortgage |^Sell /.test(name) && !label) label = name;
+      if (/^Declare bankruptcy/.test(name) && !label) label = name;
     }
-    if (!target) {
+    if (!label) {
       const mine = /Your turn|for sale|Auction|You owe|scarce|Place your|Rolling for first turn/.test(text) && count > 0;
       if (mine) m.stuck++;
       if ((await page.locator('.decision-wrap[data-mandatory="true"]').count()) > 0) m.stuckMandatory++;
       await page.waitForTimeout(250);
       continue;
     }
+    const target = candidates.and(page.getByRole('button', { name: label, exact: true })).first();
+    if (!(await target.isVisible())) {
+      m.retries++;
+      continue;
+    }
     await auditDisabled(page, m);
     if (!(await inView(page, target))) m.offscreenMandatory++;
-    const label = (await target.innerText()).trim();
     m.panelsSeen++;
     if (await page.locator('.decision .hint, .decision .coach').first().isVisible().catch(() => false)) m.explained++;
     if (opts.keyboardEvery > 0 && m.tabsToDecision.length < 6 && m.decisions % 7 === 3) {
