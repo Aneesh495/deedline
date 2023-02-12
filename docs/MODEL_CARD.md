@@ -23,7 +23,7 @@ Choosing moves for bots in casual play and as the subject of the strength experi
 
 ## Measured behavior
 
-See [`FINDINGS.md`](FINDINGS.md) for the frozen evaluation. In short: against the tuned heuristic the learned agents win more often heads-up and less often at four seats. The expert bot in rooms uses L-A, chosen before evaluation by run label, not by results.
+See [the findings](FINDINGS.md) for the reported evaluation. Rooms use L-A for the expert bot. The run label fixed that selection before evaluation.
 
 ## Limitations
 
