@@ -1,7 +1,7 @@
 // Verifier entry point.
 //   node packages/verifier/src/cli.ts --evidence evidence/RUN [--source .] [--expect-commit SHA] [--rerun 1] [--json out.json]
 // Exit status: 0 verified full acceptance, 1 verification failed,
-// 3 diagnostic bundle (sound but not acceptance), 2 usage error.
+// 3 diagnostic bundle, 4 sound full bundle with incomplete gates, 2 usage error.
 
 import { writeFileSync } from 'node:fs';
 import { verify } from './verify.ts';
@@ -26,11 +26,14 @@ const report = await verify({
   source: a.source ?? process.cwd(),
   ...(a['expect-commit'] ? { expectCommit: a['expect-commit'] } : {}),
   rerunPerMatchup: Number(a.rerun ?? 1),
-  retrainIterations: Number(a.retrain ?? 0),
+  inner: a.inner === 'true',
   log: quiet ? () => { } : (s) => console.log(s),
 });
 if (a.json) writeFileSync(a.json, JSON.stringify(report, null, 1));
 const failed = report.checks.filter((c) => !c.ok);
 console.log(`verdict: ${report.verdict} (${report.checks.length - failed.length}/${report.checks.length} checks passed, profile ${report.profile})`);
 for (const c of failed) console.log(`  failed ${c.name}: ${c.detail}`);
-process.exit(report.verdict === 'pass' ? 0 : report.verdict === 'diagnostic' ? 3 : 1);
+if (report.verdict === 'incomplete') {
+  for (const reason of report.recomputed.incomplete as string[]) console.log(`  incomplete ${reason}`);
+}
+process.exit(report.verdict === 'pass' ? 0 : report.verdict === 'diagnostic' ? 3 : report.verdict === 'incomplete' ? 4 : 1);

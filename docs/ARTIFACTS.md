@@ -30,4 +30,4 @@
 
 ## Verdicts
 
-`make verify EVIDENCE=<dir>` exits 0 only for a full-profile bundle whose every check passes; 3 for a sound diagnostic bundle; 1 when any check fails; 2 for usage errors.
+`make verify EVIDENCE=<dir>` exits 0 when full verification and all acceptance gates pass, 3 for a sound diagnostic bundle, 4 for a sound full bundle with open gates, 1 when verification fails, and 2 for a usage error.

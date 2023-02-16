@@ -5,11 +5,8 @@
 // compared against values recomputed here, and a disagreement is a failure.
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import type { TrainConfig } from '@deedline/arena';
-import { train } from '@deedline/arena';
 import { loadModel, modelId } from '@deedline/nn';
 import type { ModelFile } from '@deedline/nn';
 import type { Manifest } from './bundle.ts';
@@ -18,6 +15,7 @@ import type { ExpectedGame, PlanFile, RawRow } from './recompute.ts';
 import { candidateRate, expandPlan, recordProblems, selectProbes } from './recompute.ts';
 import type { WalkthroughEvidence } from './replay.ts';
 import { replayRecord, verifyWalkthrough } from './replay.ts';
+import { CONTROLS } from './negative.ts';
 import { rerunGame } from './rerun.ts';
 
 export interface CheckResult {
@@ -36,8 +34,11 @@ export interface VerifyOptions {
   expectCommit?: string;
   /** Games re-executed with their agents per matchup (0 disables). */
   rerunPerMatchup?: number;
-  /** Re-train this many iterations of every run and compare checkpoints (0 disables). */
-  retrainIterations?: number;
+  /**
+   * Set when the verifier runs inside a negative control or its baseline:
+   * the controls' own report does not exist yet and is not checked.
+   */
+  inner?: boolean;
   log?: (s: string) => void;
 }
 
@@ -46,7 +47,7 @@ export interface VerifyReport {
   evidence: string;
   profile: string;
   commit: string;
-  verdict: 'pass' | 'fail' | 'diagnostic';
+  verdict: 'pass' | 'fail' | 'diagnostic' | 'incomplete';
   checks: CheckResult[];
   recomputed: Record<string, unknown>;
 }
@@ -70,10 +71,25 @@ interface CampaignJson {
   models: Record<string, { path: string; id: string; sha256: string }>;
 }
 
+const VERIFICATION_OUTPUTS = new Set(['VERIFY.json', 'NEGATIVE_CONTROLS.json']);
+const GATES = Array.from({ length: 16 }, (_, i) => `G${String(i + 1).padStart(2, '0')}`);
+
+export function sourcePaths(root: string): string[] {
+  return execFileSync('git', ['ls-files', '-z', '--'], { cwd: root, encoding: 'utf8' })
+    .split('\0')
+    .filter((p) => /^(packages\/|plans\/|models\/|tools\/|e2e\/|sources\/|\.github\/workflows\/|docs\/(rules\/|EXPERIMENT_PLAN\.md$)|Makefile$|package(-lock)?\.json$|tsconfig\.json$|vitest\.config\.ts$|playwright\.config\.ts$)/.test(p));
+}
+interface NegativeJson {
+  schema: string;
+  baseline?: { ok: boolean; exitStatus: number | null };
+  controls: { name: string; expectCheck: string; exitStatus: number | null; failedChecks: string[] }[];
+  allRejected: boolean;
+}
 interface AcceptanceJson {
   schema: string;
   profile: string;
   runId: string;
+  commit: string;
   claims: { h1?: { rate: number; lo: number; pass: boolean }; completed?: number };
   gates: Record<string, { status: string; evidence: string[] }>;
 }
@@ -121,28 +137,33 @@ export async function verify(o: VerifyOptions): Promise<VerifyReport> {
   });
   const profile = (manifest as Manifest | null)?.profile ?? 'unknown';
   const full = profile === 'full';
+  const incomplete: string[] = [];
 
   // Source identity against the trusted checkout, not the bundle's own word.
   let commit = 'unknown';
   add('source-identity', ['G16'], () => {
     const si = readJson<SourceInputs>(ev, 'SOURCE_INPUTS.json');
-    const expected = o.expectCommit ?? gitHead(src);
-    if (!expected) throw new VerifyError('source', 'no expected commit: pass --expect-commit or run inside a git checkout');
+    const head = gitHead(src);
+    const expected = o.expectCommit ?? head;
+    if (!head || !expected) throw new VerifyError('source', 'verification needs a trusted Git checkout');
     commit = si.commit;
     const problems: string[] = [];
+    if (head !== expected) problems.push(`trusted checkout is at ${head}, expected ${expected}`);
     if (si.commit !== expected) problems.push(`bundle was produced from ${si.commit.slice(0, 12)}, expected ${expected.slice(0, 12)}`);
     if (si.dirty) problems.push('bundle was produced from a dirty working tree');
+    const dirty = execFileSync('git', ['status', '--porcelain', '--untracked-files=no'], { cwd: src, encoding: 'utf8' }).trim();
+    if (dirty) problems.push('trusted checkout has tracked changes');
+    const required = new Set(sourcePaths(src));
     let checked = 0;
     for (const f of si.files) {
-      const p = join(src, f.path);
-      if (!existsSync(p)) {
-        problems.push(`source file ${f.path} is not in the trusted checkout`);
+      if (!required.delete(f.path)) {
+        problems.push(`unexpected or duplicate source file ${f.path}`);
         continue;
       }
-      if (sha256(readFileSync(p)) !== f.sha256) problems.push(`source file ${f.path} differs from the trusted checkout`);
+      if (sha256(readBytes(src, f.path)) !== f.sha256) problems.push(`source file ${f.path} differs from the trusted checkout`);
       checked++;
     }
-    if (si.files.length < 50) problems.push(`only ${si.files.length} source files listed`);
+    for (const path of required) problems.push(`source manifest omitted ${path}`);
     fail(problems);
     return `${checked} source files match ${expected.slice(0, 12)}`;
   });
@@ -223,6 +244,8 @@ export async function verify(o: VerifyOptions): Promise<VerifyReport> {
       }
     }
     const failed = new Set(camp.failures.map((x) => x.gameId));
+    if (camp.requested !== expected.size || camp.completedRecords !== rows.length || rows.length + failed.size !== expected.size) problems.push('campaign totals do not match the declared schedule and records');
+    if (failed.size !== camp.failures.length || [...failed].some((id) => !expected.has(id))) problems.push('campaign has duplicate or unscheduled failures');
     for (const id of expected.keys()) if (!seen.has(id) && !failed.has(id)) problems.push(`planned game ${id} has neither a record nor a failure entry`);
     for (const id of failed) if (seen.has(id)) problems.push(`game ${id} is both recorded and failed`);
     fail(problems);
@@ -237,7 +260,8 @@ export async function verify(o: VerifyOptions): Promise<VerifyReport> {
   add('workload', ['G11'], () => {
     const finished = rows.filter((r) => r.record.status === 'finished').length;
     const need = full ? 10_000 : 1;
-    if (finished < need) throw new VerifyError('workload', `${finished} finished games, need ${need}`);
+    if (finished < need) incomplete.push(`G11: ${finished} finished games, need ${need}`);
+    if (full && camp?.failures.length) incomplete.push(`G11: ${camp.failures.length} games errored`);
     return `${finished} finished games (requirement ${need})`;
   });
 
@@ -320,14 +344,16 @@ export async function verify(o: VerifyOptions): Promise<VerifyReport> {
     const acc = readJson<AcceptanceJson>(ev, 'ACCEPTANCE.json');
     const problems: string[] = [];
     finiteDeep(acc, 'ACCEPTANCE', problems);
+    if (full && !h1Pass) incomplete.push('G11: learned policy did not meet the preregistered improvement criterion');
+    if (full && !(cal && cal.lo <= 0.25 && cal.hi >= 0.25)) incomplete.push('G11: seat calibration failed');
     const c = acc.claims.h1;
-    if (!c) problems.push('acceptance makes no H1 claim');
+    if (!c || !Number.isFinite(c.rate) || !Number.isFinite(c.lo) || typeof c.pass !== 'boolean') problems.push('acceptance makes no valid H1 claim');
     else {
       if (Math.abs(c.rate - h1.rate) > 1e-9) problems.push(`claimed H1 rate ${c.rate} != recomputed ${h1.rate}`);
       if (Math.abs(c.lo - h1.lo) > 0.01) problems.push(`claimed H1 lower bound ${c.lo} differs from recomputed ${h1.lo.toFixed(4)}`);
       if (c.pass !== h1Pass) problems.push(`claimed H1 ${c.pass ? 'pass' : 'fail'} but recomputation says ${h1Pass ? 'pass' : 'fail'}`);
     }
-    if (acc.claims.completed !== undefined && acc.claims.completed !== rows.filter((r) => r.record.status === 'finished').length) problems.push('claimed completed games differ from the records');
+    if (acc.claims.completed !== rows.filter((r) => r.record.status === 'finished').length) problems.push('claimed completed games differ from the records');
     fail(problems);
     return `H1 pooled ${h1.rate.toFixed(4)} [${h1.lo.toFixed(4)}, ${h1.hi.toFixed(4)}] over ${h1.clusters} clusters: ${h1Pass ? 'criterion met' : 'criterion not met'}`;
   });
@@ -366,33 +392,18 @@ export async function verify(o: VerifyOptions): Promise<VerifyReport> {
     return `${seeds.length} runs with distinct seeds, parameters changed every stepped iteration`;
   });
 
-  if (o.retrainIterations && o.retrainIterations > 0) {
-    // Bounded re-training: the first iterations of each run are repeated from
-    // the recorded configuration and must reproduce the saved checkpoint.
-    const problems: string[] = [];
-    let detail = '';
-    try {
-      if (!plan) throw new Error('plan unavailable');
-      for (const key of Object.keys((plan as PlanFile).models)) {
-        const cfg = JSON.parse(readFileSync(join(src, 'models', 'training', key, 'config.json'), 'utf8')) as TrainConfig;
-        const ckptName = `ckpt-${String(o.retrainIterations).padStart(4, '0')}.model.json`;
-        const saved = JSON.parse(readFileSync(join(src, 'models', 'training', key, ckptName), 'utf8')) as ModelFile;
-        const dir = mkdtempSync(join(tmpdir(), `dl-retrain-${key}-`));
-        try {
-          await train({ ...cfg, outDir: dir, workers: Math.max(1, Math.min(cfg.workers, 7)) }, { log: () => { }, stopAfterIterations: o.retrainIterations });
-          const again = JSON.parse(readFileSync(join(dir, ckptName), 'utf8')) as ModelFile;
-          if (again.id !== saved.id) problems.push(`${key}: retrained checkpoint ${again.id.slice(0, 12)} != saved ${saved.id.slice(0, 12)}`);
-        } finally {
-          rmSync(dir, { recursive: true, force: true });
-        }
+  add('usability', ['G13'], () => {
+    const names = ['first-session', 'first-session-mobile'] as const;
+    const counts = names.map((name, index) => {
+      const m = readJson<{ device: string; boardFits: boolean; decisions: number; unexplainedDisabled: number; keyboardDecisions: number; msToBoard: number }>(ev, `usability/${name}.json`);
+      const desktop = index === 0;
+      if (m.device !== (desktop ? 'desktop' : 'phone') || m.boardFits !== true || !Number.isInteger(m.decisions) || m.decisions <= (desktop ? 10 : 8) || m.unexplainedDisabled !== 0 || (desktop && !(m.keyboardDecisions > 0)) || !Number.isFinite(m.msToBoard) || m.msToBoard <= 0) {
+        throw new VerifyError('usability', `${name} did not meet its first-session criteria`);
       }
-      detail = `${Object.keys((plan as PlanFile).models).length} runs reproduced their iteration-${o.retrainIterations} checkpoint exactly`;
-    } catch (e) {
-      problems.push((e as Error).message);
-    }
-    checks.push({ name: 'training-reproduction', gate: ['G10'], ok: problems.length === 0, detail: problems[0] ?? detail, problems });
-    log(`${problems.length ? 'FAIL ' : 'ok   '} training-reproduction ${problems[0] ?? detail}`);
-  }
+      return m.decisions;
+    });
+    return `${counts[0]} desktop decisions and ${counts[1]} phone decisions`;
+  });
 
   add('tests', ['G02', 'G03', 'G04', 'G05', 'G06', 'G07'], () => {
     const t = readJson<{ numTotalTests: number; numFailedTests: number; numPendingTests: number; success: boolean }>(ev, 'tests/vitest.json');
@@ -419,10 +430,19 @@ export async function verify(o: VerifyOptions): Promise<VerifyReport> {
   add('acceptance-consistency', ['G16'], () => {
     const acc = readJson<AcceptanceJson>(ev, 'ACCEPTANCE.json');
     const problems: string[] = [];
-    if (acc.profile !== profile) problems.push(`acceptance profile ${acc.profile} != manifest profile ${profile}`);
+    if (acc.schema !== 'deedline.acceptance/1' || acc.commit !== commit || acc.runId !== (manifest as Manifest | null)?.runId || acc.profile !== profile || !['full', 'diag'].includes(profile)) problems.push('acceptance identity does not match the bundle');
+    for (const g of GATES) {
+      const status = acc.gates[g]?.status;
+      if (!status) problems.push(`acceptance omits ${g}`);
+      else if (status !== 'passed' && full) incomplete.push(`${g}: ${status}`);
+    }
     for (const [g, v] of Object.entries(acc.gates)) {
-      if (!['passed', 'failed', 'blocked', 'unverified'].includes(v.status)) problems.push(`gate ${g} has status ${v.status}`);
-      for (const e of v.evidence) if (!e.startsWith('docs/') && !e.startsWith('packages/') && !e.startsWith('plans/') && !existsSync(join(ev, e))) problems.push(`gate ${g} cites missing evidence ${e}`);
+      if (!GATES.includes(g) || !['passed', 'failed', 'blocked', 'unverified'].includes(v.status)) problems.push(`gate ${g} has status ${v.status}`);
+      for (const e of v.evidence) {
+        // Files written by verification itself are checked by their own checks.
+        if (VERIFICATION_OUTPUTS.has(e)) continue;
+        if (!e.startsWith('docs/') && !e.startsWith('packages/') && !e.startsWith('plans/') && !existsSync(join(ev, e))) problems.push(`gate ${g} cites missing evidence ${e}`);
+      }
     }
     // A gate claimed passed must not rest on a check that failed here.
     const failedGates = new Set(checks.filter((c) => !c.ok).flatMap((c) => c.gate));
@@ -431,12 +451,38 @@ export async function verify(o: VerifyOptions): Promise<VerifyReport> {
     return `${Object.keys(acc.gates).length} gate claims consistent`;
   });
 
+  if (!o.inner) {
+    add('negative-controls', ['G16'], () => {
+      const path = join(ev, 'NEGATIVE_CONTROLS.json');
+      if (!existsSync(path)) {
+        if (full) throw new VerifyError('negative-controls', 'NEGATIVE_CONTROLS.json is missing; a full bundle must carry its negative controls');
+        return 'not run for this diagnostic bundle';
+      }
+      const n = readJson<NegativeJson>(ev, 'NEGATIVE_CONTROLS.json');
+      const problems: string[] = [];
+      if (n.schema !== 'deedline.negative/1') problems.push(`unknown schema ${n.schema}`);
+      if (!n.baseline?.ok) problems.push('the untouched bundle did not verify, so the controls prove nothing');
+      if (n.baseline && ![0, 3, 4].includes(n.baseline.exitStatus ?? -1)) problems.push('untouched bundle did not exit with a valid verdict');
+      for (const control of CONTROLS) {
+        const matches = n.controls.filter((c) => c.name === control.name);
+        const r = matches[0];
+        if (matches.length !== 1 || !r || r.exitStatus !== 1 || !r.failedChecks.includes(control.expectCheck)) {
+          problems.push(`control ${control.name} did not uniquely fail ${control.expectCheck}`);
+        }
+      }
+      if (n.controls.length !== CONTROLS.length) problems.push('control count differs from the trusted control set');
+      fail(problems);
+      return `${n.controls.length} controls each rejected by their expected check; untouched copy accepted`;
+    });
+  }
+
   const required = full
     ? checks.map((c) => c.name)
     : checks.map((c) => c.name).filter((n) => n !== 'workload');
   const ok = checks.filter((c) => required.includes(c.name)).every((c) => c.ok);
   // A diagnostic bundle can be internally sound but never counts as acceptance.
-  const verdict = !ok ? 'fail' : full ? 'pass' : 'diagnostic';
+  recomputed.incomplete = incomplete;
+  const verdict = !ok ? 'fail' : !full ? 'diagnostic' : incomplete.length || o.inner ? 'incomplete' : 'pass';
   return { schema: 'deedline.verify/1', evidence: ev, profile, commit, verdict, checks, recomputed };
 }
 

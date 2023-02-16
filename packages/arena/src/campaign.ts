@@ -3,7 +3,7 @@
 // results and the separate verifier package recomputes and replays them.
 
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import type { ModelFile } from '@deedline/nn';
@@ -168,48 +168,61 @@ export async function executeCampaign(planPath: string, outDir: string, o: Campa
   const todo = planSpecs(plan, o.clusterLimit).filter((x) => !only || only.has(x.matchup.id));
   const t0 = performance.now();
   const byMatchup = new Map<string, string[]>();
+  const remaining = new Map<string, number>();
+  for (const x of todo) remaining.set(x.matchup.id, (remaining.get(x.matchup.id) ?? 0) + 1);
   const failures: { gameId: string; error: string }[] = [];
+  const files: CampaignSummary['files'] = [];
   let done = 0;
+  function saveMatchup(id: string): void {
+    const lines = byMatchup.get(id);
+    byMatchup.delete(id);
+    if (!lines?.length) return;
+    // Sort independently of worker completion order and publish a whole shard.
+    lines.sort();
+    const gz = gzipSync(Buffer.from(lines.join('\n') + '\n'), { level: 6 });
+    const rel = `games/${id}.jsonl.gz`;
+    const path = join(outDir, rel);
+    writeFileSync(`${path}.partial`, gz);
+    renameSync(`${path}.partial`, path);
+    files.push({ matchup: id, path: rel, games: lines.length, sha256: createHash('sha256').update(gz).digest('hex'), bytes: gz.length });
+    log(`  saved ${id}: ${lines.length} games`);
+  }
   try {
     await pool.runAll(
       todo.map((x) => x.spec),
       (out) => {
         const x = todo[out.index]!;
+        const id = x.matchup.id;
         done++;
         if (!out.result) {
           failures.push({ gameId: x.spec.gameId, error: out.error ?? 'unknown' });
-          return;
+        } else {
+          const row: CampaignRow = {
+            matchup: id,
+            tags: x.matchup.tags,
+            cluster: x.cluster,
+            rotation: x.rotation,
+            candidateSeat: x.rotation,
+            board: x.spec.board,
+            turnCap: x.spec.turnCap ?? 0,
+            cashDelta: x.spec.cashDelta ?? null,
+            ms: out.result.ms,
+            record: out.result.record,
+          };
+          const list = byMatchup.get(id) ?? [];
+          list.push(JSON.stringify(row));
+          byMatchup.set(id, list);
         }
-        const row: CampaignRow = {
-          matchup: x.matchup.id,
-          tags: x.matchup.tags,
-          cluster: x.cluster,
-          rotation: x.rotation,
-          candidateSeat: x.rotation,
-          board: x.spec.board,
-          turnCap: x.spec.turnCap ?? 0,
-          cashDelta: x.spec.cashDelta ?? null,
-          ms: out.result.ms,
-          record: out.result.record,
-        };
-        const list = byMatchup.get(x.matchup.id) ?? [];
-        list.push(JSON.stringify(row));
-        byMatchup.set(x.matchup.id, list);
+        const left = remaining.get(id)! - 1;
+        remaining.set(id, left);
+        if (left === 0) saveMatchup(id);
         if (done % 250 === 0) log(`  ${done}/${todo.length} games, ${((performance.now() - t0) / 1000).toFixed(0)}s`);
       },
     );
   } finally {
     await pool.close();
   }
-  const files: CampaignSummary['files'] = [];
-  for (const [id, lines] of [...byMatchup.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
-    // Stable order regardless of completion order.
-    lines.sort();
-    const gz = gzipSync(Buffer.from(lines.join('\n') + '\n'), { level: 9 });
-    const path = join(outDir, 'games', `${id}.jsonl.gz`);
-    writeFileSync(path, gz);
-    files.push({ matchup: id, path: `games/${id}.jsonl.gz`, games: lines.length, sha256: createHash('sha256').update(gz).digest('hex'), bytes: gz.length });
-  }
+  files.sort((a, b) => a.matchup.localeCompare(b.matchup));
   const summary: CampaignSummary = {
     schema: 'deedline.campaign/1',
     plan: plan.id,
