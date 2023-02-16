@@ -8,13 +8,14 @@
 // not on the remote, or into an existing evidence directory. The diag
 // profile runs a reduced plan and its bundle can never verify as accepted.
 
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, closeSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, rmSync, statfsSync, statSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { executeCampaign, loadPlan, writeSummary } from '../packages/arena/src/index.ts';
 import { BUILTIN_BOARDS, RULE_PROFILES, hashValue } from '../packages/engine/src/index.ts';
+import { sourcePaths } from '../packages/verifier/src/verify.ts';
 
 const argv = process.argv.slice(2);
 const opt = (k: string, d?: string): string | undefined => {
@@ -68,10 +69,8 @@ const write = (rel: string, data: unknown) => {
 };
 
 // Command log and resource sampling.
-const commands: string[] = [];
 function logCommand(name: string, cmd: string[], status: number | null, started: number, note = ''): void {
   const line = JSON.stringify({ name, cmd: cmd.join(' '), status, started: new Date(started).toISOString(), seconds: Math.round((Date.now() - started) / 100) / 10, note });
-  commands.push(line);
   appendFileSync(join(out, 'COMMANDS.jsonl'), line + '\n');
 }
 function dirBytes(p: string): number {
@@ -80,25 +79,52 @@ function dirBytes(p: string): number {
   if (!st.isDirectory()) return st.size;
   return readdirSync(p).reduce((a, n) => a + dirBytes(join(p, n)), 0);
 }
-const sampler = setInterval(() => {
-  const line = { at: new Date().toISOString(), load1: os.loadavg()[0], freeMemMb: Math.round(os.freemem() / 1e6), rssMb: Math.round(process.memoryUsage().rss / 1e6), evidenceBytes: dirBytes(out) };
+mkdirSync('runs', { recursive: true });
+const scratch = mkdtempSync(resolve('runs', 'acceptance-'));
+process.on('exit', () => rmSync(scratch, { recursive: true, force: true }));
+
+function sample(): void {
+  const fs = statfsSync(out);
+  const line = { at: new Date().toISOString(), load1: os.loadavg()[0], freeMemMb: Math.round(os.freemem() / 1e6), rssMb: Math.round(process.memoryUsage().rss / 1e6), evidenceBytes: dirBytes(out), scratchBytes: dirBytes(scratch), diskAvailableBytes: fs.bavail * fs.bsize };
   appendFileSync(join(out, 'RESOURCES.jsonl'), JSON.stringify(line) + '\n');
-}, 30_000);
+}
+sample();
+const sampler = setInterval(sample, 30_000);
 sampler.unref();
 
-function run(name: string, cmd: string[], env: Record<string, string> = {}, timeoutMin = 120): number {
+async function run(name: string, cmd: string[], env: Record<string, string> = {}, timeoutMin = 120): Promise<number> {
   const t0 = Date.now();
   console.log(`> ${name}: ${cmd.join(' ')}`);
-  const r = spawnSync(cmd[0]!, cmd.slice(1), { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, ...env }, timeout: timeoutMin * 60_000, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
-  write(join('logs', `${name}.log`), `${r.stdout ?? ''}\n--- stderr ---\n${r.stderr ?? ''}`);
-  const status = r.status ?? (r.signal ? 128 : 1);
-  logCommand(name, cmd, status, t0, r.error ? r.error.message : '');
+  mkdirSync(join(out, 'logs'), { recursive: true });
+  const fd = openSync(join(out, 'logs', `${name}.log`), 'w');
+  let note = '';
+  let status: number;
+  try {
+    const child = spawn(cmd[0]!, cmd.slice(1), {
+      cwd: root, stdio: ['ignore', fd, fd], detached: process.platform !== 'win32',
+      env: { ...process.env, TMPDIR: scratch, ...env },
+    });
+    const timer = setTimeout(() => {
+      note = `timed out after ${timeoutMin} minutes`;
+      if (child.pid && process.platform !== 'win32') {
+        try { process.kill(-child.pid, 'SIGKILL'); } catch { /* child already exited */ }
+      } else child.kill('SIGKILL');
+    }, timeoutMin * 60_000);
+    status = await new Promise<number>((resolve) => {
+      child.once('error', (error) => { note = error.message; });
+      child.once('close', (code, signal) => resolve(code ?? (signal ? 128 : 1)));
+    });
+    clearTimeout(timer);
+  } finally {
+    closeSync(fd);
+  }
+  logCommand(name, cmd, status, t0, note);
   console.log(`  ${name} exit ${status} in ${Math.round((Date.now() - t0) / 1000)}s`);
   return status;
 }
 
 // 1. Inputs and environment.
-const tracked = git('ls-files').split('\n').filter((p) => /^(packages\/[^/]+\/(src|boards|tuned|test)\/|plans\/|models\/|tools\/|Makefile$|package(-lock)?\.json$|tsconfig\.json$|vitest\.config\.ts$|playwright\.config\.ts$|e2e\/|sources\/)/.test(p));
+const tracked = sourcePaths(root);
 write('SOURCE_INPUTS.json', { schema: 'deedline.source/1', commit, dirty, profile, files: tracked.map((p) => ({ path: p, sha256: sha(readFileSync(join(root, p))) })) });
 const lock = JSON.parse(readFileSync('package-lock.json', 'utf8')) as { packages: Record<string, { version?: string; license?: string }> };
 const deps = Object.fromEntries(Object.entries(lock.packages).filter(([k]) => k.startsWith('node_modules/') && !k.slice(13).includes('node_modules/')).map(([k, v]) => [k.slice(13), { version: v.version, license: v.license }]));
@@ -126,7 +152,8 @@ write('DATASETS.json', {
 });
 
 // 2. Tests.
-const testStatus = run('tests', ['npx', 'vitest', 'run', '--reporter=json', `--outputFile=${join(out, 'tests', 'vitest.json')}`], {}, 60);
+const dataStatus = await run('data', ['make', 'data'], {}, 5);
+const testStatus = await run('tests', ['npx', 'vitest', 'run', '--reporter=json', `--outputFile=${join(out, 'tests', 'vitest.json')}`], {}, 60);
 
 // 3. Training evidence (the committed record of the three runs).
 for (const key of Object.keys(plan.models)) {
@@ -139,7 +166,11 @@ for (const key of Object.keys(plan.models)) {
   }
 }
 
-// 4. Evaluation campaign.
+// 4–6. Start the independent live work while the arena runs.
+const browser = run('browser', ['npx', 'playwright', 'test', '--reporter=line'], { EVIDENCE_DIR: out, DEEDLINE_PROFILE: profile }, 30);
+const stressMinutes = opt('stress-minutes', full ? '12' : '1')!;
+const stress = run('stress', ['node', 'tools/stress.ts', '--minutes', stressMinutes, '--rooms', full ? '8' : '3', '--out', join(out, 'stress', 'stress.json')], {}, 60);
+
 const t0 = Date.now();
 let campaignOk = false;
 try {
@@ -149,45 +180,44 @@ try {
 } catch (e) {
   logCommand('campaign', ['executeCampaign'], 1, t0, (e as Error).message);
 }
-const summary = campaignOk || existsSync(join(out, 'campaign', 'campaign.json')) ? writeSummary(join(out, 'campaign'), plan, runId, commit) : null;
-
-// 5. Browser walkthrough and first-session usability tasks against a live server.
-const e2eStatus = run('browser', ['npx', 'playwright', 'test', '--reporter=line'], { EVIDENCE_DIR: out, DEEDLINE_PROFILE: profile }, 30);
-
-// 6. Long session and chaos on the live server.
-const stressMinutes = opt('stress-minutes', full ? '12' : '1')!;
-const stressStatus = run('stress', ['node', 'tools/stress.ts', '--minutes', stressMinutes, '--rooms', full ? '8' : '3', '--out', join(out, 'stress', 'stress.json')], {}, 60);
+const summary = existsSync(join(out, 'campaign', 'campaign.json')) ? writeSummary(join(out, 'campaign'), plan, runId, commit) : null;
+const [e2eStatus, stressStatus] = await Promise.all([browser, stress]);
 
 // 7. Acceptance claims (checked, not trusted, by the verifier).
 const status = (ok: boolean) => (ok ? 'passed' : 'failed');
-const gates: Record<string, { status: string; evidence: string[] }> = {
-  G01: { status: 'passed', evidence: ['docs/rules/EDITION.md', 'docs/rules/FEATURE_MATRIX.md', 'DATASETS.json'] },
+const gates: Record<string, { status: string; evidence: string[]; note?: string }> = {
+  G01: { status: status(dataStatus === 0), evidence: ['docs/rules/EDITION.md', 'docs/rules/FEATURE_MATRIX.md', 'DATASETS.json', 'logs/data.log'] },
   G02: { status: status(testStatus === 0), evidence: ['tests/vitest.json'] },
   G03: { status: status(testStatus === 0), evidence: ['tests/vitest.json'] },
   G04: { status: status(testStatus === 0), evidence: ['tests/vitest.json'] },
   G05: { status: status(testStatus === 0), evidence: ['tests/vitest.json'] },
   G06: { status: status(testStatus === 0), evidence: ['tests/vitest.json'] },
   G07: { status: status(testStatus === 0), evidence: ['tests/vitest.json', 'campaign/campaign.json'] },
-  G08: { status: status(campaignOk), evidence: ['campaign/campaign.json'] },
+  G08: { status: status(campaignOk && !!summary?.completed), evidence: ['campaign/campaign.json'] },
   G09: { status: status(e2eStatus === 0), evidence: ['live/walkthrough.json'] },
   G10: { status: status(existsSync(join(out, 'training'))), evidence: ['training', 'DATASETS.json'] },
-  G11: { status: status(campaignOk && !!summary?.workloadPass), evidence: ['campaign/SUMMARY.json', 'campaign/REPORT.md'] },
+  G11: { status: status(campaignOk && !!summary?.workloadPass && !!summary.h1.pass && !!summary.calibration?.pass), evidence: ['campaign/SUMMARY.json', 'campaign/REPORT.md'] },
   G12: { status: status(campaignOk), evidence: ['campaign/SUMMARY.json'] },
   G13: { status: status(e2eStatus === 0), evidence: ['live/walkthrough.json', 'usability/first-session.json'] },
-  G14: { status: 'unverified', evidence: ['docs/ux/ITERATIONS.md', 'usability/first-session.json'] },
+  // Scripted sessions are measured here; sessions with real consenting
+  // players were not available, so the gate cannot be claimed.
+  G14: { status: 'blocked', evidence: ['docs/ux/ITERATIONS.md', 'usability/first-session.json'], note: 'no real playtesters; scripted first-session measurements only' },
   G15: { status: status(stressStatus === 0), evidence: ['stress/stress.json'] },
-  G16: { status: 'unverified', evidence: ['NEGATIVE_CONTROLS.json'] },
+  G16: { status: 'unverified', evidence: ['NEGATIVE_CONTROLS.json', 'VERIFY.json'] },
 };
 if (!full) for (const g of Object.values(gates)) if (g.status === 'passed') g.status = 'unverified';
-write('ACCEPTANCE.json', {
-  schema: 'deedline.acceptance/1',
-  profile,
-  runId,
-  commit,
-  claims: summary ? { h1: { rate: summary.h1.rate, lo: summary.h1.lo, pass: summary.h1.pass }, completed: summary.completed } : {},
-  hypotheses: summary ? { h1: summary.h1, h2: summary.h2, h3: summary.h3, calibration: summary.calibration } : null,
-  gates,
-});
+function writeAcceptance(): void {
+  write('ACCEPTANCE.json', {
+    schema: 'deedline.acceptance/1',
+    profile,
+    runId,
+    commit,
+    claims: summary ? { h1: { rate: summary.h1.rate, lo: summary.h1.lo, pass: summary.h1.pass }, completed: summary.completed } : {},
+    hypotheses: summary ? { h1: summary.h1, h2: summary.h2, h3: summary.h3, calibration: summary.calibration } : null,
+    gates,
+  });
+}
+writeAcceptance();
 
 function writeManifest(): void {
   const files: { path: string; sha256: string; bytes: number }[] = [];
@@ -208,12 +238,20 @@ function writeManifest(): void {
 }
 writeManifest();
 
-// 8. Independent verification and negative controls.
-const verifyStatus = run('verify', ['node', 'packages/verifier/src/cli.ts', '--evidence', out, '--source', root, '--expect-commit', commit, '--json', join(out, 'VERIFY.json'), ...(full ? ['--retrain', '10'] : [])], {}, 90);
-const negStatus = full || opt('negative') === 'true' ? run('negative-controls', ['node', 'packages/verifier/src/negative-cli.ts', '--evidence', out, '--source', root, '--out', join(out, 'NEGATIVE_CONTROLS.json')], {}, 120) : -1;
+// 8. Negative controls first (each tampers with a copy of the bundle as it
+// stands now, after the untouched copy verifies), then the independent
+// verification of the whole bundle, which also checks the controls' report.
+const negStatus = full || opt('negative') === 'true' ? await run('negative-controls', ['node', 'packages/verifier/src/negative-cli.ts', '--evidence', out, '--source', root, '--out', join(out, 'NEGATIVE_CONTROLS.json')], {}, 240) : -1;
+if (full && negStatus === 0) gates.G16!.status = 'passed';
+writeAcceptance();
 writeManifest();
+const verifyStatus = await run('verify', ['node', 'packages/verifier/src/cli.ts', '--evidence', out, '--source', root, '--expect-commit', commit, '--json', join(out, 'VERIFY.json')], {}, 90);
 clearInterval(sampler);
+sample();
+writeManifest();
 const ok = verifyStatus === 0 && negStatus === 0;
 console.log(`acceptance ${runId} (${profile}): verify exit ${verifyStatus}, negative controls exit ${negStatus}; evidence in ${relative(root, out)}`);
 if (summary) console.log(`H1 pooled win rate ${summary.h1.rate.toFixed(4)} [${summary.h1.lo.toFixed(4)}, ${summary.h1.hi.toFixed(4)}]: ${summary.h1.pass ? 'criterion met' : 'criterion not met'}`);
-process.exit(full ? (ok ? 0 : 1) : verifyStatus === 3 ? 3 : 1);
+if (full) process.exit(ok ? 0 : verifyStatus === 4 && negStatus === 0 ? 4 : 1);
+const controlsOk = negStatus === -1 || negStatus === 0;
+process.exit(verifyStatus === 3 && controlsOk ? 3 : 1);

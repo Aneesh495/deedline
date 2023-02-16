@@ -4,7 +4,7 @@
 // output cap so a crafted archive cannot exhaust memory.
 
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { isAbsolute, join, normalize, relative } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 
@@ -73,7 +73,32 @@ export interface Manifest {
   files: ManifestEntry[];
 }
 
-/** Check every manifest entry's size and hash, and that no listed file is missing. */
+/**
+ * Files that may exist in a bundle without a manifest entry: the manifest
+ * itself, the resource sampler that keeps writing while the run finishes,
+ * and the scratch report a negative control writes into its own copy.
+ */
+export const UNLISTED_ALLOWED: ReadonlySet<string> = new Set(['MANIFEST.json', 'RESOURCES.jsonl', '.verify.json']);
+
+function listBundle(root: string): string[] {
+  const out: string[] = [];
+  const walk = (d: string) => {
+    for (const n of readdirSync(d).sort()) {
+      const p = join(d, n);
+      const st = statSync(p);
+      if (st.isDirectory()) walk(p);
+      else out.push(relative(root, p).split('\\').join('/'));
+    }
+  };
+  walk(root);
+  return out;
+}
+
+/**
+ * Check every manifest entry's size and hash, that no listed file is
+ * missing, and that the bundle holds no file the manifest does not list
+ * (a check could otherwise read an unhashed file).
+ */
 export function checkManifest(root: string, m: Manifest): { files: number; bytes: number } {
   if (m.schema !== 'deedline.manifest/1') throw new VerifyError('manifest', 'unsupported manifest schema');
   const seen = new Set<string>();
@@ -87,5 +112,7 @@ export function checkManifest(root: string, m: Manifest): { files: number; bytes
     if (h !== f.sha256) throw new VerifyError('integrity', `${f.path} hash ${h.slice(0, 12)} does not match manifest ${f.sha256.slice(0, 12)}`);
     bytes += buf.length;
   }
+  const extra = listBundle(root).filter((p) => !seen.has(p) && !UNLISTED_ALLOWED.has(p));
+  if (extra.length) throw new VerifyError('integrity', `${extra.length} file(s) not in the manifest, first ${extra[0]}`);
   return { files: m.files.length, bytes };
 }
