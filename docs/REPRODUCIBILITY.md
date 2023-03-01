@@ -1,6 +1,6 @@
 # Reproducing the results
 
-Everything below runs on one machine with Node.js 24 and no network access after `make bootstrap`. Times are for an Apple M2 with 8 cores.
+The local game, training, and arena run with Node.js 24 after installing dependencies. `make data` and acceptance fetch any missing reference files. The environment and command timings are recorded per evidence bundle.
 
 ## From a fresh clone
 
@@ -18,7 +18,7 @@ make demo             # one complete headless game, replayed and audited
 make train PROFILE=full     # runs L-A, L-B, L-C one after another; resumable
 ```
 
-Each run writes `runs/L-<X>/` with checkpoints every 10 iterations. Interrupt at any time and rerun the same command to continue; the result is identical to an uninterrupted run. To compare with the committed models, check `runs/L-A/final.model.json` against `models/L-A.model.json` by id (`make data` prints ids). The committed models were trained at the commits recorded in `models/training/*/source-commit.txt`; a later engine change that does not alter bot decisions (for example the jail-state fix in commit 711f7a5) leaves the first ten iterations reproducible, which the verifier checks.
+Each run writes `runs/L-<X>/` with checkpoints every 10 iterations. Interrupt at any time and rerun the same command to continue; the result is identical to an uninterrupted run. To compare with the committed models, check `runs/L-A/final.model.json` against `models/L-A.model.json` by id (`make data` prints ids). The committed models were trained at the commits recorded in `models/training/*/source-commit.txt`. Verification re-executes selected evaluation games using those weights.
 
 ## Evaluation
 
@@ -28,7 +28,7 @@ make acceptance RUN_ID=<new id> PROFILE=full   # the frozen plan, about 1-2 hour
 make verify EVIDENCE=evidence/<new id>
 ```
 
-The acceptance run refuses a dirty tree, an unpushed commit or an existing evidence directory. The verifier needs the trusted checkout (the current directory) and checks the bundle's commit against it.
+The acceptance run requires a clean published commit and a fresh evidence directory. Run the verifier from the exact executable commit recorded in `SOURCE_INPUTS.json`. See [bundle verdicts](ARTIFACTS.md#verdicts) for the distinction between a failed verification and an incomplete campaign.
 
 ## Determinism
 
