@@ -12,7 +12,7 @@
 
 import { randomBytes } from 'node:crypto';
 import type { Agent } from '@deedline/agents';
-import { agentRng, safeFallback } from '@deedline/agents';
+import { agentRng, safeFallback, safeOfferReply } from '@deedline/agents';
 import type { Action, EngineContext, GameEvent, GameState, JournalEntry, JournalHeader, Seat } from '@deedline/engine';
 import {
   RuleError,
@@ -509,7 +509,7 @@ export class Room {
     const offer = s.offers.find((o) => this.botControls(this.seats[o.to]!));
     if (offer) {
       const a = this.ask(this.seats[offer.to]!);
-      const reply: Action = a && a.t === 'respond' && a.offer === offer.id ? a : { t: 'respond', offer: offer.id, accept: false };
+      const reply = safeOfferReply(this.ctx, s, offer, a);
       if (!validate(this.ctx, s, offer.to, reply)) {
         this.commit(offer.to, reply, []);
         return;

@@ -7,9 +7,9 @@
 // missing required decision is replaced by safeFallback(), so a buggy or
 // slow bot can never stall or corrupt a game.
 
-import type { Action, EngineContext, GameEvent, LegalSet, Observation, Seat } from '@deedline/engine';
+import type { Action, EngineContext, GameEvent, GameState, LegalSet, Observation, Seat, TradeOffer } from '@deedline/engine';
 export type { Observation };
-import { Rng, enumerateActions } from '@deedline/engine';
+import { Rng, enumerateActions, validate } from '@deedline/engine';
 
 export interface DecisionContext {
   ctx: EngineContext;
@@ -67,6 +67,13 @@ export function safeFallback(legal: LegalSet): Action | null {
     default:
       return enumerateActions(legal)[0] ?? null;
   }
+}
+
+/** Settle only the offer currently addressed to this bot. */
+export function safeOfferReply(ctx: EngineContext, state: GameState, offer: TradeOffer, action: Action | null): Action {
+  const related = action && (action.t === 'respond' ? action.offer === offer.id : action.t === 'propose' && action.counterTo === offer.id);
+  if (related && validate(ctx, state, offer.to, action) === null) return action;
+  return { t: 'respond', offer: offer.id, accept: false };
 }
 
 /** Uniform random over enumerated legal commands, biased toward progress. */

@@ -4,7 +4,7 @@
 // the next player confirms, so private offers stay private.
 
 import type { Agent } from '@deedline/agents';
-import { DEFAULT_HEURISTIC, HeuristicAgent, SearchAgent, TUNED_HEURISTIC, agentRng, mergeParams, safeFallback } from '@deedline/agents';
+import { DEFAULT_HEURISTIC, HeuristicAgent, SearchAgent, TUNED_HEURISTIC, agentRng, mergeParams, safeFallback, safeOfferReply } from '@deedline/agents';
 import type { Action, EngineContext, GameState, Seat } from '@deedline/engine';
 import { CLASSIC_2025, HARBOR, apply, decisionSeats, eventsFor, isOver, legalSet, makeContext, newGame, observe, validate } from '@deedline/engine';
 import type { Emote } from '@deedline/protocol';
@@ -16,12 +16,13 @@ export interface LocalSeat {
   bot: 'easy' | 'standard' | 'expert' | null;
 }
 
+const STANDARD = mergeParams(TUNED_HEURISTIC, { cashCounters: true });
 const EASY = mergeParams(DEFAULT_HEURISTIC, { trade: false, reserveMult: 1.8, buildRoi: 0.006, bidFactor: 0.6 });
 
 function makeBot(level: 'easy' | 'standard' | 'expert', name: string): Agent {
   if (level === 'easy') return new HeuristicAgent(`easy:${name}`, EASY);
-  if (level === 'expert') return new SearchAgent(`expert:${name}`, { rollouts: 12, horizonTurns: 8 });
-  return new HeuristicAgent(`standard:${name}`, TUNED_HEURISTIC);
+  if (level === 'expert') return new SearchAgent(`expert:${name}`, { rollouts: 12, horizonTurns: 8, cashCounters: true });
+  return new HeuristicAgent(`standard:${name}`, STANDARD);
 }
 
 export class LocalSource implements GameSource {
@@ -132,7 +133,7 @@ export class LocalSource implements GameSource {
       const offer = this.s.offers.find((o) => this.agents[o.to]);
       if (offer) {
         const a = this.ask(offer.to);
-        const reply: Action = a && a.t === 'respond' && a.offer === offer.id ? a : { t: 'respond', offer: offer.id, accept: false };
+        const reply = safeOfferReply(this.ctx, this.s, offer, a);
         this.commit(offer.to, reply);
         return this.tick();
       }

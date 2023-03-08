@@ -29,7 +29,7 @@ import { determinize } from '../determinize.ts';
 import { HeuristicAgent } from '../heuristic.ts';
 import { TUNED_HEURISTIC } from '../tuned.ts';
 import type { NegotiationParams } from '../negotiation.ts';
-import { DealMemory, acceptable, bestDeal, dealKey } from '../negotiation.ts';
+import { DealMemory, acceptable, bestDeal, cashCounter, dealKey } from '../negotiation.ts';
 import { OpponentModel } from '../opponent.ts';
 import { withTrade } from '../valuation.ts';
 import { slotMask, slotOrder } from './encode.ts';
@@ -41,6 +41,7 @@ export interface LearnedParams {
   /** Include the tuned heuristic's choice as a margin-free candidate. */
   heuristicPrior: boolean;
   trade: boolean;
+  cashCounters: boolean;
   negotiation: NegotiationParams;
   modelOpponents: boolean;
   record: boolean;
@@ -52,6 +53,7 @@ export const DEFAULT_LEARNED: LearnedParams = {
   margin: 0.003,
   heuristicPrior: true,
   trade: true,
+  cashCounters: false,
   negotiation: { greed: 1.1, multiFactor: 0.55, minGain: 0.008, cashShare: 0.6, backoffTurns: 6 },
   modelOpponents: true,
   record: false,
@@ -221,7 +223,13 @@ export class LearnedAgent implements Agent {
     const o = obs.offers.find((x) => x.id === id)!;
     if (!this.p.trade || !legal.acceptable.includes(id)) return { t: 'respond', offer: id, accept: false };
     const ev = this.dealEval(e, obs, o.to, o.from, o.take, o.give);
-    return { t: 'respond', offer: id, accept: acceptable(ev, this.p.negotiation, living(obs).length) };
+    const accept = acceptable(ev, this.p.negotiation, living(obs).length);
+    if (!accept && this.p.cashCounters && legal.canPropose && legal.frame === 'turn') {
+      const model = this.p.modelOpponents ? this.model?.get(o.from).acceptGain ?? 0 : 0;
+      const counter = cashCounter(obs, o, (view, from, to, give, take) => this.dealEval(e, view, from, to, give, take), this.p.negotiation, this.helper.reserve(e, obs, o.to), model);
+      if (counter) return counter;
+    }
+    return { t: 'respond', offer: id, accept };
   }
 
   private proposal(e: Econ, d: DecisionContext): Action | null {

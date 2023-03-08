@@ -13,7 +13,7 @@
 // more than us (and therefore hurts us against the rest of the table) is
 // rejected even if it is positive in isolation.
 
-import type { Observation, Seat, TradeSide } from '@deedline/engine';
+import type { Action, Observation, Seat, TradeOffer, TradeSide } from '@deedline/engine';
 import { BANK, propertyDef } from '@deedline/engine';
 import type { Econ } from './analysis/econ.ts';
 import type { OpponentModel } from './opponent.ts';
@@ -176,6 +176,41 @@ export function bestDeal(
 /** Accept rule shared by agents: a clear gain for us that does not lift the partner too far above us. */
 export function acceptable(ev: DealEval, np: NegotiationParams, livingPlayers: number): boolean {
   return ev.ours >= np.minGain * 0.5 && ev.ours >= effectiveGreed(np, livingPlayers) * Math.max(0, ev.theirs) * 0.9;
+}
+
+/**
+ * Keep the incoming asset bundle and adjust the net cash until it clears
+ * our acceptance threshold. Prefer the smallest change the other seat might
+ * accept. A bot only counters an original offer, which bounds the exchange.
+ */
+export function cashCounter(
+  obs: Observation,
+  offer: TradeOffer,
+  evaluate: DealEvaluator,
+  params: NegotiationParams,
+  reserve: number,
+  opponentGain: number,
+): Extract<Action, { t: 'propose' }> | null {
+  if (offer.counterTo !== null) return null;
+  const { from, to } = offer;
+  const living = obs.players.filter((player) => !player.bankrupt).length;
+  let low = -obs.players[from]!.cash;
+  const outgoing = Math.max(0, Math.floor(obs.players[to]!.cash - reserve));
+  let high = Math.min(outgoing, offer.take.cash - offer.give.cash - 1);
+  const at = (cash: number) => {
+    const give = { ...offer.take, cash: Math.max(0, cash) };
+    const take = { ...offer.give, cash: Math.max(0, -cash) };
+    return { give, take, gain: evaluate(obs, to, from, give, take) };
+  };
+  if (low > high || !acceptable(at(low).gain, params, living)) return null;
+  while (low < high) {
+    const mid = Math.floor(low + (high - low + 1) / 2);
+    if (acceptable(at(mid).gain, params, living)) low = mid;
+    else high = mid - 1;
+  }
+  const { give, take, gain } = at(low);
+  if (!(gain.theirs >= opponentGain)) return null;
+  return { t: 'propose', to: from, give, take, counterTo: offer.id };
 }
 
 /** Remembers refused deal skeletons so the same offer is not repeated every turn. */

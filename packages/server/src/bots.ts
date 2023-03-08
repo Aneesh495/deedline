@@ -16,6 +16,7 @@ export interface BotFactoryOptions {
   expertModelPath: string | null;
 }
 
+const STANDARD = mergeParams(TUNED_HEURISTIC, { cashCounters: true });
 const EASY = mergeParams(DEFAULT_HEURISTIC, { trade: false, reserveMult: 1.8, buildRoi: 0.006, bidFactor: 0.6, alwaysBuyAbove: 700 });
 
 export class BotFactory {
@@ -42,7 +43,7 @@ export class BotFactory {
       case 'easy':
         return new HeuristicAgent(`easy:${name}`, EASY);
       case 'standard':
-        return new HeuristicAgent(`standard:${name}`, TUNED_HEURISTIC);
+        return new HeuristicAgent(`standard:${name}`, STANDARD);
       case 'expert': {
         if (this.expert) {
           if (!this.expert.value) {
@@ -50,9 +51,9 @@ export class BotFactory {
             NetValue.check(econ(ctx), net, String(this.expert.file.meta.encoder ?? ''));
             this.expert.value = new NetValue(net, this.expert.file.id);
           }
-          return new LearnedAgent(`expert:${name}`, this.expert.value);
+          return new LearnedAgent(`expert:${name}`, this.expert.value, { cashCounters: true });
         }
-        return new SearchAgent(`expert-search:${name}`, { rollouts: 16, horizonTurns: 10 });
+        return new SearchAgent(`expert-search:${name}`, { rollouts: 16, horizonTurns: 10, cashCounters: true });
       }
     }
   }
