@@ -19,7 +19,7 @@ import { safeFallback } from './agent.ts';
 import type { Econ } from './analysis/econ.ts';
 import { buildGain, econ, exposure, living, rentNow } from './analysis/econ.ts';
 import type { NegotiationParams } from './negotiation.ts';
-import { DealMemory, acceptable, bestDeal, dealKey } from './negotiation.ts';
+import { DealMemory, acceptable, bestDeal, cashCounter, dealKey } from './negotiation.ts';
 import { OpponentModel } from './opponent.ts';
 import type { ValuationParams } from './valuation.ts';
 import { blockValue, deedValue, positionValue, withTrade } from './valuation.ts';
@@ -52,6 +52,7 @@ export interface HeuristicParams {
   modelOpponents: boolean;
   /** Disable trading entirely (ablation). */
   trade: boolean;
+  cashCounters: boolean;
 }
 
 export const DEFAULT_HEURISTIC: HeuristicParams = {
@@ -75,6 +76,7 @@ export const DEFAULT_HEURISTIC: HeuristicParams = {
   proposalsPerTurn: 1,
   modelOpponents: true,
   trade: true,
+  cashCounters: false,
 };
 
 export type HeuristicPatch = Partial<Omit<HeuristicParams, 'valuation' | 'negotiation'>> & {
@@ -155,10 +157,13 @@ export class HeuristicAgent implements Agent {
     for (const id of legal.respond) {
       const o = obs.offers.find((x) => x.id === id);
       if (!o) continue;
-      const ok =
-        legal.acceptable.includes(id) &&
-        this.p.trade &&
-        acceptable(this.evalDeal(e, obs, o.to, o.from, o.take, o.give), this.p.negotiation, living(obs).length);
+      const eligible = this.p.trade && legal.acceptable.includes(id);
+      const ok = eligible && acceptable(this.evalDeal(e, obs, o.to, o.from, o.take, o.give), this.p.negotiation, living(obs).length);
+      if (!ok && eligible && this.p.cashCounters && legal.canPropose && legal.frame === 'turn') {
+        const model = this.p.modelOpponents ? this.model.get(o.from).acceptGain : 0;
+        const counter = cashCounter(obs, o, (_obs, from, to, give, take) => this.evalDeal(e, obs, from, to, give, take), this.p.negotiation, this.reserve(e, obs, seat), model);
+        if (counter) return counter;
+      }
       return { t: 'respond', offer: id, accept: ok };
     }
 
