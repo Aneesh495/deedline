@@ -151,6 +151,7 @@ export const en = {
   'trade.get': 'You get',
   'trade.cash': 'Cash',
   'trade.cards': 'Jail cards',
+  'trade.card': '{deck} jail card',
   'trade.summary': 'Summary',
   'trade.send': 'Send offer',
   'trade.confirm': 'Confirm: send this offer?',

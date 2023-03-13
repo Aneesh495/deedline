@@ -6,7 +6,7 @@
 
 import { useState } from 'react';
 import type { ReactElement } from 'react';
-import type { Action, Observation, Seat, TradeOffer, TradeSide } from '@deedline/engine';
+import type { Action, CardId, Observation, Seat, TradeOffer, TradeSide } from '@deedline/engine';
 import { money, t } from '../i18n/index.ts';
 import { seatName, spaceName, whyNot } from '../game/explain.ts';
 import type { PanelProps } from './DecisionPanel.tsx';
@@ -16,7 +16,7 @@ function sideText(p: PanelProps, side: TradeSide): string {
   const parts: string[] = [];
   if (side.cash) parts.push(money(side.cash));
   for (const i of side.spaces) parts.push(`${spaceName(p.ctx, i)}${p.obs.props[i]!.mortgaged ? ' (mortgaged)' : ''}`);
-  if (side.cards.length) parts.push(`${side.cards.length} jail card${side.cards.length > 1 ? 's' : ''}`);
+  for (const card of side.cards) parts.push(cardName(p, card));
   return parts.length ? parts.join(', ') : t('trade.nothing');
 }
 
@@ -45,6 +45,26 @@ function DeedPicker({ p, owner, picked, toggle }: { p: PanelProps; owner: Seat; 
   );
 }
 
+function cardName(p: PanelProps, id: CardId): string {
+  const card = p.ctx.b.cards.get(id);
+  return card ? t('trade.card', { deck: p.ctx.b.config.decks[card.deck].name }) : id;
+}
+
+function CardPicker({ p, cards, picked, select }: { p: PanelProps; cards: CardId[]; picked: CardId[]; select: (ids: CardId[]) => void }): ReactElement | null {
+  if (!cards.length) return null;
+  return (
+    <fieldset>
+      <legend>{t('trade.cards')}</legend>
+      {cards.map((card) => (
+        <label key={card}>
+          <input type="checkbox" checked={picked.includes(card)} onChange={(event) => select(event.target.checked ? [...picked, card] : picked.filter((id) => id !== card))} />
+          {cardName(p, card)}
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
 export function TradeBuilder({ props, onClose, counter }: { props: PanelProps; onClose: () => void; counter?: TradeOffer }): ReactElement {
   const { obs, seat } = props;
   const others = obs.players.filter((x) => !x.bankrupt && x.seat !== seat);
@@ -53,8 +73,8 @@ export function TradeBuilder({ props, onClose, counter }: { props: PanelProps; o
   const [take, setTake] = useState<number[]>(counter ? counter.give.spaces : []);
   const [giveCash, setGiveCash] = useState(counter ? counter.take.cash : 0);
   const [takeCash, setTakeCash] = useState(counter ? counter.give.cash : 0);
-  const [giveCards, setGiveCards] = useState<string[]>([]);
-  const [takeCards, setTakeCards] = useState<string[]>([]);
+  const [giveCards, setGiveCards] = useState<CardId[]>(counter?.take.cards ?? []);
+  const [takeCards, setTakeCards] = useState<CardId[]>(counter?.give.cards ?? []);
   const [confirming, setConfirming] = useState(false);
   if (seat === null) return <div />;
   const me = obs.players[seat]!;
@@ -97,11 +117,7 @@ export function TradeBuilder({ props, onClose, counter }: { props: PanelProps; o
             <input type="range" min={0} max={me.cash} step={5} value={giveCash} onChange={(e) => setGiveCash(Number(e.target.value))} />
             <input inputMode="numeric" value={giveCash} onChange={(e) => setGiveCash(Math.min(me.cash, Number(e.target.value.replace(/\D/g, '')) || 0))} aria-label={t('trade.give') + ' ' + t('trade.cash')} />
           </label>
-          {me.cards.length > 0 && (
-            <label>
-              <input type="checkbox" checked={giveCards.length > 0} onChange={(e) => setGiveCards(e.target.checked ? [me.cards[0]!] : [])} /> {t('trade.cards')}
-            </label>
-          )}
+          <CardPicker p={props} cards={me.cards} picked={giveCards} select={setGiveCards} />
         </section>
         <section>
           <h3>{t('trade.get')}</h3>
@@ -111,11 +127,7 @@ export function TradeBuilder({ props, onClose, counter }: { props: PanelProps; o
             <input type="range" min={0} max={them?.cash ?? 0} step={5} value={takeCash} onChange={(e) => setTakeCash(Number(e.target.value))} />
             <input inputMode="numeric" value={takeCash} onChange={(e) => setTakeCash(Math.min(them?.cash ?? 0, Number(e.target.value.replace(/\D/g, '')) || 0))} aria-label={t('trade.get') + ' ' + t('trade.cash')} />
           </label>
-          {(them?.cards.length ?? 0) > 0 && (
-            <label>
-              <input type="checkbox" checked={takeCards.length > 0} onChange={(e) => setTakeCards(e.target.checked ? [them!.cards[0]!] : [])} /> {t('trade.cards')}
-            </label>
-          )}
+          <CardPicker p={props} cards={them?.cards ?? []} picked={takeCards} select={setTakeCards} />
         </section>
       </div>
       <div className="summary" aria-live="polite">
