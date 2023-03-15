@@ -10,7 +10,7 @@
 
 import { execFileSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { appendFileSync, closeSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, rmSync, statfsSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, closeSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, renameSync, rmSync, statfsSync, statSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { executeCampaign, loadPlan, writeSummary } from '../packages/arena/src/index.ts';
@@ -96,7 +96,10 @@ async function run(name: string, cmd: string[], env: Record<string, string> = {}
   const t0 = Date.now();
   console.log(`> ${name}: ${cmd.join(' ')}`);
   mkdirSync(join(out, 'logs'), { recursive: true });
-  const fd = openSync(join(out, 'logs', `${name}.log`), 'w');
+  // The verifier sees the exact manifest while it runs. Publish its own
+  // output only after the process closes its log.
+  const runningLog = join(scratch, `${name}.log`);
+  const fd = openSync(runningLog, 'w');
   let note = '';
   let status: number;
   try {
@@ -117,6 +120,7 @@ async function run(name: string, cmd: string[], env: Record<string, string> = {}
     clearTimeout(timer);
   } finally {
     closeSync(fd);
+    renameSync(runningLog, join(out, 'logs', `${name}.log`));
   }
   logCommand(name, cmd, status, t0, note);
   console.log(`  ${name} exit ${status} in ${Math.round((Date.now() - t0) / 1000)}s`);
