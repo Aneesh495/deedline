@@ -1,0 +1,42 @@
+{
+  "schema": "deedline.auction-study/1",
+  "commit": "bfa62fa6bfcff94a0f7f3eef8b504b4da371c5f6",
+  "planSha256": "4f533eaae4f59b71ea456878176c76d29fd43baf6f6331673ec596976196d84b",
+  "arms": [
+    {
+      "id": "tuned-control",
+      "attempts": 600,
+      "finished": 548,
+      "capped": 52,
+      "winRate": 0.22833333333333333,
+      "meanRank": 2.5,
+      "auctionSpendPerGame": 193.83666666666667,
+      "auctionWinsPerGame": 0.49666666666666665,
+      "bidsPerGame": 14.491666666666667,
+      "replayedGames": 12,
+      "replayedCommands": 17611,
+      "clusters": 150
+    },
+    {
+      "id": "no-deed-bid",
+      "attempts": 600,
+      "finished": 542,
+      "capped": 58,
+      "winRate": 0.19666666666666666,
+      "meanRank": 2.5366666666666666,
+      "auctionSpendPerGame": 3.9033333333333333,
+      "auctionWinsPerGame": 0.045,
+      "bidsPerGame": 0.6433333333333333,
+      "replayedGames": 12,
+      "replayedCommands": 15156,
+      "clusters": 150
+    }
+  ],
+  "primary": {
+    "difference": 0.031666666666666676,
+    "lower": 0.006666666666666682,
+    "upper": 0.05500000000000002,
+    "threshold": 0.02,
+    "pass": false
+  }
+}

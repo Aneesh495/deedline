@@ -1,0 +1,988 @@
+{
+ "schema": "deedline.summary/1",
+ "plan": "eval-v1",
+ "protocol": "docs/EXPERIMENT_PLAN.md version 1",
+ "attempted": 11240,
+ "records": 11240,
+ "completed": 9936,
+ "capped": 1304,
+ "failed": 0,
+ "matchups": [
+  {
+   "matchup": "p4-L-A",
+   "tags": [
+    "primary",
+    "H1",
+    "run-A"
+   ],
+   "players": 4,
+   "planned": 800,
+   "records": 800,
+   "failed": 0,
+   "finished": 706,
+   "capped": 94,
+   "capRate": 0.1175,
+   "wins": 82,
+   "winRate": 0.1025,
+   "wilson": {
+    "lo": 0.08334645052615436,
+    "hi": 0.12545275611700693
+   },
+   "bootstrap": {
+    "lo": 0.08375,
+    "hi": 0.1225,
+    "clusters": 200
+   },
+   "fairShare": 0.25,
+   "meanRank": 3.00375,
+   "meanRounds": 82.3303125,
+   "medianRounds": 56.625,
+   "tradesPerGame": 1.475,
+   "auctionsPerGame": 4.22,
+   "buysPerGame": 24.0675,
+   "bankruptciesPerGame": 2.79875,
+   "fallbacksPerGame": 0.17875,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 608.1325,
+   "candidateTradeShare": 0.25625,
+   "stalled": false
+  },
+  {
+   "matchup": "p4-L-B",
+   "tags": [
+    "primary",
+    "H1",
+    "run-B"
+   ],
+   "players": 4,
+   "planned": 800,
+   "records": 800,
+   "failed": 0,
+   "finished": 688,
+   "capped": 112,
+   "capRate": 0.14,
+   "wins": 79,
+   "winRate": 0.09875,
+   "wilson": {
+    "lo": 0.07995546431890134,
+    "hi": 0.12137958389636529
+   },
+   "bootstrap": {
+    "lo": 0.08125,
+    "hi": 0.1175,
+    "clusters": 200
+   },
+   "fairShare": 0.25,
+   "meanRank": 3.0275,
+   "meanRounds": 89.591875,
+   "medianRounds": 61.375,
+   "tradesPerGame": 1.48375,
+   "auctionsPerGame": 4.0725,
+   "buysPerGame": 24.29625,
+   "bankruptciesPerGame": 2.7525,
+   "fallbacksPerGame": 0.17125,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 602.84,
+   "candidateTradeShare": 0.22375,
+   "stalled": false
+  },
+  {
+   "matchup": "p4-L-C",
+   "tags": [
+    "primary",
+    "H1",
+    "run-C"
+   ],
+   "players": 4,
+   "planned": 800,
+   "records": 800,
+   "failed": 0,
+   "finished": 710,
+   "capped": 90,
+   "capRate": 0.1125,
+   "wins": 69,
+   "winRate": 0.08625,
+   "wilson": {
+    "lo": 0.0687198953690996,
+    "hi": 0.10773462475318464
+   },
+   "bootstrap": {
+    "lo": 0.06875,
+    "hi": 0.105,
+    "clusters": 200
+   },
+   "fairShare": 0.25,
+   "meanRank": 2.99375,
+   "meanRounds": 84.3778125,
+   "medianRounds": 57.5,
+   "tradesPerGame": 1.5025,
+   "auctionsPerGame": 3.795,
+   "buysPerGame": 24.47375,
+   "bankruptciesPerGame": 2.80125,
+   "fallbacksPerGame": 0.2075,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 598.99375,
+   "candidateTradeShare": 0.2625,
+   "stalled": false
+  },
+  {
+   "matchup": "p2-L-A",
+   "tags": [
+    "H2",
+    "run-A"
+   ],
+   "players": 2,
+   "planned": 400,
+   "records": 400,
+   "failed": 0,
+   "finished": 394,
+   "capped": 6,
+   "capRate": 0.015,
+   "wins": 232,
+   "winRate": 0.58,
+   "wilson": {
+    "lo": 0.5310957507438777,
+    "hi": 0.6273822821388529
+   },
+   "bootstrap": {
+    "lo": 0.535,
+    "hi": 0.6275,
+    "clusters": 200
+   },
+   "fairShare": 0.5,
+   "meanRank": 1.4125,
+   "meanRounds": 65.20375,
+   "medianRounds": 59.75,
+   "tradesPerGame": 0.52,
+   "auctionsPerGame": 11.8325,
+   "buysPerGame": 15.825,
+   "bankruptciesPerGame": 0.985,
+   "fallbacksPerGame": 0.025,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 1502.95,
+   "candidateTradeShare": 0.48,
+   "stalled": false
+  },
+  {
+   "matchup": "p2-L-B",
+   "tags": [
+    "H2",
+    "run-B"
+   ],
+   "players": 2,
+   "planned": 400,
+   "records": 400,
+   "failed": 0,
+   "finished": 395,
+   "capped": 5,
+   "capRate": 0.0125,
+   "wins": 212,
+   "winRate": 0.53,
+   "wilson": {
+    "lo": 0.4810361555210324,
+    "hi": 0.5783931068099918
+   },
+   "bootstrap": {
+    "lo": 0.4875,
+    "hi": 0.5725,
+    "clusters": 200
+   },
+   "fairShare": 0.5,
+   "meanRank": 1.4625,
+   "meanRounds": 69.31375,
+   "medianRounds": 64.5,
+   "tradesPerGame": 0.7825,
+   "auctionsPerGame": 11.29,
+   "buysPerGame": 16.475,
+   "bankruptciesPerGame": 0.9875,
+   "fallbacksPerGame": 0.0225,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 1319.385,
+   "candidateTradeShare": 0.6525,
+   "stalled": false
+  },
+  {
+   "matchup": "p2-L-C",
+   "tags": [
+    "H2",
+    "run-C"
+   ],
+   "players": 2,
+   "planned": 400,
+   "records": 400,
+   "failed": 0,
+   "finished": 394,
+   "capped": 6,
+   "capRate": 0.015,
+   "wins": 239,
+   "winRate": 0.5975,
+   "wilson": {
+    "lo": 0.5487342033605628,
+    "hi": 0.6444108992152654
+   },
+   "bootstrap": {
+    "lo": 0.555,
+    "hi": 0.6425,
+    "clusters": 200
+   },
+   "fairShare": 0.5,
+   "meanRank": 1.3875,
+   "meanRounds": 64.03375,
+   "medianRounds": 56.75,
+   "tradesPerGame": 0.695,
+   "auctionsPerGame": 10.605,
+   "buysPerGame": 16.945,
+   "bankruptciesPerGame": 0.985,
+   "fallbacksPerGame": 0.0025,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 1567.265,
+   "candidateTradeShare": 0.61,
+   "stalled": false
+  },
+  {
+   "matchup": "p4-search",
+   "tags": [
+    "H3"
+   ],
+   "players": 4,
+   "planned": 240,
+   "records": 240,
+   "failed": 0,
+   "finished": 235,
+   "capped": 5,
+   "capRate": 0.020833333333333332,
+   "wins": 34,
+   "winRate": 0.14166666666666666,
+   "wilson": {
+    "lo": 0.10318132507705971,
+    "hi": 0.1914423177230312
+   },
+   "bootstrap": {
+    "lo": 0.1,
+    "hi": 0.1875,
+    "clusters": 60
+   },
+   "fairShare": 0.25,
+   "meanRank": 2.683333333333333,
+   "meanRounds": 64.93020833333334,
+   "medianRounds": 48.75,
+   "tradesPerGame": 1.6791666666666667,
+   "auctionsPerGame": 9.129166666666666,
+   "buysPerGame": 19.041666666666668,
+   "bankruptciesPerGame": 2.9791666666666665,
+   "fallbacksPerGame": 0.18333333333333332,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 5159.241666666667,
+   "candidateTradeShare": 0.36666666666666664,
+   "stalled": false
+  },
+  {
+   "matchup": "p4-tuned-self",
+   "tags": [
+    "calibration"
+   ],
+   "players": 4,
+   "planned": 600,
+   "records": 600,
+   "failed": 0,
+   "finished": 560,
+   "capped": 40,
+   "capRate": 0.06666666666666667,
+   "wins": 140,
+   "winRate": 0.23333333333333334,
+   "wilson": {
+    "lo": 0.20125234480845183,
+    "hi": 0.268807229118707
+   },
+   "bootstrap": {
+    "lo": 0.22333333333333333,
+    "hi": 0.24166666666666667,
+    "clusters": 150
+   },
+   "fairShare": 0.25,
+   "meanRank": 2.5,
+   "meanRounds": 84.26333333333334,
+   "medianRounds": 59,
+   "tradesPerGame": 1.98,
+   "auctionsPerGame": 2.02,
+   "buysPerGame": 26.226666666666667,
+   "bankruptciesPerGame": 2.8933333333333335,
+   "fallbacksPerGame": 0.15333333333333332,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 70.97666666666667,
+   "candidateTradeShare": 0.67,
+   "stalled": false
+  },
+  {
+   "matchup": "p4-default",
+   "tags": [
+    "ablation",
+    "tuning"
+   ],
+   "players": 4,
+   "planned": 800,
+   "records": 800,
+   "failed": 0,
+   "finished": 757,
+   "capped": 43,
+   "capRate": 0.05375,
+   "wins": 153,
+   "winRate": 0.19125,
+   "wilson": {
+    "lo": 0.165497877033492,
+    "hi": 0.21995307906984402
+   },
+   "bootstrap": {
+    "lo": 0.1675,
+    "hi": 0.21375,
+    "clusters": 200
+   },
+   "fairShare": 0.25,
+   "meanRank": 2.66,
+   "meanRounds": 81.1490625,
+   "medianRounds": 60,
+   "tradesPerGame": 2.19,
+   "auctionsPerGame": 2.39,
+   "buysPerGame": 25.97,
+   "bankruptciesPerGame": 2.9375,
+   "fallbacksPerGame": 0.2275,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 45.6575,
+   "candidateTradeShare": 0.78375,
+   "stalled": false
+  },
+  {
+   "matchup": "p4-random",
+   "tags": [
+    "baseline"
+   ],
+   "players": 4,
+   "planned": 200,
+   "records": 200,
+   "failed": 0,
+   "finished": 187,
+   "capped": 13,
+   "capRate": 0.065,
+   "wins": 0,
+   "winRate": 0,
+   "wilson": {
+    "lo": 0,
+    "hi": 0.018845326668962936
+   },
+   "bootstrap": {
+    "lo": 0,
+    "hi": 0,
+    "clusters": 50
+   },
+   "fairShare": 0.25,
+   "meanRank": 3.42,
+   "meanRounds": 79.2175,
+   "medianRounds": 60.125,
+   "tradesPerGame": 1.41,
+   "auctionsPerGame": 5.93,
+   "buysPerGame": 22.235,
+   "bankruptciesPerGame": 2.895,
+   "fallbacksPerGame": 0.255,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 3.965,
+   "candidateTradeShare": 0.175,
+   "stalled": false
+  },
+  {
+   "matchup": "p4-tuned-notrade",
+   "tags": [
+    "ablation",
+    "trade"
+   ],
+   "players": 4,
+   "planned": 600,
+   "records": 600,
+   "failed": 0,
+   "finished": 467,
+   "capped": 133,
+   "capRate": 0.22166666666666668,
+   "wins": 53,
+   "winRate": 0.08833333333333333,
+   "wilson": {
+    "lo": 0.06816693214182909,
+    "hi": 0.11373753510822235
+   },
+   "bootstrap": {
+    "lo": 0.07,
+    "hi": 0.10666666666666667,
+    "clusters": 150
+   },
+   "fairShare": 0.25,
+   "meanRank": 2.908333333333333,
+   "meanRounds": 110.395,
+   "medianRounds": 84.625,
+   "tradesPerGame": 1.3916666666666666,
+   "auctionsPerGame": 1.845,
+   "buysPerGame": 26.378333333333334,
+   "bankruptciesPerGame": 2.5833333333333335,
+   "fallbacksPerGame": 0.2866666666666667,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 6.74,
+   "candidateTradeShare": 0,
+   "stalled": true
+  },
+  {
+   "matchup": "p4-tuned-nomodel",
+   "tags": [
+    "ablation",
+    "opponent-model"
+   ],
+   "players": 4,
+   "planned": 600,
+   "records": 600,
+   "failed": 0,
+   "finished": 544,
+   "capped": 56,
+   "capRate": 0.09333333333333334,
+   "wins": 94,
+   "winRate": 0.15666666666666668,
+   "wilson": {
+    "lo": 0.12977693202241097,
+    "hi": 0.18792476940880604
+   },
+   "bootstrap": {
+    "lo": 0.135,
+    "hi": 0.18166666666666667,
+    "clusters": 150
+   },
+   "fairShare": 0.25,
+   "meanRank": 2.78,
+   "meanRounds": 93.6275,
+   "medianRounds": 69.5,
+   "tradesPerGame": 2.0616666666666665,
+   "auctionsPerGame": 2.0766666666666667,
+   "buysPerGame": 26.281666666666666,
+   "bankruptciesPerGame": 2.8716666666666666,
+   "fallbacksPerGame": 0.25,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 56.95666666666666,
+   "candidateTradeShare": 0.6716666666666666,
+   "stalled": false
+  },
+  {
+   "matchup": "p4-L-A-notrade",
+   "tags": [
+    "ablation",
+    "trade"
+   ],
+   "players": 4,
+   "planned": 600,
+   "records": 600,
+   "failed": 0,
+   "finished": 491,
+   "capped": 109,
+   "capRate": 0.18166666666666667,
+   "wins": 37,
+   "winRate": 0.06166666666666667,
+   "wilson": {
+    "lo": 0.04506736166072868,
+    "hi": 0.08384306298203865
+   },
+   "bootstrap": {
+    "lo": 0.045,
+    "hi": 0.08,
+    "clusters": 150
+   },
+   "fairShare": 0.25,
+   "meanRank": 3.0616666666666665,
+   "meanRounds": 97.29666666666667,
+   "medianRounds": 65.25,
+   "tradesPerGame": 1.3266666666666667,
+   "auctionsPerGame": 3.9366666666666665,
+   "buysPerGame": 24.225,
+   "bankruptciesPerGame": 2.6766666666666667,
+   "fallbacksPerGame": 0.24833333333333332,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 202.34333333333333,
+   "candidateTradeShare": 0,
+   "stalled": false
+  },
+  {
+   "matchup": "p3-L-A",
+   "tags": [
+    "seat-count"
+   ],
+   "players": 3,
+   "planned": 240,
+   "records": 240,
+   "failed": 0,
+   "finished": 238,
+   "capped": 2,
+   "capRate": 0.008333333333333333,
+   "wins": 41,
+   "winRate": 0.17083333333333334,
+   "wilson": {
+    "lo": 0.12849613076173683,
+    "hi": 0.22354186669416065
+   },
+   "bootstrap": {
+    "lo": 0.125,
+    "hi": 0.21666666666666667,
+    "clusters": 80
+   },
+   "fairShare": 0.3333333333333333,
+   "meanRank": 2.325,
+   "meanRounds": 58.53472222222222,
+   "medianRounds": 53.333333333333336,
+   "tradesPerGame": 1.0708333333333333,
+   "auctionsPerGame": 7.475,
+   "buysPerGame": 20.304166666666667,
+   "bankruptciesPerGame": 1.9916666666666667,
+   "fallbacksPerGame": 0.041666666666666664,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 754,
+   "candidateTradeShare": 0.42916666666666664,
+   "stalled": false
+  },
+  {
+   "matchup": "p5-L-A",
+   "tags": [
+    "seat-count"
+   ],
+   "players": 5,
+   "planned": 400,
+   "records": 400,
+   "failed": 0,
+   "finished": 249,
+   "capped": 151,
+   "capRate": 0.3775,
+   "wins": 18,
+   "winRate": 0.045,
+   "wilson": {
+    "lo": 0.02865145855289397,
+    "hi": 0.0700047294265747
+   },
+   "bootstrap": {
+    "lo": 0.0275,
+    "hi": 0.0625,
+    "clusters": 80
+   },
+   "fairShare": 0.2,
+   "meanRank": 3.6975,
+   "meanRounds": 125.81649999999979,
+   "medianRounds": 134.2,
+   "tradesPerGame": 1.835,
+   "auctionsPerGame": 2.6125,
+   "buysPerGame": 25.705,
+   "bankruptciesPerGame": 3.035,
+   "fallbacksPerGame": 0.27,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 1057.045,
+   "candidateTradeShare": 0.1675,
+   "stalled": true
+  },
+  {
+   "matchup": "p6-L-A",
+   "tags": [
+    "seat-count"
+   ],
+   "players": 6,
+   "planned": 480,
+   "records": 480,
+   "failed": 0,
+   "finished": 381,
+   "capped": 99,
+   "capRate": 0.20625,
+   "wins": 18,
+   "winRate": 0.0375,
+   "wilson": {
+    "lo": 0.023850066454660968,
+    "hi": 0.05849397031600892
+   },
+   "bootstrap": {
+    "lo": 0.022916666666666665,
+    "hi": 0.052083333333333336,
+    "clusters": 80
+   },
+   "fairShare": 0.16666666666666666,
+   "meanRank": 4.285416666666666,
+   "meanRounds": 124.14270833333323,
+   "medianRounds": 142.58333333333331,
+   "tradesPerGame": 2.01875,
+   "auctionsPerGame": 1.7145833333333333,
+   "buysPerGame": 26.697916666666668,
+   "bankruptciesPerGame": 4.41875,
+   "fallbacksPerGame": 0.45208333333333334,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 515.9229166666667,
+   "candidateTradeShare": 0.12916666666666668,
+   "stalled": true
+  },
+  {
+   "matchup": "p3-L-B",
+   "tags": [
+    "seat-count",
+    "run-B"
+   ],
+   "players": 3,
+   "planned": 240,
+   "records": 240,
+   "failed": 0,
+   "finished": 236,
+   "capped": 4,
+   "capRate": 0.016666666666666666,
+   "wins": 52,
+   "winRate": 0.21666666666666667,
+   "wilson": {
+    "lo": 0.1692292738951735,
+    "hi": 0.2730312808769914
+   },
+   "bootstrap": {
+    "lo": 0.17083333333333334,
+    "hi": 0.26666666666666666,
+    "clusters": 80
+   },
+   "fairShare": 0.3333333333333333,
+   "meanRank": 2.2625,
+   "meanRounds": 64.29722222222223,
+   "medianRounds": 56,
+   "tradesPerGame": 1.0833333333333333,
+   "auctionsPerGame": 6.45,
+   "buysPerGame": 21.575,
+   "bankruptciesPerGame": 1.975,
+   "fallbacksPerGame": 0.0625,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 807.9583333333334,
+   "candidateTradeShare": 0.5458333333333333,
+   "stalled": false
+  },
+  {
+   "matchup": "p3-L-C",
+   "tags": [
+    "seat-count",
+    "run-C"
+   ],
+   "players": 3,
+   "planned": 240,
+   "records": 240,
+   "failed": 0,
+   "finished": 238,
+   "capped": 2,
+   "capRate": 0.008333333333333333,
+   "wins": 60,
+   "winRate": 0.25,
+   "wilson": {
+    "lo": 0.19944653880763613,
+    "hi": 0.30843042128545056
+   },
+   "bootstrap": {
+    "lo": 0.2125,
+    "hi": 0.2875,
+    "clusters": 80
+   },
+   "fairShare": 0.3333333333333333,
+   "meanRank": 2.2333333333333334,
+   "meanRounds": 62.17083333333332,
+   "medianRounds": 53.83333333333333,
+   "tradesPerGame": 1.0416666666666667,
+   "auctionsPerGame": 6.025,
+   "buysPerGame": 21.8,
+   "bankruptciesPerGame": 1.9875,
+   "fallbacksPerGame": 0.04583333333333333,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 773.7958333333333,
+   "candidateTradeShare": 0.5,
+   "stalled": false
+  },
+  {
+   "matchup": "p4-L-A-meridian",
+   "tags": [
+    "board-transfer"
+   ],
+   "players": 4,
+   "planned": 400,
+   "records": 400,
+   "failed": 0,
+   "finished": 353,
+   "capped": 47,
+   "capRate": 0.1175,
+   "wins": 40,
+   "winRate": 0.1,
+   "wilson": {
+    "lo": 0.07429925896513231,
+    "hi": 0.1333105766212138
+   },
+   "bootstrap": {
+    "lo": 0.075,
+    "hi": 0.1275,
+    "clusters": 100
+   },
+   "fairShare": 0.25,
+   "meanRank": 2.97,
+   "meanRounds": 86.81,
+   "medianRounds": 60.375,
+   "tradesPerGame": 1.5375,
+   "auctionsPerGame": 3.7125,
+   "buysPerGame": 24.41,
+   "bankruptciesPerGame": 2.825,
+   "fallbacksPerGame": 0.19,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 888.4225,
+   "candidateTradeShare": 0.3075,
+   "stalled": false
+  },
+  {
+   "matchup": "p4-selfplay-L",
+   "tags": [
+    "league",
+    "coalition"
+   ],
+   "players": 4,
+   "planned": 400,
+   "records": 400,
+   "failed": 0,
+   "finished": 216,
+   "capped": 184,
+   "capRate": 0.46,
+   "wins": 54,
+   "winRate": 0.135,
+   "wilson": {
+    "lo": 0.10496299040564636,
+    "hi": 0.17198098456689445
+   },
+   "bootstrap": {
+    "lo": 0.105,
+    "hi": 0.165,
+    "clusters": 100
+   },
+   "fairShare": 0.25,
+   "meanRank": 2.465,
+   "meanRounds": 127.584375,
+   "medianRounds": 105,
+   "tradesPerGame": 0,
+   "auctionsPerGame": 12.75,
+   "buysPerGame": 15.6575,
+   "bankruptciesPerGame": 1.705,
+   "fallbacksPerGame": 0,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 2518.2525,
+   "candidateTradeShare": 0,
+   "stalled": true
+  },
+  {
+   "matchup": "p4-rich-poor",
+   "tags": [
+    "comeback",
+    "variant-setup"
+   ],
+   "players": 4,
+   "planned": 400,
+   "records": 400,
+   "failed": 0,
+   "finished": 369,
+   "capped": 31,
+   "capRate": 0.0775,
+   "wins": 156,
+   "winRate": 0.39,
+   "wilson": {
+    "lo": 0.3434641108441975,
+    "hi": 0.4386285939420478
+   },
+   "bootstrap": {
+    "lo": 0.3475,
+    "hi": 0.435,
+    "clusters": 100
+   },
+   "fairShare": 0.25,
+   "meanRank": 2.1,
+   "meanRounds": 76.829375,
+   "medianRounds": 51.875,
+   "tradesPerGame": 1.815,
+   "auctionsPerGame": 3.4225,
+   "buysPerGame": 24.8675,
+   "bankruptciesPerGame": 2.8925,
+   "fallbacksPerGame": 0.19,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 57.295,
+   "candidateTradeShare": 0.725,
+   "stalled": false
+  },
+  {
+   "matchup": "p4-tuned-league",
+   "tags": [
+    "stall"
+   ],
+   "players": 4,
+   "planned": 800,
+   "records": 800,
+   "failed": 0,
+   "finished": 772,
+   "capped": 28,
+   "capRate": 0.035,
+   "wins": 193,
+   "winRate": 0.24125,
+   "wilson": {
+    "lo": 0.21288425640112327,
+    "hi": 0.27208881207414215
+   },
+   "bootstrap": {
+    "lo": 0.23375,
+    "hi": 0.24625,
+    "clusters": 200
+   },
+   "fairShare": 0.25,
+   "meanRank": 2.5,
+   "meanRounds": 95.1175,
+   "medianRounds": 61.5,
+   "tradesPerGame": 1.95,
+   "auctionsPerGame": 2.12,
+   "buysPerGame": 26.075,
+   "bankruptciesPerGame": 2.965,
+   "fallbacksPerGame": 0.205,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 90.90875,
+   "candidateTradeShare": 0.66875,
+   "stalled": false
+  },
+  {
+   "matchup": "p4-tiers",
+   "tags": [
+    "skill-tiers"
+   ],
+   "players": 4,
+   "planned": 400,
+   "records": 400,
+   "failed": 0,
+   "finished": 356,
+   "capped": 44,
+   "capRate": 0.11,
+   "wins": 52,
+   "winRate": 0.13,
+   "wilson": {
+    "lo": 0.10053125208097012,
+    "hi": 0.1665078458364
+   },
+   "bootstrap": {
+    "lo": 0.1,
+    "hi": 0.16,
+    "clusters": 100
+   },
+   "fairShare": 0.25,
+   "meanRank": 2.645,
+   "meanRounds": 85.123125,
+   "medianRounds": 56.625,
+   "tradesPerGame": 1.165,
+   "auctionsPerGame": 8.1875,
+   "buysPerGame": 19.9125,
+   "bankruptciesPerGame": 2.745,
+   "fallbacksPerGame": 0.23,
+   "illegalPerGame": 0,
+   "candidateMsPerGame": 1015.155,
+   "candidateTradeShare": 0.31,
+   "stalled": false
+  }
+ ],
+ "h1": {
+  "matchups": [
+   "p4-L-A",
+   "p4-L-B",
+   "p4-L-C"
+  ],
+  "games": 2400,
+  "wins": 230,
+  "rate": 0.09583333333333334,
+  "lo": 0.085,
+  "hi": 0.10666666666666667,
+  "perRun": [
+   {
+    "matchup": "p4-L-A",
+    "rate": 0.1025
+   },
+   {
+    "matchup": "p4-L-B",
+    "rate": 0.09875
+   },
+   {
+    "matchup": "p4-L-C",
+    "rate": 0.08625
+   }
+  ],
+  "pass": false
+ },
+ "h2": {
+  "matchups": [
+   "p2-L-A",
+   "p2-L-B",
+   "p2-L-C"
+  ],
+  "games": 1200,
+  "wins": 683,
+  "rate": 0.5691666666666667,
+  "lo": 0.5441666666666667,
+  "hi": 0.5941666666666666,
+  "perRun": [
+   {
+    "matchup": "p2-L-A",
+    "rate": 0.58
+   },
+   {
+    "matchup": "p2-L-B",
+    "rate": 0.53
+   },
+   {
+    "matchup": "p2-L-C",
+    "rate": 0.5975
+   }
+  ],
+  "pass": true
+ },
+ "h3": {
+  "rate": 0.14166666666666666,
+  "lo": 0.1,
+  "hi": 0.1875,
+  "pass": false
+ },
+ "calibration": {
+  "rate": 0.23333333333333334,
+  "lo": 0.22333333333333333,
+  "hi": 0.24166666666666667,
+  "pass": false
+ },
+ "coalition": {
+  "traders": 0.3613728129205922,
+  "others": 0.058004640371229696,
+  "diff": 0.3033681725493625,
+  "lo": 0.28705892871827543,
+  "hi": 0.31901559466946466,
+  "games": 1761
+ },
+ "coalitionLeague": {
+  "traders": null,
+  "others": null,
+  "diff": null,
+  "lo": null,
+  "hi": null,
+  "games": 0
+ },
+ "studies": {
+  "firstSetWins": {
+   "games": 9936,
+   "share": 0.5623993558776168
+  },
+  "auctionDiscount": {
+   "auctions": 47963,
+   "meanDiscount": -73.41769697475137
+  },
+  "minCashOfWinners": {
+   "median": 17,
+   "p10": 1
+  },
+  "minCashOfLosers": {
+   "median": 14,
+   "p10": 1
+  },
+  "richPoor": {
+   "games": 400,
+   "richWins": 156,
+   "poorWins": 213,
+   "poorShare": 0.5325
+  },
+  "firstSetTurnMedian": 50
+ },
+ "workloadPass": false
+}

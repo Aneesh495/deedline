@@ -30,4 +30,4 @@
 
 ## Verdicts
 
-`make verify EVIDENCE=<dir>` exits 0 when full verification and all acceptance gates pass, 3 for a sound diagnostic bundle, 4 for a sound full bundle with open gates, 1 when verification fails, and 2 for a usage error.
+`make verify EVIDENCE=<dir>` returns a nonzero make status when the verifier rejects a bundle or acceptance is incomplete. For the exact verifier exit code, run `node packages/verifier/src/cli.ts --evidence <dir> --source .`. The CLI exits 0 when full verification and all acceptance gates pass, 3 for a sound diagnostic bundle, 4 for a sound full bundle with open gates, 1 when verification fails, and 2 for a usage error.
