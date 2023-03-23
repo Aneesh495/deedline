@@ -145,7 +145,7 @@ export class Room {
 
   /** Rebuild a room from disk, verifying the journal against its hashes. */
   static restoreFrom(deps: RoomDeps, id: string): Room {
-    const { meta, secret, entries, snapshot } = deps.store.load(id);
+    const { meta, secret, entries, snapshot, journalRepair } = deps.store.load(id);
     const room = new Room(deps, meta.id, meta.name, meta.privacy, meta.settings, secret.invite);
     room.createdAt = meta.createdAt;
     room.finishedAt = meta.finishedAt;
@@ -175,10 +175,20 @@ export class Room {
       } else {
         room.state = replayJournal(builtinBoard(meta.settings.board), ruleProfile(meta.settings.rules), meta.header, secret.seed, entries);
       }
-      room.makeAgents();
-      // Players start disconnected after a restart; let bots cover them if allowed.
-      if (room.phase === 'playing') room.schedule();
+      // A crash can land after the terminal append and before the phase write.
+      // The verified end state determines replay availability.
+      if (isOver(room.state)) {
+        if (room.phase !== 'finished') room.finish();
+      } else {
+        if (room.phase === 'finished') throw new Error('finished room has a nonterminal journal');
+        if (room.phase === 'playing') {
+          room.makeAgents();
+          for (const seat of room.seats) if (seat.kind === 'human') room.scheduleTakeover(seat);
+          room.schedule();
+        }
+      }
     }
+    if (journalRepair !== null) deps.store.repairJournal(id, journalRepair);
     return room;
   }
 
@@ -229,7 +239,10 @@ export class Room {
         this.graceTimers.delete(seat.index);
       }
       if (seat.autopilot === 'disconnect') seat.autopilot = 'off';
-      if (this.hostSeat === null || !this.seats[this.hostSeat]?.conns.size) this.hostSeat = seat.index;
+      if (this.hostSeat === null) {
+        this.hostSeat = seat.index;
+        this.persistMeta();
+      }
       conn.send({ t: 'welcome', protocol: 1, seat: seat.index, role: 'player', room: this.view() });
     } else if (this.spectatorHashes.includes(hashToken(token))) {
       this.spectators.add(conn);
@@ -258,19 +271,21 @@ export class Room {
       const next = this.seats.find((s) => s.kind === 'human' && s.conns.size > 0);
       this.hostSeat = next ? next.index : this.hostSeat;
     }
-    if (this.phase === 'playing' && this.settings.takeoverOnDisconnect) {
-      const h = this.timer(() => {
-        this.graceTimers.delete(seat.index);
-        if (!seat.conns.size && seat.autopilot === 'off') {
-          seat.autopilot = 'disconnect';
-          this.broadcastRoom();
-          this.schedule();
-        }
-      }, DISCONNECT_GRACE_MS);
-      this.graceTimers.set(seat.index, h);
-    }
+    this.scheduleTakeover(seat);
     this.persistMeta();
     this.broadcastRoom();
+  }
+
+  private scheduleTakeover(seat: Seat_): void {
+    if (this.phase !== 'playing' || !this.settings.takeoverOnDisconnect || this.graceTimers.has(seat.index)) return;
+    const handle = this.timer(() => {
+      this.graceTimers.delete(seat.index);
+      if (this.phase !== 'playing' || seat.conns.size || seat.autopilot !== 'off') return;
+      seat.autopilot = 'disconnect';
+      this.broadcastRoom();
+      this.schedule();
+    }, DISCONNECT_GRACE_MS);
+    this.graceTimers.set(seat.index, handle);
   }
 
   // ------------------------------------------------------------ messages
@@ -468,7 +483,7 @@ export class Room {
     const s = this.state;
     const top = s.stack[s.stack.length - 1];
     const turnStart = top?.k === 'turn' && top.step === 'pre' && !top.rolled && s.turn !== this.polledTurn;
-    const pendingOffer = s.offers.find((o) => this.botControls(this.seats[o.to]!));
+    const pendingOffer = this.pendingBotOffer(s);
     const decider = pending.map((p) => this.seats[p]!).find((x) => this.botControls(x));
     if (turnStart || pendingOffer || decider) {
       this.botTimer = this.timer(() => this.botStep(), this.settings.botDelayMs);
@@ -486,6 +501,13 @@ export class Room {
       this.clear(this.decisionTimer);
       this.decisionDeadline = null;
     }
+  }
+
+  private pendingBotOffer(state: GameState) {
+    return state.offers.find((offer) =>
+      this.botControls(this.seats[offer.to]!) &&
+      validate(this.ctx!, state, offer.to, { t: 'respond', offer: offer.id, accept: false }) === null,
+    );
   }
 
   /** One bot step: off-turn polls at turn start, offer answers, then a pending bot decision. */
@@ -506,7 +528,7 @@ export class Room {
         }
       }
     }
-    const offer = s.offers.find((o) => this.botControls(this.seats[o.to]!));
+    const offer = this.pendingBotOffer(s);
     if (offer) {
       const a = this.ask(this.seats[offer.to]!);
       const reply = safeOfferReply(this.ctx, s, offer, a);
@@ -657,5 +679,5 @@ function isManagement(a: Action): boolean {
 const BOT_NAMES = ['Ada', 'Brook', 'Cato', 'Dara', 'Ezra', 'Fen'];
 
 function botName(level: BotLevel, i: number): string {
-  return `${BOT_NAMES[i % BOT_NAMES.length]} (${level})`;
+  return `${BOT_NAMES[i % BOT_NAMES.length]} (${level === 'expert' ? 'experimental' : level})`;
 }
