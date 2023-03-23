@@ -108,6 +108,13 @@ export class LocalSource implements GameSource {
     }
   }
 
+  private pendingBotOffer() {
+    return this.s.offers.find((offer) =>
+      this.agents[offer.to] &&
+      validate(this.ctx, this.s, offer.to, { t: 'respond', offer: offer.id, accept: false }) === null,
+    );
+  }
+
   /** Run bots until a human must act; one bot command per tick for pacing. */
   private tick(): void {
     if (this.timer) clearTimeout(this.timer);
@@ -115,7 +122,7 @@ export class LocalSource implements GameSource {
     if (isOver(this.s)) return;
     const top = this.s.stack[this.s.stack.length - 1];
     const turnStart = top?.k === 'turn' && top.step === 'pre' && !top.rolled && this.s.turn !== this.polledTurn;
-    const botOffer = this.s.offers.find((o) => this.agents[o.to]);
+    const botOffer = this.pendingBotOffer();
     const botDecider = decisionSeats(this.s).find((p) => this.agents[p]);
     if (!turnStart && !botOffer && botDecider === undefined) return;
     this.timer = setTimeout(() => {
@@ -130,7 +137,7 @@ export class LocalSource implements GameSource {
           }
         }
       }
-      const offer = this.s.offers.find((o) => this.agents[o.to]);
+      const offer = this.pendingBotOffer();
       if (offer) {
         const a = this.ask(offer.to);
         const reply = safeOfferReply(this.ctx, this.s, offer, a);
