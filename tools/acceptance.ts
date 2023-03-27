@@ -173,7 +173,7 @@ for (const key of Object.keys(plan.models)) {
 // 4–6. Start the independent live work while the arena runs.
 const browser = run('browser', ['npx', 'playwright', 'test', '--reporter=line'], { EVIDENCE_DIR: out, DEEDLINE_PROFILE: profile }, 30);
 const stressMinutes = opt('stress-minutes', full ? '12' : '1')!;
-const stress = run('stress', ['node', 'tools/stress.ts', '--minutes', stressMinutes, '--rooms', full ? '8' : '3', '--out', join(out, 'stress', 'stress.json')], {}, 60);
+const stress = run('stress', ['node', 'tools/stress.ts', '--minutes', stressMinutes, '--rooms', full ? '8' : '3', '--drain-seconds', full ? '1200' : '120', '--out', join(out, 'stress', 'stress.json')], {}, 60);
 
 const t0 = Date.now();
 let campaignOk = false;
