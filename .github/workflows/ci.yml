@@ -55,4 +55,6 @@ jobs:
             ci-evidence
             evidence/diag-ci-*/VERIFY.json
             evidence/diag-ci-*/NEGATIVE_CONTROLS.json
+            evidence/diag-ci-*/stress/stress.json
+            evidence/diag-ci-*/logs/stress.log
           retention-days: 14
