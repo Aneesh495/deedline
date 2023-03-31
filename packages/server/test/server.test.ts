@@ -1,11 +1,11 @@
 // Room server integration tests over real HTTP and WebSocket connections.
-import { appendFileSync, mkdtempSync } from 'node:fs';
+import { appendFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CLASSIC_2025, HARBOR, checkInvariants, makeContext, replayJournal, stateHash, verifyCommitment } from '@deedline/engine';
 import type { JournalEntry, JournalHeader } from '@deedline/engine';
-import { DeedlineServer } from '../src/index.ts';
+import { BotFactory, DeedlineServer } from '../src/index.ts';
 import { SimClient } from '../src/simclient.ts';
 
 const ctx = makeContext(HARBOR, CLASSIC_2025);
@@ -34,6 +34,23 @@ async function until(cond: () => boolean, ms = 60_000) {
 
 afterEach(async () => {
   while (servers.length) await servers.pop()!.close();
+});
+
+it('uses the packaged learned model and falls back on an incompatible encoder', () => {
+  const compatible = new BotFactory({ expertModelPath: 'models/L-A.model.json' });
+  expect(compatible.expertModelId).toMatch(/^877e776c/);
+  expect(compatible.make('expert', ctx, 'Trial').kind).toBe('learned');
+  const dir = mkdtempSync(join(tmpdir(), 'dl-model-'));
+  try {
+    const file = JSON.parse(readFileSync('models/L-A.model.json', 'utf8'));
+    file.meta.encoder = 'model-from-other-board';
+    const path = join(dir, 'model.json');
+    writeFileSync(path, JSON.stringify(file));
+    const incompatible = new BotFactory({ expertModelPath: path });
+    expect(incompatible.make('expert', ctx, 'Safe').kind).toBe('search');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 describe('rooms over the network', () => {

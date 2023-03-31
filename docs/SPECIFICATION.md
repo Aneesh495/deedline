@@ -37,7 +37,7 @@ The command set and continuation frames are listed at the end of the feature mat
 
 - Every bot uses only its seat projection and the legal set.
 - An illegal or missing required decision is replaced by a conservative legal command.
-- Expert bots use the committed learned model when it loads and verifies, with determinized search as fallback.
+- Experimental bots use the packaged L-A model when it loads and matches the board encoder. An incompatible or missing model falls back to determinized search.
 - Standard and expert room bots can reply to a rejected original offer with one cash counteroffer. They keep both asset bundles and test whether the revised cash amount clears their liquidity and valuation thresholds. The frozen version 1 evaluation uses the original policies without this option.
 
 ## Client
