@@ -37,7 +37,7 @@ export const en = {
   'lobby.addBot': 'Add bot',
   'lobby.bot.easy': 'Easy bot',
   'lobby.bot.standard': 'Standard bot',
-  'lobby.bot.expert': 'Expert bot',
+  'lobby.bot.expert': 'Experimental bot',
   'lobby.remove': 'Remove',
   'lobby.start': 'Start game',
   'lobby.need': 'Need 2 to 6 seats to start',
