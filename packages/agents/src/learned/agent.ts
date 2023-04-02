@@ -40,6 +40,8 @@ export interface LearnedParams {
   margin: number;
   /** Include the tuned heuristic's choice as a margin-free candidate. */
   heuristicPrior: boolean;
+  /** Let the tuned policy play until only two seats remain. */
+  headsUpOnly: boolean;
   trade: boolean;
   cashCounters: boolean;
   negotiation: NegotiationParams;
@@ -52,6 +54,7 @@ export const DEFAULT_LEARNED: LearnedParams = {
   epsilon: 0,
   margin: 0.003,
   heuristicPrior: true,
+  headsUpOnly: false,
   trade: true,
   cashCounters: false,
   negotiation: { greed: 1.1, multiFactor: 0.55, minGain: 0.008, cashShare: 0.6, backoffTurns: 6 },
@@ -123,6 +126,7 @@ export class LearnedAgent implements Agent {
   }
 
   act(d: DecisionContext): Action | null {
+    if (this.p.headsUpOnly && living(d.obs).length > 2) return this.helper.act(d);
     const e = econ(d.ctx);
     if (!this.model) this.model = new OpponentModel(d.ctx, d.obs.players.length, this.p.negotiation.minGain * 2);
     const { obs, legal, seat } = d;
