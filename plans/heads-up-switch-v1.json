@@ -1,0 +1,101 @@
+{
+  "schema": "deedline.plan/1",
+  "id": "heads-up-switch-v1",
+  "protocol": "docs/experiments/HEADS_UP_SWITCH.md version 1",
+  "seedGroup": "heads-up-switch-v1",
+  "roundCap": 200,
+  "models": {
+    "L-A": {
+      "path": "models/L-A.model.json",
+      "id": "877e776ccc2c010da712216def7f77e84894cff704e5ea26cd917ea88b5fe5a6"
+    }
+  },
+  "matchups": [
+    {
+      "board": "harbor",
+      "players": 4,
+      "clusters": 160,
+      "field": [
+        {
+          "kind": "heuristic",
+          "id": "tuned-1"
+        },
+        {
+          "kind": "heuristic",
+          "id": "tuned-2"
+        },
+        {
+          "kind": "heuristic",
+          "id": "tuned-3"
+        }
+      ],
+      "id": "rotation-control",
+      "tags": [
+        "calibration"
+      ],
+      "candidate": {
+        "kind": "heuristic",
+        "id": "tuned-candidate"
+      }
+    },
+    {
+      "board": "harbor",
+      "players": 4,
+      "clusters": 160,
+      "field": [
+        {
+          "kind": "heuristic",
+          "id": "tuned-1"
+        },
+        {
+          "kind": "heuristic",
+          "id": "tuned-2"
+        },
+        {
+          "kind": "heuristic",
+          "id": "tuned-3"
+        }
+      ],
+      "id": "learned-at-two",
+      "tags": [
+        "primary"
+      ],
+      "candidate": {
+        "kind": "learned",
+        "id": "L-A-hybrid",
+        "model": "L-A",
+        "params": {
+          "headsUpOnly": true
+        }
+      }
+    },
+    {
+      "board": "harbor",
+      "players": 4,
+      "clusters": 160,
+      "field": [
+        {
+          "kind": "heuristic",
+          "id": "tuned-1"
+        },
+        {
+          "kind": "heuristic",
+          "id": "tuned-2"
+        },
+        {
+          "kind": "heuristic",
+          "id": "tuned-3"
+        }
+      ],
+      "id": "learned-all-seats",
+      "tags": [
+        "comparator"
+      ],
+      "candidate": {
+        "kind": "learned",
+        "id": "L-A-plain",
+        "model": "L-A"
+      }
+    }
+  ]
+}

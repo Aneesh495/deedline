@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Rng, apply, checkInvariants, legalSet, observe } from '@deedline/engine';
-import { ctx, giveCard, idx, own, playing } from '../../engine/test/helpers.ts';
-import { DEFAULT_NEGOTIATION, LearnedAgent, cashCounter, safeOfferReply } from '../src/index.ts';
+import { ctx, giveCard, idx, own, playing, rollWith } from '../../engine/test/helpers.ts';
+import { DEFAULT_NEGOTIATION, HeuristicAgent, LearnedAgent, TUNED_HEURISTIC, cashCounter, safeOfferReply } from '../src/index.ts';
 
 function offered() {
   const state = playing(3);
@@ -64,4 +64,29 @@ describe('cash counteroffers', () => {
     expect(safeOfferReply(ctx, state, offer, result)).toEqual(result);
     expect(original.act(d)).toEqual({ t: 'respond', offer: offer.id, accept: false });
   });
+});
+
+it('keeps the tuned decision until two seats remain, then evaluates learned candidates', () => {
+  const rng = new Rng('heads-up-switch');
+  let queries = 0;
+  const model = {
+    id: 'test',
+    probs: () => { queries++; return [0.4, 0.6]; },
+    lastFeatures: () => new Float32Array(),
+  };
+  const learned = new LearnedAgent('late-model', model, { headsUpOnly: true });
+  const tuned = new HeuristicAgent('tuned', TUNED_HEURISTIC);
+  function purchase(players: number) {
+    const state = playing(players);
+    rollWith(state, [1, 2]);
+    return { ctx, obs: observe(state, 0), legal: legalSet(ctx, state, 0), seat: 0, rng };
+  }
+  const multiplayer = purchase(4);
+  expect(multiplayer.legal.frame).toBe('buy');
+  expect(learned.act(multiplayer)).toEqual(tuned.act(multiplayer));
+  expect(queries).toBe(0);
+  const headsUp = purchase(2);
+  expect(headsUp.legal.frame).toBe('buy');
+  expect(learned.act(headsUp)).not.toBeNull();
+  expect(queries).toBeGreaterThan(0);
 });
