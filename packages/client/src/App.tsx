@@ -95,7 +95,7 @@ export function App(): ReactElement {
   const replay = url.pathname.match(/^\/replay\/([a-z0-9]{6,20})$/i);
   let body: ReactElement;
   if (room) body = <RoomRoute room={room[1]!.toLowerCase()} invite={url.searchParams.get('invite') ?? ''} prefs={prefs} watch={url.searchParams.get('watch') === '1'} />;
-  else if (replay) body = <Replay room={replay[1]!.toLowerCase()} prefs={prefs} startStep={Number(url.searchParams.get('step') ?? 0) || 0} />;
+  else if (replay) body = <Replay key={replay[1]!.toLowerCase()} room={replay[1]!.toLowerCase()} prefs={prefs} startStep={Number(url.searchParams.get('step') ?? 0) || 0} />;
   else if (url.pathname === '/local' && localSeats) body = <LocalRoute seats={localSeats} prefs={prefs} />;
   else
     body = (

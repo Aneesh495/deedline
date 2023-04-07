@@ -284,8 +284,7 @@ export const en = {
   'replay.step': 'Step {n} of {total}',
   'replay.play': 'Play',
   'replay.pause': 'Pause',
-  'replay.verified': 'Seed commitment verified: every roll and shuffle matches the published seed.',
-  'replay.unverified': 'Seed commitment does not match.',
+  'replay.verified': 'Seed commitment verified. Every replay command and state hash matched.',
   'replay.load': 'Load',
   'replay.paste': 'Replay link or room code',
 

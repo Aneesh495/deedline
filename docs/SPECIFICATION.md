@@ -46,7 +46,7 @@ The command set and continuation frames are listed at the end of the feature mat
 - Every disabled control shows the engine's reason. Purchase, auction, debt, shortage, placement and fee decisions each have a dedicated panel that states what is mandatory.
 - Trades are built in a two-sided deal builder with a plain-language summary and a confirmation step; incoming offers show what you give and get before accepting.
 - Keyboard shortcuts for every routine decision; a reduced-motion mode; strings in a localization catalog.
-- Replay viewer that re-executes the journal locally and checks the seed commitment.
+- Replay viewer that checks the seed commitment and every journal state hash before showing the result. Seeking uses bounded checkpoints.
 
 ## Headless and research tooling
 

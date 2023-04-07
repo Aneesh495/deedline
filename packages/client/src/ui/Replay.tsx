@@ -4,23 +4,16 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactElement } from 'react';
-import type { GameEvent, GameState, JournalEntry, JournalHeader } from '@deedline/engine';
-import { SPECTATOR, apply, builtinBoard, makeContext, newGame, observe, ruleProfile, verifyCommitment } from '@deedline/engine';
+import { SPECTATOR, observe } from '@deedline/engine';
 import { t } from '../i18n/index.ts';
 import { describe } from '../game/explain.ts';
+import type { ReplayData } from '../game/replay.ts';
+import { prepareReplay } from '../game/replay.ts';
 import { getReplay } from '../net/api.ts';
 import type { Prefs } from '../prefs.ts';
 import { Board } from './Board.tsx';
 import { Dice } from './Dice.tsx';
 import { Players } from './Panels.tsx';
-
-interface ReplayData {
-  header: JournalHeader;
-  entries: JournalEntry[];
-  reveal: { seed: string; salt: string };
-  board: string;
-  rules: string;
-}
 
 export function Replay({ room, prefs, startStep = 0 }: { room: string; prefs: Prefs; startStep?: number }): ReactElement {
   const [data, setData] = useState<ReplayData | null>(null);
@@ -34,60 +27,51 @@ export function Replay({ room, prefs, startStep = 0 }: { room: string; prefs: Pr
       .catch((e: Error) => setError(e.message));
   }, [room]);
 
-  const built = useMemo(() => {
+  const prepared = useMemo(() => {
     if (!data) return null;
-    const ctx = makeContext(builtinBoard(data.board), ruleProfile(data.rules));
-    const states: GameState[] = [];
-    const events: GameEvent[][] = [];
-    const s = newGame(ctx, { seats: data.header.seats, seed: data.reveal.seed, options: data.header.options });
-    states.push(JSON.parse(JSON.stringify(s)) as GameState);
-    events.push([]);
-    // Keep a bounded set of checkpoints: every state for short games, every
-    // 4th for long ones, re-applying forward from the nearest checkpoint.
-    for (const e of data.entries) {
-      events.push(apply(ctx, s, e.seat, e.a));
-      states.push(JSON.parse(JSON.stringify(s)) as GameState);
+    try {
+      return { replay: prepareReplay(data), error: null };
+    } catch (err) {
+      return { replay: null, error: (err as Error).message };
     }
-    return { ctx, states, events, verified: verifyCommitment(data.header, data.reveal.seed, data.reveal.salt) };
   }, [data]);
-
+  const replay = prepared?.replay;
+  const frame = useMemo(() => replay?.seek(step), [replay, step]);
   useEffect(() => {
-    if (!playing || !built) return;
-    const h = setInterval(() => setStep((x) => (x + 1 >= built.states.length ? (setPlaying(false), x) : x + 1)), prefs.lowMotion ? 600 : 250);
-    return () => clearInterval(h);
-  }, [playing, built]);
+    if (!playing || !replay || !frame || frame.step >= replay.total) return;
+    const handle = setTimeout(() => {
+      setStep(frame.step + 1);
+      if (frame.step + 1 >= replay.total) setPlaying(false);
+    }, prefs.lowMotion ? 600 : 250);
+    return () => clearTimeout(handle);
+  }, [playing, replay, frame, prefs.lowMotion]);
 
-  if (error) return <p className="error" role="alert">{error}</p>;
-  if (!built) return <p className="loading">...</p>;
-  if (step >= built.states.length) setStep(built.states.length - 1);
-  const s = built.states[Math.min(step, built.states.length - 1)]!;
-  const obs = observe(s, SPECTATOR);
-  const lines = built.events
-    .slice(Math.max(0, step - 30), step + 1)
-    .flat()
-    .map((ev) => describe(built.ctx, obs, ev))
-    .filter(Boolean);
+  const problem = error ?? prepared?.error;
+  if (problem) return <p className="error" role="alert">{problem}</p>;
+  if (!replay || !frame) return <p className="loading">...</p>;
+  const obs = observe(frame.state, SPECTATOR);
+  const lines = frame.events.map((ev) => describe(replay.ctx, obs, ev)).filter(Boolean);
   return (
     <div className="game replay">
       <div className="game-main">
-        <Board ctx={built.ctx} obs={obs} selected={null} onSelect={() => {}} highlight={null} lowMotion={prefs.lowMotion}>
+        <Board ctx={replay.ctx} obs={obs} selected={null} onSelect={() => {}} highlight={null} lowMotion={prefs.lowMotion}>
           <div className="center-stack">
             <h1 className="brand">{t('replay.title')}</h1>
-            <Dice d={obs.lastDice} rollKey={step} lowMotion={true} />
-            <p className={built.verified ? 'good' : 'warn'}>{built.verified ? t('replay.verified') : t('replay.unverified')}</p>
-            <p>{t('replay.step', { n: step, total: built.states.length - 1 })}</p>
-            <input type="range" min={0} max={built.states.length - 1} value={step} onChange={(e) => setStep(Number(e.target.value))} aria-label={t('replay.step', { n: step, total: built.states.length - 1 })} />
+            <Dice d={obs.lastDice} rollKey={frame.step} lowMotion={true} />
+            <p className="good">{t('replay.verified')}</p>
+            <p>{t('replay.step', { n: frame.step, total: replay.total })}</p>
+            <input type="range" min={0} max={replay.total} value={frame.step} onChange={(e) => setStep(Number(e.target.value))} aria-label={t('replay.step', { n: frame.step, total: replay.total })} />
             <div className="row">
-              <button type="button" onClick={() => setStep((x) => Math.max(0, x - 1))}>
+              <button type="button" onClick={() => setStep(Math.max(0, frame.step - 1))}>
                 ◀
               </button>
-              <button type="button" className="primary" onClick={() => setPlaying((p) => !p)}>
+              <button type="button" className="primary" onClick={() => { if (!playing && frame.step === replay.total) setStep(0); setPlaying(!playing); }}>
                 {playing ? t('replay.pause') : t('replay.play')}
               </button>
-              <button type="button" onClick={() => setStep((x) => Math.min(built.states.length - 1, x + 1))}>
+              <button type="button" onClick={() => setStep(Math.min(replay.total, frame.step + 1))}>
                 ▶
               </button>
-              <button type="button" onClick={() => void navigator.clipboard?.writeText(`${location.origin}/replay/${room}?step=${step}`)}>
+              <button type="button" onClick={() => void navigator.clipboard?.writeText(`${location.origin}/replay/${room}?step=${frame.step}`)}>
                 {t('replay.share')}
               </button>
             </div>
@@ -95,7 +79,7 @@ export function Replay({ room, prefs, startStep = 0 }: { room: string; prefs: Pr
         </Board>
       </div>
       <aside className="side">
-        <Players ctx={built.ctx} obs={obs} seat={null} room={null} emotes={[]} />
+        <Players ctx={replay.ctx} obs={obs} seat={null} room={null} emotes={[]} />
         <section className="log">
           <h2>{t('panel.log')}</h2>
           <ol>
