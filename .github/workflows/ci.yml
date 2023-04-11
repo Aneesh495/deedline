@@ -24,23 +24,15 @@ jobs:
         run: make build
       - name: Doctor
         run: make doctor
-      - name: Model artifacts match the plan
-        run: make data
-      - name: Unit, property, differential and server tests
-        run: npx vitest run
       - name: Headless demo with replay and ledger audit
         run: make demo
       - name: Documentation links and prose
         run: |
           sudo apt-get install -y graphviz > /dev/null
           node tools/docs.ts --check
-      - name: Browser walkthrough and first-session tasks
-        run: |
-          npx playwright install --with-deps chromium-headless-shell
-          npx playwright test
-        env:
-          EVIDENCE_DIR: ci-evidence
-      - name: Diagnostic acceptance bundle and verifier negative controls
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium-headless-shell
+      - name: Diagnostic tests, live browser game, stress and verifier controls
         run: |
           node tools/acceptance.ts --run-id ci-${{ github.run_id }} --profile diag --negative true || test $? -eq 3
       - name: Release packaging
@@ -52,7 +44,9 @@ jobs:
         with:
           name: ci-evidence
           path: |
-            ci-evidence
+            evidence/diag-ci-*/live
+            evidence/diag-ci-*/usability
+            evidence/diag-ci-*/tests/vitest.json
             evidence/diag-ci-*/VERIFY.json
             evidence/diag-ci-*/NEGATIVE_CONTROLS.json
             evidence/diag-ci-*/stress/stress.json
