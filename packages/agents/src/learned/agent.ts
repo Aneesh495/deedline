@@ -26,7 +26,7 @@ import type { Econ } from '../analysis/econ.ts';
 import type { Candidate, CandidateOptions } from '../candidates.ts';
 import { DEFAULT_CANDIDATES, decisionCandidates, managementCandidates } from '../candidates.ts';
 import { determinize } from '../determinize.ts';
-import { HeuristicAgent } from '../heuristic.ts';
+import { HeuristicAgent, mergeParams } from '../heuristic.ts';
 import { TUNED_HEURISTIC } from '../tuned.ts';
 import type { NegotiationParams } from '../negotiation.ts';
 import { DealMemory, acceptable, bestDeal, cashCounter, dealKey } from '../negotiation.ts';
@@ -79,7 +79,7 @@ export class LearnedAgent implements Agent {
   evaluations = 0;
   private seat: Seat = -1;
   private model: OpponentModel | null = null;
-  private helper = new HeuristicAgent('helper', TUNED_HEURISTIC);
+  private helper: HeuristicAgent;
   private memory = new DealMemory();
   private sentKeys = new Map<number, string>();
   private proposedTurn = -1;
@@ -89,6 +89,9 @@ export class LearnedAgent implements Agent {
     this.id = id;
     this.value = value;
     this.p = { ...DEFAULT_LEARNED, ...params, negotiation: { ...DEFAULT_LEARNED.negotiation, ...(params.negotiation ?? {}) } };
+    this.helper = new HeuristicAgent('helper', this.p.headsUpOnly && this.p.cashCounters
+      ? mergeParams(TUNED_HEURISTIC, { cashCounters: true })
+      : TUNED_HEURISTIC);
   }
 
   reset(seat: Seat): void {
