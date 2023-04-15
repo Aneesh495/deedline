@@ -46,7 +46,7 @@ export class BotFactory {
         return new HeuristicAgent(`standard:${name}`, STANDARD);
       case 'expert': {
         const model = this.compatibleModel(ctx);
-        if (model) return new LearnedAgent(`expert:${name}`, model, { cashCounters: true });
+        if (model) return new LearnedAgent(`expert:${name}`, model, { cashCounters: true, headsUpOnly: true });
         return new SearchAgent(`expert-search:${name}`, { rollouts: 16, horizonTurns: 10, cashCounters: true });
       }
     }

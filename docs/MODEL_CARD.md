@@ -23,7 +23,7 @@ Choosing moves for bots in casual play and as the subject of the strength experi
 
 ## Measured behavior
 
-See [the findings](FINDINGS.md) for the reported evaluation. The experimental room bot loads the packaged L-A weights by default. The run label fixed that selection before evaluation.
+See [the findings](FINDINGS.md) for the reported evaluation. The experimental room bot loads the packaged L-A weights by default and switches to them with two solvent seats. The [follow-up study](experiments/HEADS_UP_SWITCH.md) measures that policy on fresh seeds. The main evaluation used the original always-learned policy. The run label fixed that selection before evaluation.
 
 ## Limitations
 
