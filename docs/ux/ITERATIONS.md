@@ -61,4 +61,4 @@ Measured effect: key presses from the top of the page to the decision fell from 
 
 - Explanations are counted when a hint or tip is visible; tips disappear after the first time by design, so later decisions rely on headings and reasons.
 - The script cannot judge whether wording is understood. The tips' wording is untested with people.
-- Real-user sessions remain to be done; the protocol for them (consent, tasks, what to record) would follow the same tasks so results stay comparable.
+- Real-user sessions remain open. The [facilitator protocol](PLAYTEST.md) uses the same bid and mortgage tasks and records consent, time, and assistance.
