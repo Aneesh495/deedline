@@ -1,7 +1,7 @@
 {
   "name": "deedline",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "An original property-trading board game with classic-compatible rules, private rooms, replay and learned opponents.",
   "type": "module",
   "license": "MIT",
