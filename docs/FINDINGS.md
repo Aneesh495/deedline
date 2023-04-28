@@ -46,3 +46,17 @@ The three [scripted UX iterations](ux/ITERATIONS.md) found fewer repeated auctio
 The [auction ablation](experiments/AUCTION_ABLATION.md) kept the tuned bot's other decisions in place and removed its ability to bid for deeds. The control won 137 of 600 attempts (22.8%). The ablated bot won 118 of 600 (19.7%). The difference was **3.2 percentage points**, with a 95% cluster-bootstrap interval from 0.7 to 5.5. The lower bound fell below the preregistered two-point margin. Building auctions remained eligible in both arms.
 
 The two arms produced 1,090 completed matches, 110 capped games, and zero errors. The report checks all scheduled games and 24 replays covering 32,767 commands. The [raw outcome summary](results/auction-ablation-v1.json) identifies the source commit and plan hash.
+
+## Patch follow-up
+
+The [raw-record audit](results/headless-audit.json) checked 14,360 scheduled games from three published plans. It found 12,776 completed games, 1,584 caps, and no duplicated game IDs or cross-plan seed clusters. The check matched the plans to their executable commits and re-executed 589 journal samples. This meets the engineering workload minimum across the declared configurations. The frozen `eval-v1` result remains 9,936 completed games.
+
+The [fresh-seed trial](experiments/HEADS_UP_SWITCH.md) recorded 1,920 games with zero worker errors. All 160 identical-policy control seeds had the same status, winner seat and turn count in each of their four rotations. The candidate won 151 of 604 completed control games, exactly 25%. The other 36 attempts capped. This passes the follow-up rotation check. The original attempted-game calibration result remains on record.
+
+| Four-seat policy | Wins / attempts | Rate | 95% cluster interval | Capped |
+|---|---:|---:|---:|---:|
+| Tuned control | 151 / 640 | 23.6% | 22.7–24.4% | 36 |
+| Tuned until heads-up, then L-A | 150 / 640 | 23.4% | 21.9–24.8% | 44 |
+| L-A from the start | 58 / 640 | 9.1% | 7.0–11.3% | 90 |
+
+The switch improved the four-seat result for this model and missed the 28% practical threshold. The [trial report](results/heads-up-switch-v1.json) records the exact source and plan digest. The preview uses the switch for its experimental room bot.
