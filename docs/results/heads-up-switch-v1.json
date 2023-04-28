@@ -1,0 +1,59 @@
+{
+  "schema": "deedline.headless-audit/1",
+  "distinctGames": 1920,
+  "distinctSeedClusters": 480,
+  "finished": 1750,
+  "campaigns": [
+    {
+      "source": "38006bb6913469ef475c6dc6de18768b42bac1fd",
+      "id": "heads-up-switch-v1",
+      "planSha256": "a51166c63b108611cdf6300aa990c4b3434c24a70e4380a53f1bf113ec3011d6",
+      "attempted": 1920,
+      "finished": 1750,
+      "capped": 170,
+      "checkedProbes": 69,
+      "replayedCommands": 80104,
+      "matchups": [
+        {
+          "id": "rotation-control",
+          "games": 640,
+          "wins": 151,
+          "rate": 0.2359375,
+          "lo": 0.2265625,
+          "hi": 0.24375,
+          "clusters": 160,
+          "capped": 36,
+          "rotation": {
+            "checkedClusters": 160,
+            "inconsistent": 0,
+            "wins": 151,
+            "completed": 604,
+            "pass": true
+          }
+        },
+        {
+          "id": "learned-at-two",
+          "games": 640,
+          "wins": 150,
+          "rate": 0.234375,
+          "lo": 0.21875,
+          "hi": 0.2484375,
+          "clusters": 160,
+          "capped": 44,
+          "threshold": 0.28,
+          "pass": false
+        },
+        {
+          "id": "learned-all-seats",
+          "games": 640,
+          "wins": 58,
+          "rate": 0.090625,
+          "lo": 0.0703125,
+          "hi": 0.1125,
+          "clusters": 160,
+          "capped": 90
+        }
+      ]
+    }
+  ]
+}
