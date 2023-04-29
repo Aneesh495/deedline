@@ -1,0 +1,414 @@
+{
+ "schema": "deedline.release-stress/1",
+ "source": "38006bb6913469ef475c6dc6de18768b42bac1fd",
+ "command": "node tools/stress.ts --minutes 2 --rooms 8 --drain-seconds 120 --port 8906 --out runs/follow-up-stress/mixed.json",
+ "report": {
+  "schema": "deedline.stress/1",
+  "minutes": 2,
+  "rooms": 37,
+  "finished": 37,
+  "commands": 26073,
+  "reconnects": 153,
+  "restarts": 1,
+  "restoredRooms": 22,
+  "invariantFailures": 0,
+  "replayFailures": 0,
+  "leaks": 0,
+  "errors": 0,
+  "rejects": {
+   "stale": 548,
+   "duplicate": 211,
+   "rateLimited": 35
+  },
+  "peakRssMb": 151,
+  "maxHealthLatencyMs": 3,
+  "samples": [
+   {
+    "t": 7,
+    "rssMb": 129,
+    "rooms": 8,
+    "connections": 13,
+    "lagMs": 3
+   },
+   {
+    "t": 12,
+    "rssMb": 128,
+    "rooms": 8,
+    "connections": 3,
+    "lagMs": 3
+   },
+   {
+    "t": 17,
+    "rssMb": 139,
+    "rooms": 9,
+    "connections": 3,
+    "lagMs": 1
+   },
+   {
+    "t": 22,
+    "rssMb": 142,
+    "rooms": 10,
+    "connections": 1,
+    "lagMs": 2
+   },
+   {
+    "t": 27,
+    "rssMb": 127,
+    "rooms": 12,
+    "connections": 2,
+    "lagMs": 1
+   },
+   {
+    "t": 32,
+    "rssMb": 118,
+    "rooms": 14,
+    "connections": 3,
+    "lagMs": 1
+   },
+   {
+    "t": 37,
+    "rssMb": 115,
+    "rooms": 15,
+    "connections": 3,
+    "lagMs": 1
+   },
+   {
+    "t": 42,
+    "rssMb": 118,
+    "rooms": 16,
+    "connections": 2,
+    "lagMs": 1
+   },
+   {
+    "t": 47,
+    "rssMb": 118,
+    "rooms": 18,
+    "connections": 2,
+    "lagMs": 2
+   },
+   {
+    "t": 52,
+    "rssMb": 120,
+    "rooms": 19,
+    "connections": 3,
+    "lagMs": 1
+   },
+   {
+    "t": 57,
+    "rssMb": 114,
+    "rooms": 21,
+    "connections": 3,
+    "lagMs": 1
+   },
+   {
+    "t": 62,
+    "rssMb": 113,
+    "rooms": 22,
+    "connections": 2,
+    "lagMs": 1
+   },
+   {
+    "t": 67,
+    "rssMb": 132,
+    "rooms": 23,
+    "connections": 2,
+    "lagMs": 1
+   },
+   {
+    "t": 72,
+    "rssMb": 151,
+    "rooms": 24,
+    "connections": 3,
+    "lagMs": 2
+   },
+   {
+    "t": 77,
+    "rssMb": 115,
+    "rooms": 25,
+    "connections": 4,
+    "lagMs": 2
+   },
+   {
+    "t": 82,
+    "rssMb": 119,
+    "rooms": 27,
+    "connections": 5,
+    "lagMs": 2
+   },
+   {
+    "t": 87,
+    "rssMb": 119,
+    "rooms": 28,
+    "connections": 5,
+    "lagMs": 1
+   },
+   {
+    "t": 92,
+    "rssMb": 120,
+    "rooms": 30,
+    "connections": 6,
+    "lagMs": 1
+   },
+   {
+    "t": 97,
+    "rssMb": 117,
+    "rooms": 31,
+    "connections": 5,
+    "lagMs": 1
+   },
+   {
+    "t": 102,
+    "rssMb": 122,
+    "rooms": 33,
+    "connections": 6,
+    "lagMs": 1
+   },
+   {
+    "t": 107,
+    "rssMb": 122,
+    "rooms": 33,
+    "connections": 4,
+    "lagMs": 1
+   },
+   {
+    "t": 112,
+    "rssMb": 123,
+    "rooms": 35,
+    "connections": 5,
+    "lagMs": 1
+   },
+   {
+    "t": 117,
+    "rssMb": 114,
+    "rooms": 37,
+    "connections": 6,
+    "lagMs": 1
+   }
+  ],
+  "perRoom": [
+   {
+    "id": "r8j3sh98d9",
+    "commands": 1221,
+    "winner": 2,
+    "status": "finished"
+   },
+   {
+    "id": "j6isp7bku9",
+    "commands": 476,
+    "winner": 2,
+    "status": "finished"
+   },
+   {
+    "id": "3jg85s2cnf",
+    "commands": 600,
+    "winner": 2,
+    "status": "finished"
+   },
+   {
+    "id": "dpfqss7cvz",
+    "commands": 772,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "xr39f2xeg5",
+    "commands": 1856,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "dnpm3mcnkq",
+    "commands": 592,
+    "winner": 2,
+    "status": "finished"
+   },
+   {
+    "id": "wtzr9pr9vg",
+    "commands": 768,
+    "winner": 3,
+    "status": "finished"
+   },
+   {
+    "id": "iycvxczt8a",
+    "commands": 621,
+    "winner": 2,
+    "status": "finished"
+   },
+   {
+    "id": "7qj45y55h4",
+    "commands": 488,
+    "winner": 1,
+    "status": "finished"
+   },
+   {
+    "id": "68qsh4bgkr",
+    "commands": 436,
+    "winner": 1,
+    "status": "finished"
+   },
+   {
+    "id": "csmz3ad33t",
+    "commands": 545,
+    "winner": 1,
+    "status": "finished"
+   },
+   {
+    "id": "gvfwze8khq",
+    "commands": 483,
+    "winner": 1,
+    "status": "finished"
+   },
+   {
+    "id": "mycc75w57j",
+    "commands": 963,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "q9r8u9xk6q",
+    "commands": 735,
+    "winner": 1,
+    "status": "finished"
+   },
+   {
+    "id": "gi5283ivf6",
+    "commands": 652,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "nxz9pxuwy5",
+    "commands": 697,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "za3k7tijue",
+    "commands": 559,
+    "winner": 1,
+    "status": "finished"
+   },
+   {
+    "id": "ibtvyy3wev",
+    "commands": 769,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "yqepmv2c4k",
+    "commands": 496,
+    "winner": 1,
+    "status": "finished"
+   },
+   {
+    "id": "xehny5xhjk",
+    "commands": 911,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "nzjuna3gew",
+    "commands": 436,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "prjzemihwa",
+    "commands": 616,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "duv669zryq",
+    "commands": 1309,
+    "winner": 1,
+    "status": "finished"
+   },
+   {
+    "id": "5r2hcakmhi",
+    "commands": 500,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "avukvtipd8",
+    "commands": 694,
+    "winner": 2,
+    "status": "finished"
+   },
+   {
+    "id": "gs496jv3wi",
+    "commands": 406,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "gcvn5qiwy3",
+    "commands": 789,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "b2zsvbi7j5",
+    "commands": 524,
+    "winner": 1,
+    "status": "finished"
+   },
+   {
+    "id": "zf76fza25r",
+    "commands": 790,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "9zzut8mkwv",
+    "commands": 880,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "cygaftacb6",
+    "commands": 1179,
+    "winner": 1,
+    "status": "finished"
+   },
+   {
+    "id": "x67qg9n5ju",
+    "commands": 304,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "vdiimgec29",
+    "commands": 542,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "wtsf88tz99",
+    "commands": 553,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "5vvrgdmg7n",
+    "commands": 585,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "wxctjn5tiv",
+    "commands": 712,
+    "winner": 0,
+    "status": "finished"
+   },
+   {
+    "id": "5f2u2gs8kr",
+    "commands": 614,
+    "winner": 0,
+    "status": "finished"
+   }
+  ],
+  "pendingRooms": []
+ }
+}
