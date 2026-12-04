@@ -17,6 +17,7 @@
     "test:unit": "vitest run --project unit"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "@types/node": "26.6.11",
     "fast-check": "4.11.0",
     "typescript": "7.0.2",

@@ -1,69 +1,79 @@
-# Deedline build entry points. Targets that are not implemented yet fail with
-# exit status 2 so that automation never mistakes a placeholder for success.
+# Deedline build entry points. Each target runs real work; see README.md.
+# Long campaigns take RUN_ID and PROFILE (full or diag) explicitly.
 
 NODE ?= node
 NPM ?= npm
+PROFILE ?= diag
+RUN_ID ?=
+EVIDENCE ?=
+PORT ?= 8787
+
+export PLAYWRIGHT_SKIP_BROWSER_GC := 1
 
 .PHONY: bootstrap doctor build test data demo bench stress docs acceptance verify release \
         rules room simulate train arena replay playtest
 
-define pending
-	@echo "make $(1): not implemented yet (see docs/BUILD_STATUS.md)" >&2; exit 2
-endef
-
 bootstrap:
 	$(NPM) ci
+	npx playwright install chromium-headless-shell
 
 doctor:
-	$(call pending,doctor)
+	$(NODE) tools/doctor.ts
 
 build:
-	$(NPM) run typecheck
+	npx tsc -p tsconfig.json --noEmit
+	cd packages/client && npx vite build
 
 test:
-	$(NPM) test
+	npx vitest run
 
 data:
-	$(call pending,data)
+	tools/fetch-sources.sh
+	$(NODE) tools/check-models.ts
 
 demo:
-	$(call pending,demo)
+	$(NODE) tools/demo.ts
 
 bench:
-	$(call pending,bench)
+	$(NODE) tools/bench.ts --out runs/bench.json
 
-stress:
-	$(call pending,stress)
+stress: build
+	$(NODE) tools/stress.ts --minutes 2 --rooms 4 --out runs/stress.json
 
 docs:
-	$(call pending,docs)
+	$(NODE) tools/docs.ts
 
 acceptance:
-	$(call pending,acceptance)
+	@test -n "$(RUN_ID)" || (echo "set RUN_ID=<new id>" >&2; exit 2)
+	$(MAKE) build
+	$(NODE) tools/acceptance.ts --run-id $(RUN_ID) --profile $(PROFILE)
 
 verify:
-	$(call pending,verify)
+	@test -n "$(EVIDENCE)" || (echo "set EVIDENCE=<evidence directory>" >&2; exit 2)
+	$(NODE) packages/verifier/src/cli.ts --evidence $(EVIDENCE) --source . --retrain 10
 
-release:
-	$(call pending,release)
+release: build
+	tools/release.sh
 
 rules:
-	$(call pending,rules)
+	npx vitest run packages/engine packages/oracle
 
-room:
-	$(call pending,room)
+room: build
+	PORT=$(PORT) $(NODE) packages/server/src/main.ts
 
 simulate:
-	$(call pending,simulate)
+	$(NODE) packages/arena/src/cli.ts simulate --games 200 --lineup heuristic,heuristic,random,random
 
 train:
-	$(call pending,train)
+	tools/train-all.sh $(if $(filter full,$(PROFILE)),full,diag)
 
 arena:
-	$(call pending,arena)
+	@test -n "$(RUN_ID)" || (echo "set RUN_ID=<new id>" >&2; exit 2)
+	$(NODE) packages/arena/src/cli.ts campaign --plan plans/eval-v1.json --out runs/arena-$(RUN_ID) $(if $(CLUSTERS),--cluster-limit $(CLUSTERS),)
+	$(NODE) packages/arena/src/cli.ts summarize --plan plans/eval-v1.json --dir runs/arena-$(RUN_ID) --run-id $(RUN_ID)
 
 replay:
-	$(call pending,replay)
+	$(NODE) tools/replay.ts $(if $(ROOM),--room $(ROOM),) $(if $(FILE),--file $(FILE),)
 
-playtest:
-	$(call pending,playtest)
+playtest: build
+	npx playwright test e2e/usability.spec.ts
