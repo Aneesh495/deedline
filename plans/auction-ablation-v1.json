@@ -1,0 +1,40 @@
+{
+  "schema": "deedline.plan/1",
+  "id": "auction-ablation-v1",
+  "protocol": "docs/experiments/AUCTION_ABLATION.md version 1",
+  "seedGroup": "auction-ablation-v1",
+  "roundCap": 200,
+  "models": {},
+  "matchups": [
+    {
+      "id": "tuned-control",
+      "tags": ["auction", "control"],
+      "board": "harbor",
+      "players": 4,
+      "clusters": 150,
+      "candidate": { "kind": "heuristic", "id": "tuned-candidate" },
+      "field": [
+        { "kind": "heuristic", "id": "tuned-1" },
+        { "kind": "heuristic", "id": "tuned-2" },
+        { "kind": "heuristic", "id": "tuned-3" }
+      ]
+    },
+    {
+      "id": "no-deed-bid",
+      "tags": ["auction", "ablation"],
+      "board": "harbor",
+      "players": 4,
+      "clusters": 150,
+      "candidate": {
+        "kind": "heuristic",
+        "id": "tuned-candidate",
+        "params": { "bidFactor": 0 }
+      },
+      "field": [
+        { "kind": "heuristic", "id": "tuned-1" },
+        { "kind": "heuristic", "id": "tuned-2" },
+        { "kind": "heuristic", "id": "tuned-3" }
+      ]
+    }
+  ]
+}
