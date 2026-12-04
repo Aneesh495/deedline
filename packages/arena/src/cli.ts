@@ -13,7 +13,8 @@ import type { AgentSpec, GameSpec } from './specs.ts';
 import { wilson } from './stats.ts';
 import { train } from './train.ts';
 import { tune } from './tune.ts';
-import { runCampaign } from './campaign.ts';
+import { loadPlan, runCampaign } from './campaign.ts';
+import { writeSummary } from './summarize.ts';
 
 function args(argv: string[]): Record<string, string> {
   const out: Record<string, string> = {};
@@ -105,6 +106,12 @@ async function main(): Promise<void> {
     case 'campaign':
       if (!a.plan || !a.out) throw new Error('campaign needs --plan and --out');
       return runCampaign(a.plan, a.out, a);
+    case 'summarize': {
+      if (!a.plan || !a.dir) throw new Error('summarize needs --plan and --dir');
+      const s = writeSummary(a.dir, loadPlan(a.plan), a['run-id'] ?? 'unnamed', a.commit ?? 'unknown');
+      console.log(`H1 pooled ${s.h1.rate.toFixed(3)} [${s.h1.lo.toFixed(3)}, ${s.h1.hi.toFixed(3)}] pass=${s.h1.pass}; report in ${a.dir}/REPORT.md`);
+      return;
+    }
     default:
       console.error('usage: cli.ts simulate|train|tune|campaign [options]');
       process.exitCode = 2;

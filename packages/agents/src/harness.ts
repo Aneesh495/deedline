@@ -23,6 +23,7 @@ import {
   netWorth,
   newGame,
   observe,
+  propertyDef,
   stateHash,
   validate,
 } from '@deedline/engine';
@@ -59,6 +60,26 @@ export interface SeatRecord {
   kind: string;
 }
 
+export interface SeatStats {
+  /** Accepted trades this seat was a party to. */
+  trades: number;
+  offersMade: number;
+  buys: number;
+  auctionWins: number;
+  auctionSpend: number;
+  /** Deeds bought at auction below list price (sum of list minus paid). */
+  auctionDiscount: number;
+  builds: number;
+  mortgages: number;
+  debts: number;
+  /** Turn at which the seat went bankrupt, or null. */
+  outAtTurn: number | null;
+  /** Lowest cash seen after any command. */
+  minCash: number;
+  /** Turn at which the seat first owned a complete color set, or null. */
+  firstSetTurn: number | null;
+}
+
 export interface GameRecord {
   schema: 'deedline.gamerecord/1';
   gameId: string;
@@ -78,6 +99,8 @@ export interface GameRecord {
   finalCash: number[];
   finalNetWorth: number[];
   counts: Record<string, number>;
+  /** Per-seat activity, for ablations, coalition and liquidity studies. */
+  perSeat: SeatStats[];
   fallbacks: number;
   illegal: number;
   decisionMs: number[];
@@ -115,12 +138,78 @@ export function runGame(ctx: EngineContext, agents: Agent[], o: HarnessOptions):
   const offTurn = o.offTurnPerSeat ?? 6;
   const counterDepth = o.counterDepth ?? 2;
   let lastPolledTurn = -1;
+  const perSeat: SeatStats[] = agents.map(() => ({
+    trades: 0,
+    offersMade: 0,
+    buys: 0,
+    auctionWins: 0,
+    auctionSpend: 0,
+    auctionDiscount: 0,
+    builds: 0,
+    mortgages: 0,
+    debts: 0,
+    outAtTurn: null,
+    minCash: ctx.r.startingCash,
+    firstSetTurn: null,
+  }));
+  const tally = (ev: GameEvent[]): void => {
+    for (const e of ev) {
+      switch (e.e) {
+        case 'trade':
+          perSeat[e.from]!.trades++;
+          perSeat[e.to]!.trades++;
+          break;
+        case 'offer':
+          perSeat[e.from]!.offersMade++;
+          break;
+        case 'buy':
+          perSeat[e.seat]!.buys++;
+          break;
+        case 'auctionEnd':
+          if (e.winner >= 0) {
+            const st = perSeat[e.winner]!;
+            st.auctionWins++;
+            st.auctionSpend += e.amount;
+            if (e.item.kind === 'deed') st.auctionDiscount += propertyDef(ctx.b, e.item.space).price - e.amount;
+          }
+          break;
+        case 'build':
+        case 'place':
+          perSeat[e.seat]!.builds++;
+          break;
+        case 'mortgage':
+          perSeat[e.seat]!.mortgages++;
+          break;
+        case 'debt':
+          perSeat[e.seat]!.debts++;
+          break;
+        case 'bankrupt':
+          perSeat[e.seat]!.outAtTurn = s.turn;
+          break;
+        default:
+          break;
+      }
+    }
+    for (const p of s.players) {
+      const st = perSeat[p.seat]!;
+      if (!p.bankrupt && p.cash < st.minCash) st.minCash = p.cash;
+      if (st.firstSetTurn === null && !p.bankrupt) {
+        for (const g of ctx.b.groupIds) {
+          if (ctx.b.groupStreets.get(g)!.every((j) => s.props[j]!.owner === p.seat)) {
+            st.firstSetTurn = s.turn;
+            break;
+          }
+        }
+      }
+    }
+  };
 
   const doApply = (seat: Seat, a: Action): GameEvent[] => {
     const ev = apply(ctx, s, seat, a);
     commands++;
     if (o.record) actions.push({ seat, a });
     for (const e of ev) if (e.e in counts) counts[e.e]! += 1;
+    tally(ev);
     if (o.audit) {
       const bad = checkInvariants(ctx, s);
       if (bad.length) throw new Error(`invariant failure after command ${commands}: ${bad.join('; ')}`);
@@ -244,6 +333,7 @@ export function runGame(ctx: EngineContext, agents: Agent[], o: HarnessOptions):
     finalCash: s.players.map((p) => p.cash),
     finalNetWorth,
     counts,
+    perSeat,
     fallbacks,
     illegal,
     decisionMs: decisionMs.map((x) => Math.round(x)),

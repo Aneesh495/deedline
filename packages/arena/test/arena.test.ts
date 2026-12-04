@@ -48,8 +48,9 @@ describe('game execution', () => {
     const plan: Plan = {
       schema: 'deedline.plan/1',
       id: 'p',
+      protocol: 'test',
       seedGroup: 'g',
-      turnCap: 100,
+      roundCap: 25,
       models: {},
       matchups: [{ id: 'm', tags: [], board: 'harbor', players: 4, clusters: 3, candidate: { kind: 'random', id: 'cand' }, field: [1, 2, 3].map((k) => ({ kind: 'heuristic' as const, id: `f${k}` })) }],
     };

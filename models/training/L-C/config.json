@@ -1,0 +1,46 @@
+{
+  "runId": "L-C",
+  "seed": "train-C",
+  "outDir": "runs/L-C",
+  "lr": 0.001,
+  "batch": 256,
+  "lambda": 0.7,
+  "epsilonStart": 0.15,
+  "epsilonEnd": 0.02,
+  "boards": [
+    {
+      "id": "harbor",
+      "weight": 0.8
+    },
+    {
+      "id": "meridian",
+      "weight": 0.2
+    }
+  ],
+  "seatWeights": {
+    "2": 0.15,
+    "3": 0.2,
+    "4": 0.4,
+    "5": 0.1,
+    "6": 0.15
+  },
+  "league": {
+    "self": 0.5,
+    "heuristic": 0.35,
+    "checkpoint": 0.15
+  },
+  "workers": 7,
+  "roundCap": 150,
+  "bootstrapGames": 1200,
+  "selfplayGames": 4800,
+  "gamesPerIter": 48,
+  "hidden": [
+    128,
+    64
+  ],
+  "stepsPerIter": 40,
+  "bufferSize": 60000,
+  "keepBootstrap": 0.25,
+  "keepSelfplay": 0.35,
+  "checkpointEvery": 10
+}
