@@ -26,7 +26,8 @@ import type { Econ } from '../analysis/econ.ts';
 import type { Candidate, CandidateOptions } from '../candidates.ts';
 import { DEFAULT_CANDIDATES, decisionCandidates, managementCandidates } from '../candidates.ts';
 import { determinize } from '../determinize.ts';
-import { DEFAULT_HEURISTIC, HeuristicAgent } from '../heuristic.ts';
+import { HeuristicAgent } from '../heuristic.ts';
+import { TUNED_HEURISTIC } from '../tuned.ts';
 import type { NegotiationParams } from '../negotiation.ts';
 import { DealMemory, acceptable, bestDeal, dealKey } from '../negotiation.ts';
 import { OpponentModel } from '../opponent.ts';
@@ -37,6 +38,8 @@ import type { ValueModel } from './value.ts';
 export interface LearnedParams {
   epsilon: number;
   margin: number;
+  /** Include the tuned heuristic's choice as a margin-free candidate. */
+  heuristicPrior: boolean;
   trade: boolean;
   negotiation: NegotiationParams;
   modelOpponents: boolean;
@@ -47,6 +50,7 @@ export interface LearnedParams {
 export const DEFAULT_LEARNED: LearnedParams = {
   epsilon: 0,
   margin: 0.003,
+  heuristicPrior: true,
   trade: true,
   negotiation: { greed: 1.1, multiFactor: 0.55, minGain: 0.008, cashShare: 0.6, backoffTurns: 6 },
   modelOpponents: true,
@@ -70,7 +74,7 @@ export class LearnedAgent implements Agent {
   evaluations = 0;
   private seat: Seat = -1;
   private model: OpponentModel | null = null;
-  private helper = new HeuristicAgent('helper', DEFAULT_HEURISTIC);
+  private helper = new HeuristicAgent('helper', TUNED_HEURISTIC);
   private memory = new DealMemory();
   private sentKeys = new Map<number, string>();
   private proposedTurn = -1;
@@ -139,6 +143,15 @@ export class LearnedAgent implements Agent {
     }
     const proposal = this.proposal(e, d);
     if (proposal) cands.push({ a: proposal, stand: false });
+    // The heuristic's own choice is always a candidate and is exempt from the
+    // management margin: the network acts as a learned correction to a
+    // reasonable default rather than having to rediscover building and
+    // buying from nothing.
+    let prior: Action | null = null;
+    if (this.p.heuristicPrior) {
+      prior = this.helper.act(d);
+      if (prior && !cands.some((c) => sameAction(c.a, prior!))) cands.push({ a: prior, stand: prior.t === 'roll' || prior.t === 'endTurn' || prior.t === 'rollOrder' });
+    }
 
     if (cands.length === 0) return legal.mustAct ? safeFallback(legal) : null;
     if (cands.length === 1) {
@@ -160,7 +173,7 @@ export class LearnedAgent implements Agent {
         const after = this.afterstate(d.ctx, det, seat, c.a);
         v = after ? this.win(e, observe(after, seat), seat) : -1;
         // Optional management must clear a margin over standing pat.
-        if (isOptional(c.a)) v -= this.p.margin;
+        if (isOptional(c.a) && !(prior && sameAction(c.a, prior))) v -= this.p.margin;
       }
       values.push(v);
       if (v > bestV) {
@@ -237,6 +250,10 @@ export class LearnedAgent implements Agent {
     this.sentKeys.set(obs.nextOfferId, dealKey(a.to, a.give.spaces, a.take.spaces));
     this.model?.recordSent(obs.nextOfferId, a.to, this.p.negotiation.minGain * 2);
   }
+}
+
+function sameAction(a: Action | null, b: Action): boolean {
+  return !!a && JSON.stringify(a) === JSON.stringify(b);
 }
 
 function isOptional(a: Action): boolean {

@@ -263,9 +263,10 @@ export class HeuristicAgent implements Agent {
     const cash = obs.players[seat]!.cash;
     const cap = Math.min(value, cash - this.p.reserveFloor);
     if (legal.bid.min <= cap) {
-      // Bid in small steps; jump toward the cap when the opponent model expects
-      // the leader to go high anyway.
-      let amt = legal.bid.min;
+      // Raise by about a tenth of the remaining room to our cap (at least the
+      // minimum step) so bidding wars settle in a handful of bids; jump toward
+      // the cap when the opponent model expects the leader to go high anyway.
+      let amt = legal.bid.min + Math.max(0, Math.floor(((cap - legal.bid.min) * 0.1) / 5) * 5);
       if (this.p.modelOpponents && f.item.kind === 'deed' && f.leader >= 0 && this.model) {
         const exp = this.model.predictedMaxBid(f.leader, propertyDef(e.b, f.item.space).price);
         if (exp > amt && exp < cap) amt = Math.min(cap, Math.max(amt, Math.floor(exp * 0.9)));
