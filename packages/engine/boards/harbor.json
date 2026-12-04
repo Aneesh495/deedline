@@ -1,0 +1,867 @@
+{
+ "schema": "deedline.board/1",
+ "id": "harbor",
+ "version": "1.0.0",
+ "name": "Deedline Harbor",
+ "classicEconomy": true,
+ "currency": {
+  "symbol": "Đ",
+  "name": "deeds"
+ },
+ "spaces": [
+  {
+   "kind": "start",
+   "key": "launch",
+   "name": "Launch"
+  },
+  {
+   "kind": "street",
+   "key": "kelp-row",
+   "name": "Kelp Row",
+   "group": "mudflat",
+   "price": 60,
+   "rents": [
+    2,
+    10,
+    30,
+    90,
+    160,
+    250
+   ],
+   "houseCost": 50,
+   "mortgage": 30,
+   "unmortgage": 33
+  },
+  {
+   "kind": "deck",
+   "key": "commons-1",
+   "name": "Commons",
+   "deck": "commons"
+  },
+  {
+   "kind": "street",
+   "key": "gull-lane",
+   "name": "Gull Lane",
+   "group": "mudflat",
+   "price": 60,
+   "rents": [
+    4,
+    20,
+    60,
+    180,
+    320,
+    450
+   ],
+   "houseCost": 50,
+   "mortgage": 30,
+   "unmortgage": 33
+  },
+  {
+   "kind": "tax",
+   "key": "dock-levy",
+   "name": "Dock Levy",
+   "amount": 200
+  },
+  {
+   "kind": "transit",
+   "key": "north-ferry",
+   "name": "North Ferry",
+   "price": 200,
+   "rents": [
+    25,
+    50,
+    100,
+    200
+   ],
+   "mortgage": 100,
+   "unmortgage": 111
+  },
+  {
+   "kind": "street",
+   "key": "ferry-steps",
+   "name": "Ferry Steps",
+   "group": "tidewater",
+   "price": 100,
+   "rents": [
+    6,
+    30,
+    90,
+    270,
+    400,
+    550
+   ],
+   "houseCost": 50,
+   "mortgage": 50,
+   "unmortgage": 56
+  },
+  {
+   "kind": "deck",
+   "key": "fortune-1",
+   "name": "Fortune",
+   "deck": "fortune"
+  },
+  {
+   "kind": "street",
+   "key": "netmaker-street",
+   "name": "Netmaker Street",
+   "group": "tidewater",
+   "price": 100,
+   "rents": [
+    6,
+    30,
+    90,
+    270,
+    400,
+    550
+   ],
+   "houseCost": 50,
+   "mortgage": 50,
+   "unmortgage": 56
+  },
+  {
+   "kind": "street",
+   "key": "pier-walk",
+   "name": "Pier Walk",
+   "group": "tidewater",
+   "price": 120,
+   "rents": [
+    8,
+    40,
+    100,
+    300,
+    450,
+    600
+   ],
+   "houseCost": 50,
+   "mortgage": 60,
+   "unmortgage": 66
+  },
+  {
+   "kind": "jail",
+   "key": "lockup",
+   "name": "Lockup"
+  },
+  {
+   "kind": "street",
+   "key": "lamplight-way",
+   "name": "Lamplight Way",
+   "group": "lantern",
+   "price": 140,
+   "rents": [
+    10,
+    50,
+    150,
+    450,
+    625,
+    750
+   ],
+   "houseCost": 100,
+   "mortgage": 70,
+   "unmortgage": 77
+  },
+  {
+   "kind": "utility",
+   "key": "tidal-power",
+   "name": "Tidal Power",
+   "price": 150,
+   "multipliers": [
+    4,
+    10
+   ],
+   "mortgage": 75,
+   "unmortgage": 83
+  },
+  {
+   "kind": "street",
+   "key": "chandler-court",
+   "name": "Chandler Court",
+   "group": "lantern",
+   "price": 140,
+   "rents": [
+    10,
+    50,
+    150,
+    450,
+    625,
+    750
+   ],
+   "houseCost": 100,
+   "mortgage": 70,
+   "unmortgage": 77
+  },
+  {
+   "kind": "street",
+   "key": "rope-street",
+   "name": "Rope Street",
+   "group": "lantern",
+   "price": 160,
+   "rents": [
+    12,
+    60,
+    180,
+    500,
+    700,
+    900
+   ],
+   "houseCost": 100,
+   "mortgage": 80,
+   "unmortgage": 88
+  },
+  {
+   "kind": "transit",
+   "key": "canal-tram",
+   "name": "Canal Tram",
+   "price": 200,
+   "rents": [
+    25,
+    50,
+    100,
+    200
+   ],
+   "mortgage": 100,
+   "unmortgage": 111
+  },
+  {
+   "kind": "street",
+   "key": "spice-yard",
+   "name": "Spice Yard",
+   "group": "market",
+   "price": 180,
+   "rents": [
+    14,
+    70,
+    200,
+    550,
+    750,
+    950
+   ],
+   "houseCost": 100,
+   "mortgage": 90,
+   "unmortgage": 100
+  },
+  {
+   "kind": "deck",
+   "key": "commons-2",
+   "name": "Commons",
+   "deck": "commons"
+  },
+  {
+   "kind": "street",
+   "key": "weavers-row",
+   "name": "Weavers Row",
+   "group": "market",
+   "price": 180,
+   "rents": [
+    14,
+    70,
+    200,
+    550,
+    750,
+    950
+   ],
+   "houseCost": 100,
+   "mortgage": 90,
+   "unmortgage": 100
+  },
+  {
+   "kind": "street",
+   "key": "grain-exchange",
+   "name": "Grain Exchange",
+   "group": "market",
+   "price": 200,
+   "rents": [
+    16,
+    80,
+    220,
+    600,
+    800,
+    1000
+   ],
+   "houseCost": 100,
+   "mortgage": 100,
+   "unmortgage": 111
+  },
+  {
+   "kind": "rest",
+   "key": "plaza",
+   "name": "Plaza"
+  },
+  {
+   "kind": "street",
+   "key": "anvil-street",
+   "name": "Anvil Street",
+   "group": "foundry",
+   "price": 220,
+   "rents": [
+    18,
+    90,
+    250,
+    700,
+    875,
+    1050
+   ],
+   "houseCost": 150,
+   "mortgage": 110,
+   "unmortgage": 122
+  },
+  {
+   "kind": "deck",
+   "key": "fortune-2",
+   "name": "Fortune",
+   "deck": "fortune"
+  },
+  {
+   "kind": "street",
+   "key": "bellows-lane",
+   "name": "Bellows Lane",
+   "group": "foundry",
+   "price": 220,
+   "rents": [
+    18,
+    90,
+    250,
+    700,
+    875,
+    1050
+   ],
+   "houseCost": 150,
+   "mortgage": 110,
+   "unmortgage": 122
+  },
+  {
+   "kind": "street",
+   "key": "forge-square",
+   "name": "Forge Square",
+   "group": "foundry",
+   "price": 240,
+   "rents": [
+    20,
+    100,
+    300,
+    750,
+    925,
+    1100
+   ],
+   "houseCost": 150,
+   "mortgage": 120,
+   "unmortgage": 132
+  },
+  {
+   "kind": "transit",
+   "key": "harbor-rail",
+   "name": "Harbor Rail",
+   "price": 200,
+   "rents": [
+    25,
+    50,
+    100,
+    200
+   ],
+   "mortgage": 100,
+   "unmortgage": 111
+  },
+  {
+   "kind": "street",
+   "key": "cider-hill",
+   "name": "Cider Hill",
+   "group": "orchard",
+   "price": 260,
+   "rents": [
+    22,
+    110,
+    330,
+    800,
+    975,
+    1150
+   ],
+   "houseCost": 150,
+   "mortgage": 130,
+   "unmortgage": 143
+  },
+  {
+   "kind": "street",
+   "key": "pear-terrace",
+   "name": "Pear Terrace",
+   "group": "orchard",
+   "price": 260,
+   "rents": [
+    22,
+    110,
+    330,
+    800,
+    975,
+    1150
+   ],
+   "houseCost": 150,
+   "mortgage": 130,
+   "unmortgage": 143
+  },
+  {
+   "kind": "utility",
+   "key": "reservoir",
+   "name": "Reservoir",
+   "price": 150,
+   "multipliers": [
+    4,
+    10
+   ],
+   "mortgage": 75,
+   "unmortgage": 83
+  },
+  {
+   "kind": "street",
+   "key": "blossom-rise",
+   "name": "Blossom Rise",
+   "group": "orchard",
+   "price": 280,
+   "rents": [
+    24,
+    120,
+    360,
+    850,
+    1025,
+    1200
+   ],
+   "houseCost": 150,
+   "mortgage": 140,
+   "unmortgage": 154
+  },
+  {
+   "kind": "goToJail",
+   "key": "to-lockup",
+   "name": "Go to Lockup"
+  },
+  {
+   "kind": "street",
+   "key": "fern-avenue",
+   "name": "Fern Avenue",
+   "group": "garden",
+   "price": 300,
+   "rents": [
+    26,
+    130,
+    390,
+    900,
+    1100,
+    1275
+   ],
+   "houseCost": 200,
+   "mortgage": 150,
+   "unmortgage": 165
+  },
+  {
+   "kind": "street",
+   "key": "willow-crescent",
+   "name": "Willow Crescent",
+   "group": "garden",
+   "price": 300,
+   "rents": [
+    26,
+    130,
+    390,
+    900,
+    1100,
+    1275
+   ],
+   "houseCost": 200,
+   "mortgage": 150,
+   "unmortgage": 165
+  },
+  {
+   "kind": "deck",
+   "key": "commons-3",
+   "name": "Commons",
+   "deck": "commons"
+  },
+  {
+   "kind": "street",
+   "key": "glasshouse-park",
+   "name": "Glasshouse Park",
+   "group": "garden",
+   "price": 320,
+   "rents": [
+    28,
+    150,
+    450,
+    1000,
+    1200,
+    1400
+   ],
+   "houseCost": 200,
+   "mortgage": 160,
+   "unmortgage": 176
+  },
+  {
+   "kind": "transit",
+   "key": "skyline-cable",
+   "name": "Skyline Cable",
+   "price": 200,
+   "rents": [
+    25,
+    50,
+    100,
+    200
+   ],
+   "mortgage": 100,
+   "unmortgage": 111
+  },
+  {
+   "kind": "deck",
+   "key": "fortune-3",
+   "name": "Fortune",
+   "deck": "fortune"
+  },
+  {
+   "kind": "street",
+   "key": "lookout-heights",
+   "name": "Lookout Heights",
+   "group": "summit",
+   "price": 350,
+   "rents": [
+    35,
+    175,
+    500,
+    1100,
+    1300,
+    1500
+   ],
+   "houseCost": 200,
+   "mortgage": 175,
+   "unmortgage": 193
+  },
+  {
+   "kind": "tax",
+   "key": "yacht-duty",
+   "name": "Yacht Duty",
+   "amount": 100
+  },
+  {
+   "kind": "street",
+   "key": "crown-promenade",
+   "name": "Crown Promenade",
+   "group": "summit",
+   "price": 400,
+   "rents": [
+    50,
+    200,
+    600,
+    1400,
+    1700,
+    2000
+   ],
+   "houseCost": 200,
+   "mortgage": 200,
+   "unmortgage": 221
+  }
+ ],
+ "groups": [
+  {
+   "id": "mudflat",
+   "name": "Mudflat",
+   "color": "#8a6a4f"
+  },
+  {
+   "id": "tidewater",
+   "name": "Tidewater",
+   "color": "#5fb8c9"
+  },
+  {
+   "id": "lantern",
+   "name": "Lantern",
+   "color": "#d4669a"
+  },
+  {
+   "id": "market",
+   "name": "Market",
+   "color": "#e8913a"
+  },
+  {
+   "id": "foundry",
+   "name": "Foundry",
+   "color": "#c8413b"
+  },
+  {
+   "id": "orchard",
+   "name": "Orchard",
+   "color": "#e3c23c"
+  },
+  {
+   "id": "garden",
+   "name": "Garden",
+   "color": "#3f9e5d"
+  },
+  {
+   "id": "summit",
+   "name": "Summit",
+   "color": "#3a4fa3"
+  }
+ ],
+ "decks": {
+  "fortune": {
+   "id": "fortune",
+   "name": "Fortune",
+   "cards": [
+    {
+     "id": "F01",
+     "text": "A gala invitation arrives by gull. Advance to Crown Promenade.",
+     "effect": {
+      "type": "advanceTo",
+      "target": "crown-promenade"
+     }
+    },
+    {
+     "id": "F02",
+     "text": "Fair winds all the way round. Advance to Launch and collect your salary.",
+     "effect": {
+      "type": "advanceTo",
+      "target": "launch"
+     }
+    },
+    {
+     "id": "F03",
+     "text": "The foundry bell rings for you. Advance to Forge Square. Collect your salary if you pass Launch.",
+     "effect": {
+      "type": "advanceTo",
+      "target": "forge-square"
+     }
+    },
+    {
+     "id": "F04",
+     "text": "A lamplighter offers you a lift. Advance to Lamplight Way. Collect your salary if you pass Launch.",
+     "effect": {
+      "type": "advanceTo",
+      "target": "lamplight-way"
+     }
+    },
+    {
+     "id": "F05",
+     "text": "Catch the next departure. Advance to the nearest transit line. If nobody owns it you may buy it; if someone does, pay them twice the usual fare.",
+     "effect": {
+      "type": "advanceToNearest",
+      "kind": "transit"
+     }
+    },
+    {
+     "id": "F06",
+     "text": "Your connection is leaving now. Advance to the nearest transit line. If nobody owns it you may buy it; if someone does, pay them twice the usual fare.",
+     "effect": {
+      "type": "advanceToNearest",
+      "kind": "transit"
+     }
+    },
+    {
+     "id": "F07",
+     "text": "The grid needs a hand. Advance to the nearest utility. If nobody owns it you may buy it; if someone does, roll the dice and pay them ten times the total.",
+     "effect": {
+      "type": "advanceToNearest",
+      "kind": "utility"
+     }
+    },
+    {
+     "id": "F08",
+     "text": "Your fishing co-op pays a dividend. Collect 50.",
+     "effect": {
+      "type": "receive",
+      "amount": 50
+     }
+    },
+    {
+     "id": "F09",
+     "text": "A friendly constable owes you one. Keep this card to leave the Lockup for free, or trade it.",
+     "effect": {
+      "type": "jailCard"
+     }
+    },
+    {
+     "id": "F10",
+     "text": "You forgot your umbrella. Go back three spaces.",
+     "effect": {
+      "type": "moveBack",
+      "steps": 3
+     }
+    },
+    {
+     "id": "F11",
+     "text": "Caught fishing without a license. Go directly to the Lockup. Do not pass Launch and do not collect salary.",
+     "effect": {
+      "type": "goToJail"
+     }
+    },
+    {
+     "id": "F12",
+     "text": "Storm season. Repair your buildings: pay 25 for each house and 100 for each hotel.",
+     "effect": {
+      "type": "repairs",
+      "perHouse": 25,
+      "perHotel": 100
+     }
+    },
+    {
+     "id": "F13",
+     "text": "Your skiff blocked the slipway. Pay a 15 fine.",
+     "effect": {
+      "type": "pay",
+      "amount": 15
+     }
+    },
+    {
+     "id": "F14",
+     "text": "Take an excursion on the North Ferry. Collect your salary if you pass Launch.",
+     "effect": {
+      "type": "advanceTo",
+      "target": "north-ferry"
+     }
+    },
+    {
+     "id": "F15",
+     "text": "You are elected harbor commissioner. Pay each player 50.",
+     "effect": {
+      "type": "payEachPlayer",
+      "amount": 50
+     }
+    },
+    {
+     "id": "F16",
+     "text": "Your boatyard loan comes due in your favor. Collect 150.",
+     "effect": {
+      "type": "receive",
+      "amount": 150
+     }
+    }
+   ]
+  },
+  "commons": {
+   "id": "commons",
+   "name": "Commons",
+   "cards": [
+    {
+     "id": "C01",
+     "text": "You row the regatta course and win. Advance to Launch and collect your salary.",
+     "effect": {
+      "type": "advanceTo",
+      "target": "launch"
+     }
+    },
+    {
+     "id": "C02",
+     "text": "The harbor bank finds a ledger error in your favor. Collect 200.",
+     "effect": {
+      "type": "receive",
+      "amount": 200
+     }
+    },
+    {
+     "id": "C03",
+     "text": "The vet patches up your harbor cat. Pay 50.",
+     "effect": {
+      "type": "pay",
+      "amount": 50
+     }
+    },
+    {
+     "id": "C04",
+     "text": "You sell your share of the fish market stall. Collect 50.",
+     "effect": {
+      "type": "receive",
+      "amount": 50
+     }
+    },
+    {
+     "id": "C05",
+     "text": "The neighborhood vouches for you. Keep this card to leave the Lockup for free, or trade it.",
+     "effect": {
+      "type": "jailCard"
+     }
+    },
+    {
+     "id": "C06",
+     "text": "Your fireworks scared the gulls. Go directly to the Lockup. Do not pass Launch and do not collect salary.",
+     "effect": {
+      "type": "goToJail"
+     }
+    },
+    {
+     "id": "C07",
+     "text": "Your harvest festival raffle pays out. Collect 100.",
+     "effect": {
+      "type": "receive",
+      "amount": 100
+     }
+    },
+    {
+     "id": "C08",
+     "text": "The tax office returns an overpayment. Collect 20.",
+     "effect": {
+      "type": "receive",
+      "amount": 20
+     }
+    },
+    {
+     "id": "C09",
+     "text": "You host the dock potluck. Collect 10 from every player.",
+     "effect": {
+      "type": "collectFromEachPlayer",
+      "amount": 10
+     }
+    },
+    {
+     "id": "C10",
+     "text": "Your sea-wall bond matures. Collect 100.",
+     "effect": {
+      "type": "receive",
+      "amount": 100
+     }
+    },
+    {
+     "id": "C11",
+     "text": "The clinic sends its bill. Pay 100.",
+     "effect": {
+      "type": "pay",
+      "amount": 100
+     }
+    },
+    {
+     "id": "C12",
+     "text": "Sailing school tuition is due. Pay 50.",
+     "effect": {
+      "type": "pay",
+      "amount": 50
+     }
+    },
+    {
+     "id": "C13",
+     "text": "You consult on a lighthouse refit. Collect 25.",
+     "effect": {
+      "type": "receive",
+      "amount": 25
+     }
+    },
+    {
+     "id": "C14",
+     "text": "The quay needs resurfacing. Pay 40 for each house and 115 for each hotel.",
+     "effect": {
+      "type": "repairs",
+      "perHouse": 40,
+      "perHotel": 115
+     }
+    },
+    {
+     "id": "C15",
+     "text": "Second place in the sandcastle contest. Collect 10.",
+     "effect": {
+      "type": "receive",
+      "amount": 10
+     }
+    },
+    {
+     "id": "C16",
+     "text": "A distant aunt leaves you her rowboat fund. Collect 100.",
+     "effect": {
+      "type": "receive",
+      "amount": 100
+     }
+    }
+   ]
+  }
+ }
+}
