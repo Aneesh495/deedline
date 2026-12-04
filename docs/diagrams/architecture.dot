@@ -1,0 +1,36 @@
+digraph Architecture {
+  graph [rankdir=TB, bgcolor="white", pad=0.24, nodesep=0.36, ranksep=0.42, fontname="Helvetica", labelloc=t, fontsize=16, label="Deedline | architecture as built"];
+  node [shape=box, style="rounded,filled", color="#244366", fillcolor="#edf4fb", fontcolor="#172a40", fontname="Helvetica", fontsize=11, margin="0.16,0.08"];
+  edge [color="#4a6a8b", arrowsize=0.7, fontname="Helvetica", fontsize=9];
+
+  boards [label="Board and rule data\nboards/*.json, rules.ts (classic-2025, variant)"];
+  engine [label="@deedline/engine\nstate, continuation stack, ledger,\nlegality, projection, journal", fillcolor="#dff0e4"];
+  oracle [label="@deedline/oracle\nindependent legality and\nevent-stream ledger audit", fillcolor="#fbeee0"];
+  agents [label="@deedline/agents\nheuristic, search, learned value agent,\nnegotiation, opponent model"];
+  nn [label="@deedline/nn\nMLP, Adam, content-addressed models"];
+  arena [label="@deedline/arena\nworker pool, tuning, self-play training,\ncampaigns, summaries"];
+  server [label="@deedline/server\nrooms, seats, timers, bots,\njournal persistence, replay API"];
+  protocol [label="@deedline/protocol\nvalidated wire messages"];
+  client [label="@deedline/client\nReact UI: lobby, board, deal builder,\ndebt wizard, replay, pass-and-play"];
+  verifier [label="@deedline/verifier\nbundle integrity, replay probes,\nrecomputed endpoints, negative controls", fillcolor="#fbeee0"];
+  models [label="models/*.model.json\n(trained from scratch)", shape=note];
+  evidence [label="evidence/<RUN_ID>\nraw records and manifests", shape=folder];
+
+  boards -> engine;
+  engine -> agents;
+  nn -> agents;
+  agents -> arena;
+  arena -> models [label="train"];
+  models -> agents [style=dashed, label="load by id"];
+  engine -> server;
+  agents -> server [label="bots"];
+  protocol -> server;
+  protocol -> client;
+  engine -> client [label="projection types,\nlocal play"];
+  server -> client [label="WebSocket", dir=both];
+  arena -> evidence [label="campaign"];
+  evidence -> verifier;
+  engine -> verifier [label="replay"];
+  oracle -> verifier [label="audit"];
+  oracle -> engine [style=dashed, label="differential tests", constraint=false];
+}

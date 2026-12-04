@@ -1,0 +1,25 @@
+digraph Lineage {
+  graph [rankdir=LR, bgcolor="white", pad=0.24, fontname="Helvetica", labelloc=t, fontsize=16, label="Evidence lineage: from source commit to verdict"];
+  node [shape=box, style="rounded,filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=10];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9];
+
+  commit [label="pushed source commit\n(clean tree)"];
+  plan [label="plans/eval-v1.json\n(frozen, hashed)"];
+  models [label="models/L-*.model.json\n(content ids in plan)"];
+  campaign [label="campaign/games/*.jsonl.gz\nraw records with command lists"];
+  summary [label="SUMMARY.json, REPORT.md\n(arena summarizer)"];
+  acceptance [label="ACCEPTANCE.json\n(claims)"];
+  manifest [label="MANIFEST.json\n(sha256 of every file)"];
+  verifier [label="verifier (separate code):\nsource + plan + model identity,\nrow completeness, replay probes,\nagent re-execution, re-training,\nrecomputed endpoints", fillcolor="#fbeee0"];
+  negative [label="negative controls:\ntampered copies must be rejected"];
+  verdict [label="VERIFY.json verdict", fillcolor="#dff0e4"];
+
+  commit -> plan -> campaign;
+  models -> campaign;
+  campaign -> summary -> acceptance -> manifest;
+  campaign -> manifest;
+  manifest -> verifier;
+  commit -> verifier [label="trusted checkout"];
+  verifier -> verdict;
+  verifier -> negative [label="same CLI as subprocess"];
+}

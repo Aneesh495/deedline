@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: Lineage Pages: 1 -->
+<svg width="1466pt" height="210pt"
+ viewBox="0.00 0.00 1466.00 210.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 192.78)">
+<title>Lineage</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-192.78 1448.78,-192.78 1448.78,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="715.75" y="-156.3" font-family="Helvetica,sans-Serif" font-size="16.00">Evidence lineage: from source commit to verdict</text>
+<!-- commit -->
+<g id="node1" class="node">
+<title>commit</title>
+<path fill="#edf4fb" stroke="#244366" d="M103,-63C103,-63 12,-63 12,-63 6,-63 0,-57 0,-51 0,-51 0,-39 0,-39 0,-33 6,-27 12,-27 12,-27 103,-27 103,-27 109,-27 115,-33 115,-39 115,-39 115,-51 115,-51 115,-57 109,-63 103,-63"/>
+<text xml:space="preserve" text-anchor="middle" x="57.5" y="-46.75" font-family="Helvetica,sans-Serif" font-size="10.00">pushed source commit</text>
+<text xml:space="preserve" text-anchor="middle" x="57.5" y="-35.5" font-family="Helvetica,sans-Serif" font-size="10.00">(clean tree)</text>
+</g>
+<!-- plan -->
+<g id="node2" class="node">
+<title>plan</title>
+<path fill="#edf4fb" stroke="#244366" d="M243.75,-97C243.75,-97 173,-97 173,-97 167,-97 161,-91 161,-85 161,-85 161,-73 161,-73 161,-67 167,-61 173,-61 173,-61 243.75,-61 243.75,-61 249.75,-61 255.75,-67 255.75,-73 255.75,-73 255.75,-85 255.75,-85 255.75,-91 249.75,-97 243.75,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="208.38" y="-80.75" font-family="Helvetica,sans-Serif" font-size="10.00">plans/eval&#45;v1.json</text>
+<text xml:space="preserve" text-anchor="middle" x="208.38" y="-69.5" font-family="Helvetica,sans-Serif" font-size="10.00">(frozen, hashed)</text>
+</g>
+<!-- commit&#45;&gt;plan -->
+<g id="edge1" class="edge">
+<title>commit&#45;&gt;plan</title>
+<path fill="none" stroke="#4a6a8b" d="M115.21,-57.95C126.42,-60.51 138.21,-63.2 149.47,-65.77"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="148.5,-69.14 159.03,-67.96 150.06,-62.32 148.5,-69.14"/>
+</g>
+<!-- verifier -->
+<g id="node8" class="node">
+<title>verifier</title>
+<path fill="#fbeee0" stroke="#244366" d="M1119.25,-77.12C1119.25,-77.12 980.25,-77.12 980.25,-77.12 974.25,-77.12 968.25,-71.12 968.25,-65.12 968.25,-65.12 968.25,-24.88 968.25,-24.88 968.25,-18.88 974.25,-12.88 980.25,-12.88 980.25,-12.88 1119.25,-12.88 1119.25,-12.88 1125.25,-12.88 1131.25,-18.88 1131.25,-24.88 1131.25,-24.88 1131.25,-65.12 1131.25,-65.12 1131.25,-71.12 1125.25,-77.12 1119.25,-77.12"/>
+<text xml:space="preserve" text-anchor="middle" x="1049.75" y="-63.62" font-family="Helvetica,sans-Serif" font-size="10.00">verifier (separate code):</text>
+<text xml:space="preserve" text-anchor="middle" x="1049.75" y="-52.38" font-family="Helvetica,sans-Serif" font-size="10.00">source + plan + model identity,</text>
+<text xml:space="preserve" text-anchor="middle" x="1049.75" y="-41.12" font-family="Helvetica,sans-Serif" font-size="10.00">row completeness, replay probes,</text>
+<text xml:space="preserve" text-anchor="middle" x="1049.75" y="-29.88" font-family="Helvetica,sans-Serif" font-size="10.00">agent re&#45;execution, re&#45;training,</text>
+<text xml:space="preserve" text-anchor="middle" x="1049.75" y="-18.62" font-family="Helvetica,sans-Serif" font-size="10.00">recomputed endpoints</text>
+</g>
+<!-- commit&#45;&gt;verifier -->
+<g id="edge9" class="edge">
+<title>commit&#45;&gt;verifier</title>
+<path fill="none" stroke="#4a6a8b" d="M115.32,-38.26C143.04,-35.53 176.91,-33 207.38,-33 207.38,-33 207.38,-33 878.5,-33 903.81,-33 931.18,-34.34 956.43,-36.12"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="956.12,-39.6 966.35,-36.85 956.64,-32.62 956.12,-39.6"/>
+<text xml:space="preserve" text-anchor="middle" x="568.62" y="-34.2" font-family="Helvetica,sans-Serif" font-size="9.00">trusted checkout</text>
+</g>
+<!-- campaign -->
+<g id="node4" class="node">
+<title>campaign</title>
+<path fill="#edf4fb" stroke="#244366" d="M444.5,-112C444.5,-112 313.75,-112 313.75,-112 307.75,-112 301.75,-106 301.75,-100 301.75,-100 301.75,-88 301.75,-88 301.75,-82 307.75,-76 313.75,-76 313.75,-76 444.5,-76 444.5,-76 450.5,-76 456.5,-82 456.5,-88 456.5,-88 456.5,-100 456.5,-100 456.5,-106 450.5,-112 444.5,-112"/>
+<text xml:space="preserve" text-anchor="middle" x="379.12" y="-95.75" font-family="Helvetica,sans-Serif" font-size="10.00">campaign/games/*.jsonl.gz</text>
+<text xml:space="preserve" text-anchor="middle" x="379.12" y="-84.5" font-family="Helvetica,sans-Serif" font-size="10.00">raw records with command lists</text>
+</g>
+<!-- plan&#45;&gt;campaign -->
+<g id="edge2" class="edge">
+<title>plan&#45;&gt;campaign</title>
+<path fill="none" stroke="#4a6a8b" d="M255.93,-83.14C266.58,-84.08 278.24,-85.12 289.99,-86.17"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="289.49,-89.63 299.76,-87.03 290.11,-82.66 289.49,-89.63"/>
+</g>
+<!-- models -->
+<g id="node3" class="node">
+<title>models</title>
+<path fill="#edf4fb" stroke="#244366" d="M252.75,-151C252.75,-151 164,-151 164,-151 158,-151 152,-145 152,-139 152,-139 152,-127 152,-127 152,-121 158,-115 164,-115 164,-115 252.75,-115 252.75,-115 258.75,-115 264.75,-121 264.75,-127 264.75,-127 264.75,-139 264.75,-139 264.75,-145 258.75,-151 252.75,-151"/>
+<text xml:space="preserve" text-anchor="middle" x="208.38" y="-134.75" font-family="Helvetica,sans-Serif" font-size="10.00">models/L&#45;*.model.json</text>
+<text xml:space="preserve" text-anchor="middle" x="208.38" y="-123.5" font-family="Helvetica,sans-Serif" font-size="10.00">(content ids in plan)</text>
+</g>
+<!-- models&#45;&gt;campaign -->
+<g id="edge3" class="edge">
+<title>models&#45;&gt;campaign</title>
+<path fill="none" stroke="#4a6a8b" d="M265.1,-120.12C273.17,-118.26 281.65,-116.3 290.17,-114.33"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="290.95,-117.74 299.9,-112.08 289.37,-110.92 290.95,-117.74"/>
+</g>
+<!-- summary -->
+<g id="node5" class="node">
+<title>summary</title>
+<path fill="#edf4fb" stroke="#244366" d="M631.75,-139C631.75,-139 505.5,-139 505.5,-139 499.5,-139 493.5,-133 493.5,-127 493.5,-127 493.5,-115 493.5,-115 493.5,-109 499.5,-103 505.5,-103 505.5,-103 631.75,-103 631.75,-103 637.75,-103 643.75,-109 643.75,-115 643.75,-115 643.75,-127 643.75,-127 643.75,-133 637.75,-139 631.75,-139"/>
+<text xml:space="preserve" text-anchor="middle" x="568.62" y="-122.75" font-family="Helvetica,sans-Serif" font-size="10.00">SUMMARY.json, REPORT.md</text>
+<text xml:space="preserve" text-anchor="middle" x="568.62" y="-111.5" font-family="Helvetica,sans-Serif" font-size="10.00">(arena summarizer)</text>
+</g>
+<!-- campaign&#45;&gt;summary -->
+<g id="edge4" class="edge">
+<title>campaign&#45;&gt;summary</title>
+<path fill="none" stroke="#4a6a8b" d="M456.93,-105.06C465.13,-106.24 473.52,-107.45 481.82,-108.64"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="481.16,-112.09 491.56,-110.05 482.16,-105.16 481.16,-112.09"/>
+</g>
+<!-- manifest -->
+<g id="node7" class="node">
+<title>manifest</title>
+<path fill="#edf4fb" stroke="#244366" d="M919.25,-97C919.25,-97 835.75,-97 835.75,-97 829.75,-97 823.75,-91 823.75,-85 823.75,-85 823.75,-73 823.75,-73 823.75,-67 829.75,-61 835.75,-61 835.75,-61 919.25,-61 919.25,-61 925.25,-61 931.25,-67 931.25,-73 931.25,-73 931.25,-85 931.25,-85 931.25,-91 925.25,-97 919.25,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="877.5" y="-80.75" font-family="Helvetica,sans-Serif" font-size="10.00">MANIFEST.json</text>
+<text xml:space="preserve" text-anchor="middle" x="877.5" y="-69.5" font-family="Helvetica,sans-Serif" font-size="10.00">(sha256 of every file)</text>
+</g>
+<!-- campaign&#45;&gt;manifest -->
+<g id="edge7" class="edge">
+<title>campaign&#45;&gt;manifest</title>
+<path fill="none" stroke="#4a6a8b" d="M456.87,-91.68C554.34,-88.74 720.8,-83.71 812.03,-80.95"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="811.9,-84.45 821.79,-80.65 811.69,-77.46 811.9,-84.45"/>
+</g>
+<!-- acceptance -->
+<g id="node6" class="node">
+<title>acceptance</title>
+<path fill="#edf4fb" stroke="#244366" d="M774.75,-139C774.75,-139 692.75,-139 692.75,-139 686.75,-139 680.75,-133 680.75,-127 680.75,-127 680.75,-115 680.75,-115 680.75,-109 686.75,-103 692.75,-103 692.75,-103 774.75,-103 774.75,-103 780.75,-103 786.75,-109 786.75,-115 786.75,-115 786.75,-127 786.75,-127 786.75,-133 780.75,-139 774.75,-139"/>
+<text xml:space="preserve" text-anchor="middle" x="733.75" y="-122.75" font-family="Helvetica,sans-Serif" font-size="10.00">ACCEPTANCE.json</text>
+<text xml:space="preserve" text-anchor="middle" x="733.75" y="-111.5" font-family="Helvetica,sans-Serif" font-size="10.00">(claims)</text>
+</g>
+<!-- summary&#45;&gt;acceptance -->
+<g id="edge5" class="edge">
+<title>summary&#45;&gt;acceptance</title>
+<path fill="none" stroke="#4a6a8b" d="M644.03,-121C652.37,-121 660.8,-121 668.99,-121"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="668.85,-124.5 678.85,-121 668.85,-117.5 668.85,-124.5"/>
+</g>
+<!-- acceptance&#45;&gt;manifest -->
+<g id="edge6" class="edge">
+<title>acceptance&#45;&gt;manifest</title>
+<path fill="none" stroke="#4a6a8b" d="M787.13,-105.48C795.36,-103.04 803.94,-100.5 812.39,-98"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="813.34,-101.36 821.94,-95.17 811.35,-94.65 813.34,-101.36"/>
+</g>
+<!-- manifest&#45;&gt;verifier -->
+<g id="edge8" class="edge">
+<title>manifest&#45;&gt;verifier</title>
+<path fill="none" stroke="#4a6a8b" d="M931.43,-68.43C939.6,-66.8 948.23,-65.07 956.96,-63.33"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="957.43,-66.81 966.55,-61.42 956.06,-59.94 957.43,-66.81"/>
+</g>
+<!-- negative -->
+<g id="node9" class="node">
+<title>negative</title>
+<path fill="#edf4fb" stroke="#244366" d="M1419.5,-90C1419.5,-90 1279.75,-90 1279.75,-90 1273.75,-90 1267.75,-84 1267.75,-78 1267.75,-78 1267.75,-66 1267.75,-66 1267.75,-60 1273.75,-54 1279.75,-54 1279.75,-54 1419.5,-54 1419.5,-54 1425.5,-54 1431.5,-60 1431.5,-66 1431.5,-66 1431.5,-78 1431.5,-78 1431.5,-84 1425.5,-90 1419.5,-90"/>
+<text xml:space="preserve" text-anchor="middle" x="1349.62" y="-73.75" font-family="Helvetica,sans-Serif" font-size="10.00">negative controls:</text>
+<text xml:space="preserve" text-anchor="middle" x="1349.62" y="-62.5" font-family="Helvetica,sans-Serif" font-size="10.00">tampered copies must be rejected</text>
+</g>
+<!-- verifier&#45;&gt;negative -->
+<g id="edge11" class="edge">
+<title>verifier&#45;&gt;negative</title>
+<path fill="none" stroke="#4a6a8b" d="M1131.36,-52.31C1169.86,-55.8 1216.14,-59.99 1256.08,-63.61"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="1255.65,-67.09 1265.93,-64.5 1256.28,-60.12 1255.65,-67.09"/>
+<text xml:space="preserve" text-anchor="middle" x="1199.5" y="-63.7" font-family="Helvetica,sans-Serif" font-size="9.00">same CLI as subprocess</text>
+</g>
+<!-- verdict -->
+<g id="node10" class="node">
+<title>verdict</title>
+<path fill="#dff0e4" stroke="#244366" d="M1389.88,-36C1389.88,-36 1309.38,-36 1309.38,-36 1303.38,-36 1297.38,-30 1297.38,-24 1297.38,-24 1297.38,-12 1297.38,-12 1297.38,-6 1303.38,0 1309.38,0 1309.38,0 1389.88,0 1389.88,0 1395.88,0 1401.88,-6 1401.88,-12 1401.88,-12 1401.88,-24 1401.88,-24 1401.88,-30 1395.88,-36 1389.88,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="1349.62" y="-14.12" font-family="Helvetica,sans-Serif" font-size="10.00">VERIFY.json verdict</text>
+</g>
+<!-- verifier&#45;&gt;verdict -->
+<g id="edge10" class="edge">
+<title>verifier&#45;&gt;verdict</title>
+<path fill="none" stroke="#4a6a8b" d="M1131.36,-37.69C1179.86,-33.3 1240.7,-27.78 1285.66,-23.71"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="1285.87,-27.2 1295.51,-22.81 1285.24,-20.23 1285.87,-27.2"/>
+</g>
+</g>
+</svg>

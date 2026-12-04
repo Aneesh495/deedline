@@ -1,0 +1,21 @@
+digraph SelfPlay {
+  graph [rankdir=TB, bgcolor="white", pad=0.24, nodesep=0.3, ranksep=0.35, fontname="Helvetica", labelloc=t, fontsize=16, label="Self-play training loop (one run)"];
+  node [shape=box, style="rounded,filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=10];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9];
+
+  init [label="random initialization\nMlp(441 -> 128 -> 64 -> 6), seed init:<run seed>"];
+  boot [label="stage 1: 1,200 games among heuristic styles\nturn-start observations labeled with the winner"];
+  league [label="league draw (seeded):\n50% all current network, 35% vs heuristic styles,\n15% vs recent checkpoints; boards, seat counts"];
+  play [label="worker pool plays 48 games\nlearned seats record chosen afterstates\nand their own predictions"];
+  td [label="TD(lambda = 0.7) targets backward from the\nobserved winner; capped games give no targets"];
+  buffer [label="replay buffer (60,000 samples, ring)"];
+  sgd [label="40 Adam steps, batch 256,\nmasked softmax cross-entropy, clipping"];
+  ckpt [label="every 10 iterations: model + optimizer +\nRNG + buffer written atomically (latest.json)"];
+  final [label="final.model.json\ncontent id = SHA-256(spec + weights)", fillcolor="#dff0e4"];
+
+  init -> boot -> buffer;
+  buffer -> sgd -> ckpt;
+  ckpt -> league [label="next iteration"];
+  league -> play -> td -> buffer;
+  ckpt -> final [label="6,000 games"];
+}

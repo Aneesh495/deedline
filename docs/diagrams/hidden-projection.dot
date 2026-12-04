@@ -1,0 +1,16 @@
+digraph Hidden {
+  graph [rankdir=LR, bgcolor="white", pad=0.24, fontname="Helvetica", labelloc=t, fontsize=16, label="Hidden information and how agents sample it"];
+  node [shape=record, style="rounded,filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=10];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9];
+
+  full [label="{Canonical state|rng words (future dice)|deck order of never-seen cards|every open offer|sealed shortage counts}", fillcolor="#fbeee0"];
+  public [label="{Projection for seat s|deck: size, unseen count, returned tail|offers where s is a party|shortage: who answered, own count|everything on the table}", fillcolor="#dff0e4"];
+  sample [label="{Determinized world k|unseen cards: random permutation\nfrom the agent's generator|fresh rng words|answered claims: 0}"];
+  eval [label="{Evaluation|afterstate value (learned)\nrollouts with common worlds (search)}"];
+  test [label="{Invariance test|shuffle hidden part, new rng:\nobserve() identical for every seat}", fillcolor="#fff6df"];
+
+  full -> public [label="observe()"];
+  public -> sample [label="determinize()"];
+  sample -> eval;
+  full -> test [style=dashed]; public -> test [style=dashed];
+}

@@ -1,0 +1,19 @@
+digraph Ownership {
+  graph [rankdir=LR, bgcolor="white", pad=0.24, fontname="Helvetica", labelloc=t, fontsize=16, label="Who owns which state"];
+  node [shape=record, style="rounded,filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=10];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9];
+
+  canonical [label="{GameState (Room owns the only copy)|rng: private generator words|decks: queue + unseen count|players, props, bank ledger, stock|stack: continuation frames|offers: all open trade offers}", fillcolor="#dff0e4"];
+  journal [label="{Journal (Room appends)|header: rules, board hash, seed commitment|entries: (n, seat, action, state hash)|reveal: seed + salt after the game}"];
+  obs [label="{Observation per seat (derived, never stored)|cash, deeds, buildings, positions|deck sizes, known returned tail|own offers only|sealed shortage claims}"];
+  client [label="{Client view (browser owns)|latest Observation + LegalSet|event log (bounded)|token in localStorage}"];
+  agent [label="{Agent memory (bot owns)|opponent model from public events|deal memory (refused offers)}"];
+  det [label="{Determinized sample (search owns, throwaway)|unseen cards shuffled from the agent's own generator|fresh dice stream}"];
+
+  canonical -> journal [label="apply() then append"];
+  canonical -> obs [label="observe(state, seat)"];
+  obs -> client [label="state message"];
+  obs -> agent [label="act(obs, legal)"];
+  obs -> det [label="determinize()"];
+  journal -> canonical [label="replay / restore", style=dashed];
+}

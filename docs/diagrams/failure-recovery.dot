@@ -1,0 +1,25 @@
+digraph Failure {
+  graph [rankdir=TB, bgcolor="white", pad=0.24, nodesep=0.3, ranksep=0.35, fontname="Helvetica", labelloc=t, fontsize=16, label="Failure handling outside live rooms"];
+  node [shape=box, style="rounded,filled", color="#244366", fillcolor="#edf4fb", fontname="Helvetica", fontsize=10];
+  edge [color="#4a6a8b", fontname="Helvetica", fontsize=9];
+
+  agentErr [label="agent throws or returns an illegal command"];
+  fallback [label="safeFallback(legal): decline, pass, pay,\ncheapest raise step; counted per game", fillcolor="#dff0e4"];
+  workerCrash [label="worker thread crashes"];
+  replace [label="pool replaces the worker;\ngame reported failed, counted as attempted"];
+  trainKill [label="training process killed"];
+  resume [label="--resume from latest.json:\nidentical continuation (tested)", fillcolor="#dff0e4"];
+  badModel [label="model file altered or wrong encoder"];
+  refuse [label="loadModel / NetValue.check refuse;\nexpert bot falls back to search"];
+  badSnap [label="snapshot tampered or oversized"];
+  replayJ [label="readSnapshot rejects; restore\nreplays the full journal instead"];
+  stall [label="game does not end"];
+  cap [label="arena turn cap: status capped,\nno winner, censored in statistics", fillcolor="#fff6df"];
+
+  agentErr -> fallback;
+  workerCrash -> replace;
+  trainKill -> resume;
+  badModel -> refuse;
+  badSnap -> replayJ;
+  stall -> cap;
+}

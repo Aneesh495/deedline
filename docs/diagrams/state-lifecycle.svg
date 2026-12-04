@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: Lifecycle Pages: 1 -->
+<svg width="980pt" height="179pt"
+ viewBox="0.00 0.00 980.00 179.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 161.87)">
+<title>Lifecycle</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-161.87 962.32,-161.87 962.32,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="472.52" y="-125.39" font-family="Helvetica,sans-Serif" font-size="16.00">Room and game lifecycle</text>
+<!-- lobby -->
+<g id="node1" class="node">
+<title>lobby</title>
+<ellipse fill="#edf4fb" stroke="#244366" cx="39.64" cy="-63.52" rx="39.64" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="39.64" y="-59.65" font-family="Helvetica,sans-Serif" font-size="10.00">room: lobby</text>
+</g>
+<!-- lobby&#45;&gt;lobby -->
+<g id="edge1" class="edge">
+<title>lobby&#45;&gt;lobby</title>
+<path fill="none" stroke="#4a6a8b" d="M23.84,-80.19C20.33,-90.15 25.6,-99.52 39.64,-99.52 47.98,-99.52 53.23,-96.22 55.38,-91.45"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="58.88,-91.72 55.44,-81.7 51.88,-91.68 58.88,-91.72"/>
+<text xml:space="preserve" text-anchor="middle" x="39.64" y="-110.47" font-family="Helvetica,sans-Serif" font-size="9.00">join, add bot,</text>
+<text xml:space="preserve" text-anchor="middle" x="39.64" y="-100.72" font-family="Helvetica,sans-Serif" font-size="9.00">settings</text>
+</g>
+<!-- order -->
+<g id="node2" class="node">
+<title>order</title>
+<ellipse fill="#edf4fb" stroke="#244366" cx="242.01" cy="-63.52" rx="62.23" ry="29.52"/>
+<text xml:space="preserve" text-anchor="middle" x="242.01" y="-70.9" font-family="Helvetica,sans-Serif" font-size="10.00">game: order</text>
+<text xml:space="preserve" text-anchor="middle" x="242.01" y="-59.65" font-family="Helvetica,sans-Serif" font-size="10.00">(roll for first turn,</text>
+<text xml:space="preserve" text-anchor="middle" x="242.01" y="-48.4" font-family="Helvetica,sans-Serif" font-size="10.00">ties re&#45;roll)</text>
+</g>
+<!-- lobby&#45;&gt;order -->
+<g id="edge2" class="edge">
+<title>lobby&#45;&gt;order</title>
+<path fill="none" stroke="#4a6a8b" d="M79.75,-63.52C104.9,-63.52 138.35,-63.52 168.26,-63.52"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="168.01,-67.02 178.01,-63.52 168.01,-60.02 168.01,-67.02"/>
+<text xml:space="preserve" text-anchor="middle" x="129.54" y="-74.47" font-family="Helvetica,sans-Serif" font-size="9.00">host starts</text>
+<text xml:space="preserve" text-anchor="middle" x="129.54" y="-64.72" font-family="Helvetica,sans-Serif" font-size="9.00">seed committed</text>
+</g>
+<!-- playing -->
+<g id="node3" class="node">
+<title>playing</title>
+<ellipse fill="#edf4fb" stroke="#244366" cx="461.4" cy="-63.52" rx="45.41" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="461.4" y="-59.65" font-family="Helvetica,sans-Serif" font-size="10.00">game: playing</text>
+</g>
+<!-- order&#45;&gt;playing -->
+<g id="edge3" class="edge">
+<title>order&#45;&gt;playing</title>
+<path fill="none" stroke="#4a6a8b" d="M304.73,-63.52C336.11,-63.52 373.98,-63.52 404.5,-63.52"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="404.3,-67.02 414.3,-63.52 404.3,-60.02 404.3,-67.02"/>
+<text xml:space="preserve" text-anchor="middle" x="360.11" y="-64.72" font-family="Helvetica,sans-Serif" font-size="9.00">unique highest roll</text>
+</g>
+<!-- playing&#45;&gt;playing -->
+<g id="edge4" class="edge">
+<title>playing&#45;&gt;playing</title>
+<path fill="none" stroke="#4a6a8b" d="M445.78,-80.56C442.59,-90.38 447.8,-99.52 461.4,-99.52 469.27,-99.52 474.32,-96.47 476.58,-91.99"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="480.07,-92.2 476.96,-82.07 473.08,-91.93 480.07,-92.2"/>
+<text xml:space="preserve" text-anchor="middle" x="461.4" y="-100.72" font-family="Helvetica,sans-Serif" font-size="9.00">turns</text>
+</g>
+<!-- finished -->
+<g id="node4" class="node">
+<title>finished</title>
+<ellipse fill="#dff0e4" stroke="#244366" cx="667.27" cy="-98.52" rx="66.47" ry="21.57"/>
+<text xml:space="preserve" text-anchor="middle" x="667.27" y="-100.27" font-family="Helvetica,sans-Serif" font-size="10.00">game: finished</text>
+<text xml:space="preserve" text-anchor="middle" x="667.27" y="-89.02" font-family="Helvetica,sans-Serif" font-size="10.00">(last solvent seat)</text>
+</g>
+<!-- playing&#45;&gt;finished -->
+<g id="edge5" class="edge">
+<title>playing&#45;&gt;finished</title>
+<path fill="none" stroke="#4a6a8b" d="M503.66,-70.6C530.29,-75.18 565.61,-81.24 596.52,-86.55"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="595.75,-89.97 606.2,-88.21 596.93,-83.07 595.75,-89.97"/>
+<text xml:space="preserve" text-anchor="middle" x="549.56" y="-83.27" font-family="Helvetica,sans-Serif" font-size="9.00">one seat left</text>
+</g>
+<!-- capped -->
+<g id="node5" class="node">
+<title>capped</title>
+<ellipse fill="#fbeee0" stroke="#244366" cx="667.27" cy="-29.52" rx="74.95" ry="29.52"/>
+<text xml:space="preserve" text-anchor="middle" x="667.27" y="-36.9" font-family="Helvetica,sans-Serif" font-size="10.00">game: capped</text>
+<text xml:space="preserve" text-anchor="middle" x="667.27" y="-25.65" font-family="Helvetica,sans-Serif" font-size="10.00">(optional turn limit,</text>
+<text xml:space="preserve" text-anchor="middle" x="667.27" y="-14.4" font-family="Helvetica,sans-Serif" font-size="10.00">no winner, censored)</text>
+</g>
+<!-- playing&#45;&gt;capped -->
+<g id="edge6" class="edge">
+<title>playing&#45;&gt;capped</title>
+<path fill="none" stroke="#4a6a8b" d="M503.66,-56.64C527.49,-52.67 558.27,-47.53 586.63,-42.8"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="587,-46.29 596.29,-41.19 585.85,-39.39 587,-46.29"/>
+<text xml:space="preserve" text-anchor="middle" x="549.56" y="-53.72" font-family="Helvetica,sans-Serif" font-size="9.00">turn &gt; cap</text>
+</g>
+<!-- replay -->
+<g id="node6" class="node">
+<title>replay</title>
+<ellipse fill="#edf4fb" stroke="#244366" cx="862.13" cy="-63.52" rx="82.91" ry="21.57"/>
+<text xml:space="preserve" text-anchor="middle" x="862.13" y="-65.27" font-family="Helvetica,sans-Serif" font-size="10.00">room: finished</text>
+<text xml:space="preserve" text-anchor="middle" x="862.13" y="-54.02" font-family="Helvetica,sans-Serif" font-size="10.00">journal + seed revealed</text>
+</g>
+<!-- finished&#45;&gt;replay -->
+<g id="edge7" class="edge">
+<title>finished&#45;&gt;replay</title>
+<path fill="none" stroke="#4a6a8b" d="M726.13,-88.02C743.67,-84.84 763.25,-81.28 781.94,-77.89"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="782.42,-81.36 791.63,-76.13 781.17,-74.48 782.42,-81.36"/>
+</g>
+<!-- capped&#45;&gt;replay -->
+<g id="edge8" class="edge">
+<title>capped&#45;&gt;replay</title>
+<path fill="none" stroke="#4a6a8b" d="M736.26,-41.51C750.78,-44.07 766.24,-46.79 781.17,-49.42"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="780.5,-52.86 790.95,-51.15 781.71,-45.97 780.5,-52.86"/>
+</g>
+</g>
+</svg>

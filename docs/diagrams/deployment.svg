@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Title: Deployment Pages: 1 -->
+<svg width="709pt" height="203pt"
+ viewBox="0.00 0.00 709.00 203.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 185.78)">
+<title>Deployment</title>
+<polygon fill="white" stroke="none" points="-17.28,17.28 -17.28,-185.78 691.79,-185.78 691.79,17.28 -17.28,17.28"/>
+<text xml:space="preserve" text-anchor="middle" x="337.26" y="-149.3" font-family="Helvetica,sans-Serif" font-size="16.00">Deployment</text>
+<!-- browser -->
+<g id="node1" class="node">
+<title>browser</title>
+<ellipse fill="#fff6df" stroke="#244366" cx="29.88" cy="-72" rx="29.88" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="29.88" y="-68.12" font-family="Helvetica,sans-Serif" font-size="10.00">browser</text>
+</g>
+<!-- proxy -->
+<g id="node2" class="node">
+<title>proxy</title>
+<path fill="none" stroke="#244366" stroke-dasharray="5,2" d="M217.76,-124C217.76,-124 108.76,-124 108.76,-124 102.76,-124 96.76,-118 96.76,-112 96.76,-112 96.76,-100 96.76,-100 96.76,-94 102.76,-88 108.76,-88 108.76,-88 217.76,-88 217.76,-88 223.76,-88 229.76,-94 229.76,-100 229.76,-100 229.76,-112 229.76,-112 229.76,-118 223.76,-124 217.76,-124"/>
+<text xml:space="preserve" text-anchor="middle" x="163.26" y="-107.75" font-family="Helvetica,sans-Serif" font-size="10.00">optional TLS reverse proxy</text>
+<text xml:space="preserve" text-anchor="middle" x="163.26" y="-96.5" font-family="Helvetica,sans-Serif" font-size="10.00">(forwards /api and /ws)</text>
+</g>
+<!-- browser&#45;&gt;proxy -->
+<g id="edge1" class="edge">
+<title>browser&#45;&gt;proxy</title>
+<path fill="none" stroke="#4a6a8b" d="M57.78,-78.96C65.97,-81.08 75.4,-83.52 85.18,-86.05"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="84.3,-89.44 94.85,-88.56 86.05,-82.66 84.3,-89.44"/>
+</g>
+<!-- node1 -->
+<g id="node3" class="node">
+<title>node1</title>
+<path fill="#dff0e4" stroke="#244366" d="M450.76,-92.88C450.76,-92.88 278.76,-92.88 278.76,-92.88 272.76,-92.88 266.76,-86.88 266.76,-80.88 266.76,-80.88 266.76,-63.12 266.76,-63.12 266.76,-57.12 272.76,-51.12 278.76,-51.12 278.76,-51.12 450.76,-51.12 450.76,-51.12 456.76,-51.12 462.76,-57.12 462.76,-63.12 462.76,-63.12 462.76,-80.88 462.76,-80.88 462.76,-86.88 456.76,-92.88 450.76,-92.88"/>
+<text xml:space="preserve" text-anchor="middle" x="364.76" y="-79.38" font-family="Helvetica,sans-Serif" font-size="10.00">node packages/server/src/main.ts</text>
+<text xml:space="preserve" text-anchor="middle" x="364.76" y="-68.12" font-family="Helvetica,sans-Serif" font-size="10.00">PORT, HOST, DATA_DIR, STATIC_DIR,</text>
+<text xml:space="preserve" text-anchor="middle" x="364.76" y="-56.88" font-family="Helvetica,sans-Serif" font-size="10.00">EXPERT_MODEL, MAX_ROOMS</text>
+</g>
+<!-- browser&#45;&gt;node1 -->
+<g id="edge3" class="edge">
+<title>browser&#45;&gt;node1</title>
+<path fill="none" stroke="#4a6a8b" stroke-dasharray="5,2" d="M60.06,-70.52C71.5,-70.01 84.74,-69.5 96.76,-69.25 148.79,-68.16 206.52,-68.56 254.96,-69.35"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="254.85,-72.84 264.91,-69.52 254.97,-65.85 254.85,-72.84"/>
+<text xml:space="preserve" text-anchor="middle" x="163.26" y="-70.45" font-family="Helvetica,sans-Serif" font-size="9.00">local play</text>
+</g>
+<!-- proxy&#45;&gt;node1 -->
+<g id="edge2" class="edge">
+<title>proxy&#45;&gt;node1</title>
+<path fill="none" stroke="#4a6a8b" d="M230.14,-94.77C238.27,-93.39 246.74,-91.94 255.29,-90.49"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="255.8,-93.95 265.07,-88.82 254.63,-87.05 255.8,-93.95"/>
+</g>
+<!-- static -->
+<g id="node4" class="node">
+<title>static</title>
+<polygon fill="#edf4fb" stroke="#244366" points="674.51,-144 671.51,-148 650.51,-148 647.51,-144 543.76,-144 543.76,-108 674.51,-108 674.51,-144"/>
+<text xml:space="preserve" text-anchor="middle" x="609.14" y="-127.75" font-family="Helvetica,sans-Serif" font-size="10.00">packages/client/dist</text>
+<text xml:space="preserve" text-anchor="middle" x="609.14" y="-116.5" font-family="Helvetica,sans-Serif" font-size="10.00">(vite build, hashed assets)</text>
+</g>
+<!-- node1&#45;&gt;static -->
+<g id="edge4" class="edge">
+<title>node1&#45;&gt;static</title>
+<path fill="none" stroke="#4a6a8b" d="M461.55,-93.34C485.1,-98.59 509.98,-104.13 532.43,-109.13"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="531.58,-112.53 542.1,-111.29 533.11,-105.7 531.58,-112.53"/>
+<text xml:space="preserve" text-anchor="middle" x="503.26" y="-108.19" font-family="Helvetica,sans-Serif" font-size="9.00">serves</text>
+</g>
+<!-- data -->
+<g id="node5" class="node">
+<title>data</title>
+<path fill="#edf4fb" stroke="#244366" d="M659.51,-86.73C659.51,-88.53 636.93,-90 609.14,-90 581.34,-90 558.76,-88.53 558.76,-86.73 558.76,-86.73 558.76,-57.27 558.76,-57.27 558.76,-55.47 581.34,-54 609.14,-54 636.93,-54 659.51,-55.47 659.51,-57.27 659.51,-57.27 659.51,-86.73 659.51,-86.73"/>
+<path fill="none" stroke="#244366" d="M659.51,-86.73C659.51,-84.92 636.93,-83.45 609.14,-83.45 581.34,-83.45 558.76,-84.92 558.76,-86.73"/>
+<text xml:space="preserve" text-anchor="middle" x="609.14" y="-68.12" font-family="Helvetica,sans-Serif" font-size="10.00">DATA_DIR/rooms/*</text>
+</g>
+<!-- node1&#45;&gt;data -->
+<g id="edge5" class="edge">
+<title>node1&#45;&gt;data</title>
+<path fill="none" stroke="#4a6a8b" d="M462.95,-72C491.39,-72 521.66,-72 547.17,-72"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="547.01,-75.5 557.01,-72 547.01,-68.5 547.01,-75.5"/>
+<text xml:space="preserve" text-anchor="middle" x="503.26" y="-73.2" font-family="Helvetica,sans-Serif" font-size="9.00">journals</text>
+</g>
+<!-- model -->
+<g id="node6" class="node">
+<title>model</title>
+<polygon fill="#edf4fb" stroke="#244366" points="661.01,-36 551.26,-36 551.26,0 667.01,0 667.01,-30 661.01,-36"/>
+<polyline fill="none" stroke="#244366" points="661.01,-36 661.01,-30"/>
+<polyline fill="none" stroke="#244366" points="667.01,-30 661.01,-30"/>
+<text xml:space="preserve" text-anchor="middle" x="609.14" y="-14.12" font-family="Helvetica,sans-Serif" font-size="10.00">models/L&#45;A.model.json</text>
+</g>
+<!-- node1&#45;&gt;model -->
+<g id="edge6" class="edge">
+<title>node1&#45;&gt;model</title>
+<path fill="none" stroke="#4a6a8b" d="M461.55,-50.66C487.83,-44.8 515.78,-38.58 540.14,-33.15"/>
+<polygon fill="#4a6a8b" stroke="#4a6a8b" points="540.59,-36.64 549.59,-31.04 539.07,-29.8 540.59,-36.64"/>
+<text xml:space="preserve" text-anchor="middle" x="503.26" y="-46.2" font-family="Helvetica,sans-Serif" font-size="9.00">expert bots</text>
+</g>
+</g>
+</svg>
