@@ -22,7 +22,7 @@ import { econ, living } from './analysis/econ.ts';
 import type { Candidate } from './candidates.ts';
 import { DEFAULT_CANDIDATES, decisionCandidates, managementCandidates } from './candidates.ts';
 import { determinize } from './determinize.ts';
-import { DEFAULT_HEURISTIC, HeuristicAgent } from './heuristic.ts';
+import { DEFAULT_HEURISTIC, HeuristicAgent, mergeParams } from './heuristic.ts';
 import type { ValueModel } from './learned/value.ts';
 import { positionValue } from './valuation.ts';
 
@@ -33,9 +33,10 @@ export interface SearchParams {
   horizonTurns: number;
   /** Exponent applied to position values when forming win shares. */
   shareExponent: number;
+  cashCounters: boolean;
 }
 
-export const DEFAULT_SEARCH: SearchParams = { rollouts: 24, horizonTurns: 12, shareExponent: 2 };
+export const DEFAULT_SEARCH: SearchParams = { rollouts: 24, horizonTurns: 12, shareExponent: 2, cashCounters: false };
 
 /**
  * Fast rollout policy over full states. Deliberately simple: buy when
@@ -102,7 +103,7 @@ export class SearchAgent implements Agent {
     this.id = id;
     this.p = { ...DEFAULT_SEARCH, ...params };
     this.value = value;
-    this.helper = new HeuristicAgent(`${id}-helper`, DEFAULT_HEURISTIC);
+    this.helper = new HeuristicAgent(`${id}-helper`, mergeParams(DEFAULT_HEURISTIC, { cashCounters: this.p.cashCounters }));
   }
 
   reset(seat: Seat, players: number): void {
