@@ -26,7 +26,7 @@ Rerun `make train PROFILE=full`; runs with `latest.json` resume, finished runs a
 
 ## Evidence problems
 
-If `make verify` fails, `VERIFY.json` lists each failed check and its first problems. A failed `source-identity` usually means verifying against a different checkout; check out the bundle's commit. Never edit a bundle to make it pass; produce a new run with a new `RUN_ID`.
+The campaign writes `VERIFY.json` with each failed check, the first errors and any open acceptance gates. A failed `source-identity` usually means verifying against a different checkout; check out the bundle's commit. Never edit a bundle to make it pass; produce a new run with a new `RUN_ID`.
 
 ## Backups
 

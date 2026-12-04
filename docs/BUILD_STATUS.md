@@ -1,36 +1,19 @@
 # Build status
 
-This file records what exists, what is tested and what is still missing. Status words: `missing`, `implemented` (code exists, not yet independently tested), `verified` (independent test or campaign evidence exists), `blocked` (cannot run with available resources).
+The browser game and headless arena run from a clean clone. The source includes an original rules engine, two boards, invite-only rooms, local play, bots, journals, replay, three trained models and an independent ledger auditor. Full campaign acceptance is tracked separately from the application build.
 
-## Current phase
+| Gate | Current evidence |
+|---|---|
+| G01 | Pinned edition PDF hash and model identities matched. The 2025 sheet does not enumerate the decks. The effect inventory and its provenance are documented. |
+| G02–G06 | Engine tests pass for movement, jail, cards, rent, auctions, finite building stock, mortgages, trades and bankruptcy. |
+| G07 | The independent oracle and ledger tests pass. The demo replay independently recomputes 486 rent charges. |
+| G08 | The headless demo finishes at the last solvent seat. Frozen campaign results are pending. |
+| G09 | A three-seat invite-only browser walkthrough reaches creditor bankruptcy and verifies the public replay. Server tests cover privacy, reconnect and spectators. |
+| G10 | Three distinct trained model IDs match the declared weights. Agent tests cover hidden-future invariance and legal fallback. |
+| G11–G12 | Full strength and ablation results are pending. The earlier 172-game diagnostic finished 154 games. |
+| G13 | Desktop and phone first-session browser tests pass. |
+| G14 | Three measured scripted iterations are published. Sessions with consenting human playtesters are still open. |
+| G15 | Restart and reconnect diagnostics exist. Full live stress evidence is pending. |
+| G16 | The verifier and controls are wired into acceptance. Full semantic verification is pending. |
 
-Phase 1: repository, scope, dependency policy and pinned rules source.
-
-## Gates
-
-| Gate | Topic | Status |
-|---|---|---|
-| G01 | Pinned edition, rights, rules-to-test inventory | missing |
-| G02 | Movement, salary, doubles, jail, card interactions | missing |
-| G03 | Purchase, rent, tax, card effect families | missing |
-| G04 | Auctions including shortage and bankruptcy auctions | missing |
-| G05 | Buildings, scarcity, even rules, hotels, debt | missing |
-| G06 | Mortgages, trades, consent, stale and duplicate commands | missing |
-| G07 | Money, property and stock conservation | missing |
-| G08 | Full matches from setup to last solvent player | missing |
-| G09 | Privacy, replay, invitations, mixed rooms, reconnect, spectators | missing |
-| G10 | Learned policies, budgets, hidden-future invariance | missing |
-| G11 | Grouped strength trials and audited completion | missing |
-| G12 | Auction and trade ablations, collapse and stall tests | missing |
-| G13 | Quick entry on mobile and desktop | missing |
-| G14 | Three onboarding iterations with usability evidence | missing |
-| G15 | Long-session, reconnect and chaos on a live server | missing |
-| G16 | Verifier rejects forged and inconsistent evidence | missing |
-
-## Make targets
-
-All targets except `bootstrap`, `build` and `test` exit with status 2 until implemented.
-
-## Next action
-
-Implement engine foundations: identifiers, money units, seeded random generator, board and rule profile data, card definitions and state invariants.
+The [edition inventory](rules/FEATURE_MATRIX.md) maps mechanics to source and tests. [Findings](FINDINGS.md) records the experiment outcomes and their scope.
