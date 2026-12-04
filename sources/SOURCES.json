@@ -1,0 +1,52 @@
+{
+  "schema": "deedline.sources/1",
+  "note": "Third-party sources are referenced by URL and SHA-256 and fetched into sources/cache (ignored); they are never committed. Only entries with pinned=true must match their hash; the others record the hash observed at retrieval because the pages are dynamic.",
+  "sources": [
+    {
+      "id": "hasbro-classic-g0009-2025",
+      "role": "rules",
+      "title": "Classic property-trading game instructions, item G0009, 2025 print (PN00094207_e)",
+      "landing": "https://instructions.hasbro.com/en-us/instruction/monopoly-board-game-classic-game-with-storage-tray-and-larger-tokens-family-games-8",
+      "url": "https://assets-us-01.kc-usercontent.com:443/500e0a65-283d-00ef-33b2-7f1f20488fe2/12890f7d-e57c-47f5-9d25-288b2fa5c397/G0009GA01_INST_MONOPOLY_CLASSIC_REFRESH_FAR.pdf",
+      "sha256": "91e4e4548cda68d1d58b4f813605c3821dc75a5e3e679502d4fded6039fb5ca5",
+      "bytes": 18187775,
+      "retrieved": "2026-12-03",
+      "redistribute": false,
+      "pinned": true
+    },
+    {
+      "id": "card-inventory-secondary",
+      "role": "card-effects",
+      "title": "Secondary listing of the classic Chance and Community Chest effect inventory (2008 and 2021 decks)",
+      "url": "https://www.monopolyland.com/list-monopoly-Chance-community-chest-cards/",
+      "sha256": null,
+      "bytes": null,
+      "retrieved": "2026-12-03",
+      "redistribute": false,
+      "caveat": "The pinned instructions do not enumerate card text. Effect semantics were taken from this listing and cross-checked against the 2008 and 2021 decks, which share the same effect multiset for the community deck. Physical cards of the 2025 print were not inspected.",
+      "pinned": false
+    },
+    {
+      "id": "richup-landing",
+      "role": "ux-study",
+      "title": "Richup.io landing page",
+      "url": "https://richup.io/",
+      "sha256": "60e06cdb214ad5e83b0a472a3cf96b8459aabe761e04a2d39492794ac596bb46",
+      "bytes": 29907,
+      "retrieved": "2026-12-03",
+      "redistribute": false,
+      "pinned": false
+    },
+    {
+      "id": "richup-guide",
+      "role": "ux-study",
+      "title": "Richup product guide page",
+      "url": "https://blog.richup.io/game/",
+      "sha256": "1318f17f97049f436d998a56a3207dbd8cfc86380bd11e70e93186b71a135a45",
+      "bytes": 11530,
+      "retrieved": "2026-12-03",
+      "redistribute": false,
+      "pinned": false
+    }
+  ]
+}

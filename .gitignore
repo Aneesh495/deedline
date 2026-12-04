@@ -1,0 +1,32 @@
+# dependencies and toolchain output
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+coverage/
+
+# private working state, never published
+.agent-local/
+
+# runtime data and large local artifacts
+data/
+runs/
+evidence/*/raw-large/
+artifacts/cache/
+playwright-report/
+test-results/
+.cache/
+
+# pinned third-party sources are referenced by hash, not redistributed
+sources/cache/
+
+# editor and OS noise
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# secrets
+.env
+.env.*
+*.pem
