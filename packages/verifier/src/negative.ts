@@ -229,6 +229,39 @@ export const CONTROLS: Control[] = [
   },
 ];
 
+export interface BaselineResult {
+  exitStatus: number | null;
+  /** The untouched copy verified (pass or diagnostic), so a rejection below is caused by the change. */
+  ok: boolean;
+  failedChecks: string[];
+  seconds: number;
+}
+
+function verifyCopy(o: { verifierCli: string; source: string }, dir: string, extra: string[]): { status: number | null; failedChecks: string[]; reasons: string[]; out: string } {
+  const res = spawnSync(process.execPath, [o.verifierCli, '--evidence', dir, '--source', o.source, '--json', join(dir, '.verify.json'), '--quiet', '--inner', 'true', ...extra], { encoding: 'utf8', timeout: 30 * 60_000 });
+  try {
+    const rep = JSON.parse(readFileSync(join(dir, '.verify.json'), 'utf8')) as { checks: { name: string; ok: boolean; problems: string[] }[] };
+    return { status: res.status, failedChecks: rep.checks.filter((x) => !x.ok).map((x) => x.name), reasons: rep.checks.filter((x) => !x.ok).flatMap((x) => x.problems.slice(0, 2)), out: res.stdout ?? '' };
+  } catch {
+    return { status: res.status, failedChecks: [], reasons: [(res.stdout ?? '').slice(-400), (res.stderr ?? '').slice(-400)], out: res.stdout ?? '' };
+  }
+}
+
+/** Verify an untouched copy first: controls only mean something if the clean bundle is accepted. */
+export function runBaseline(o: { evidence: string; source: string; verifierCli: string; log?: (s: string) => void }): BaselineResult {
+  const t0 = performance.now();
+  const dir = mkdtempSync(join(tmpdir(), 'dl-neg-baseline-'));
+  try {
+    cpSync(o.evidence, dir, { recursive: true });
+    const r = verifyCopy(o, dir, []);
+    const ok = r.status === 0 || r.status === 3 || r.status === 4;
+    o.log?.(`${ok ? 'ok  ' : 'FAIL'} baseline: exit ${r.status}, failed checks ${r.failedChecks.join(', ') || 'none'}`);
+    return { exitStatus: r.status, ok, failedChecks: r.failedChecks, seconds: Math.round((performance.now() - t0) / 1000) };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 export function runControls(o: { evidence: string; source: string; verifierCli: string; only?: string[]; log?: (s: string) => void }): ControlResult[] {
   const log = o.log ?? (() => { });
   const plan = JSON.parse(readFileSync(join(o.source, 'plans', `${campaign(o.evidence).plan as unknown as string}.json`), 'utf8')) as PlanFile;
@@ -241,17 +274,9 @@ export function runControls(o: { evidence: string; source: string; verifierCli: 
       cpSync(o.evidence, dir, { recursive: true });
       ctl.apply({ dir, src: o.source, plan });
       if (ctl.rehash !== false) rehash(dir);
-      const res = spawnSync(process.execPath, [o.verifierCli, '--evidence', dir, '--source', o.source, '--json', join(dir, '.verify.json'), '--quiet', ...(ctl.extraArgs?.({ dir, src: o.source, plan }) ?? [])], { encoding: 'utf8', timeout: 30 * 60_000 });
-      let failedChecks: string[] = [];
-      let reasons: string[] = [];
-      try {
-        const rep = JSON.parse(readFileSync(join(dir, '.verify.json'), 'utf8')) as { checks: { name: string; ok: boolean; problems: string[] }[] };
-        failedChecks = rep.checks.filter((x) => !x.ok).map((x) => x.name);
-        reasons = rep.checks.filter((x) => !x.ok).flatMap((x) => x.problems.slice(0, 2));
-      } catch {
-        reasons = [(res.stdout ?? '').slice(-400), (res.stderr ?? '').slice(-400)];
-      }
-      const rejected = res.status !== 0 && res.status !== 3;
+      const res = verifyCopy(o, dir, ctl.extraArgs?.({ dir, src: o.source, plan }) ?? []);
+      const { failedChecks, reasons } = res;
+      const rejected = res.status === 1;
       const passed = rejected && failedChecks.includes(ctl.expectCheck);
       out.push({ name: ctl.name, description: ctl.description, expectCheck: ctl.expectCheck, exitStatus: res.status, rejected, failedChecks, reasons: reasons.slice(0, 6), passed, seconds: Math.round((performance.now() - t0) / 1000) });
       log(`${passed ? 'ok  ' : 'FAIL'} ${ctl.name}: exit ${res.status}, failed checks ${failedChecks.join(', ') || 'none'}`);
