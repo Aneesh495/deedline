@@ -224,6 +224,7 @@ export class LedgerAuditor {
     if (creditor !== BANK) this.cards[creditor]!.push(...this.cards[seat]!);
     this.cards[seat] = [];
     this.bankrupt[seat] = true;
+    this.jailed[seat] = false;
   }
 
   /** Compare the reconstruction with an engine state. Returns mismatch descriptions. */
