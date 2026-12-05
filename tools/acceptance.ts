@@ -258,4 +258,5 @@ console.log(`acceptance ${runId} (${profile}): verify exit ${verifyStatus}, nega
 if (summary) console.log(`H1 pooled win rate ${summary.h1.rate.toFixed(4)} [${summary.h1.lo.toFixed(4)}, ${summary.h1.hi.toFixed(4)}]: ${summary.h1.pass ? 'criterion met' : 'criterion not met'}`);
 if (full) process.exit(ok ? 0 : verifyStatus === 4 && negStatus === 0 ? 4 : 1);
 const controlsOk = negStatus === -1 || negStatus === 0;
-process.exit(verifyStatus === 3 && controlsOk ? 3 : 1);
+const commandsOk = dataStatus === 0 && testStatus === 0 && e2eStatus === 0 && stressStatus === 0 && campaignOk;
+process.exit(verifyStatus === 3 && controlsOk && commandsOk ? 3 : 1);
