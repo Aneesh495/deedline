@@ -1,0 +1,333 @@
+{
+  "schema": "deedline.headless-audit/1",
+  "distinctGames": 14360,
+  "distinctSeedClusters": 3890,
+  "finished": 12776,
+  "campaigns": [
+    {
+      "source": "7f124fed8194602c049bc2545d6ad1d7c62a9519",
+      "id": "eval-v1",
+      "planSha256": "dbb8bd1f747053a4a0753491a9da7ceb4fb18775a42c2fb2e88121330b2ae218",
+      "attempted": 11240,
+      "finished": 9936,
+      "capped": 1304,
+      "checkedProbes": 479,
+      "replayedCommands": 655870,
+      "matchups": [
+        {
+          "id": "p4-L-A",
+          "games": 800,
+          "wins": 82,
+          "rate": 0.1025,
+          "lo": 0.08375,
+          "hi": 0.12125,
+          "clusters": 200,
+          "capped": 94
+        },
+        {
+          "id": "p4-L-B",
+          "games": 800,
+          "wins": 79,
+          "rate": 0.09875,
+          "lo": 0.08,
+          "hi": 0.1175,
+          "clusters": 200,
+          "capped": 112
+        },
+        {
+          "id": "p4-L-C",
+          "games": 800,
+          "wins": 69,
+          "rate": 0.08625,
+          "lo": 0.06875,
+          "hi": 0.105,
+          "clusters": 200,
+          "capped": 90
+        },
+        {
+          "id": "p2-L-A",
+          "games": 400,
+          "wins": 232,
+          "rate": 0.58,
+          "lo": 0.535,
+          "hi": 0.625,
+          "clusters": 200,
+          "capped": 6
+        },
+        {
+          "id": "p2-L-B",
+          "games": 400,
+          "wins": 212,
+          "rate": 0.53,
+          "lo": 0.485,
+          "hi": 0.575,
+          "clusters": 200,
+          "capped": 5
+        },
+        {
+          "id": "p2-L-C",
+          "games": 400,
+          "wins": 239,
+          "rate": 0.5975,
+          "lo": 0.555,
+          "hi": 0.64,
+          "clusters": 200,
+          "capped": 6
+        },
+        {
+          "id": "p4-search",
+          "games": 240,
+          "wins": 34,
+          "rate": 0.14166666666666666,
+          "lo": 0.1,
+          "hi": 0.18333333333333332,
+          "clusters": 60,
+          "capped": 5
+        },
+        {
+          "id": "p4-tuned-self",
+          "games": 600,
+          "wins": 140,
+          "rate": 0.23333333333333334,
+          "lo": 0.22333333333333333,
+          "hi": 0.24166666666666667,
+          "clusters": 150,
+          "capped": 40
+        },
+        {
+          "id": "p4-default",
+          "games": 800,
+          "wins": 153,
+          "rate": 0.19125,
+          "lo": 0.16875,
+          "hi": 0.21375,
+          "clusters": 200,
+          "capped": 43
+        },
+        {
+          "id": "p4-random",
+          "games": 200,
+          "wins": 0,
+          "rate": 0,
+          "lo": 0,
+          "hi": 0,
+          "clusters": 50,
+          "capped": 13
+        },
+        {
+          "id": "p4-tuned-notrade",
+          "games": 600,
+          "wins": 53,
+          "rate": 0.08833333333333333,
+          "lo": 0.07,
+          "hi": 0.10666666666666667,
+          "clusters": 150,
+          "capped": 133
+        },
+        {
+          "id": "p4-tuned-nomodel",
+          "games": 600,
+          "wins": 94,
+          "rate": 0.15666666666666668,
+          "lo": 0.13333333333333333,
+          "hi": 0.18166666666666667,
+          "clusters": 150,
+          "capped": 56
+        },
+        {
+          "id": "p4-L-A-notrade",
+          "games": 600,
+          "wins": 37,
+          "rate": 0.06166666666666667,
+          "lo": 0.045,
+          "hi": 0.08,
+          "clusters": 150,
+          "capped": 109
+        },
+        {
+          "id": "p3-L-A",
+          "games": 240,
+          "wins": 41,
+          "rate": 0.17083333333333334,
+          "lo": 0.125,
+          "hi": 0.21666666666666667,
+          "clusters": 80,
+          "capped": 2
+        },
+        {
+          "id": "p5-L-A",
+          "games": 400,
+          "wins": 18,
+          "rate": 0.045,
+          "lo": 0.0275,
+          "hi": 0.065,
+          "clusters": 80,
+          "capped": 151
+        },
+        {
+          "id": "p6-L-A",
+          "games": 480,
+          "wins": 18,
+          "rate": 0.0375,
+          "lo": 0.022916666666666665,
+          "hi": 0.05416666666666667,
+          "clusters": 80,
+          "capped": 99
+        },
+        {
+          "id": "p3-L-B",
+          "games": 240,
+          "wins": 52,
+          "rate": 0.21666666666666667,
+          "lo": 0.17083333333333334,
+          "hi": 0.2625,
+          "clusters": 80,
+          "capped": 4
+        },
+        {
+          "id": "p3-L-C",
+          "games": 240,
+          "wins": 60,
+          "rate": 0.25,
+          "lo": 0.2125,
+          "hi": 0.2875,
+          "clusters": 80,
+          "capped": 2
+        },
+        {
+          "id": "p4-L-A-meridian",
+          "games": 400,
+          "wins": 40,
+          "rate": 0.1,
+          "lo": 0.075,
+          "hi": 0.125,
+          "clusters": 100,
+          "capped": 47
+        },
+        {
+          "id": "p4-selfplay-L",
+          "games": 400,
+          "wins": 54,
+          "rate": 0.135,
+          "lo": 0.105,
+          "hi": 0.165,
+          "clusters": 100,
+          "capped": 184
+        },
+        {
+          "id": "p4-rich-poor",
+          "games": 400,
+          "wins": 156,
+          "rate": 0.39,
+          "lo": 0.3475,
+          "hi": 0.435,
+          "clusters": 100,
+          "capped": 31
+        },
+        {
+          "id": "p4-tuned-league",
+          "games": 800,
+          "wins": 193,
+          "rate": 0.24125,
+          "lo": 0.23375,
+          "hi": 0.2475,
+          "clusters": 200,
+          "capped": 28
+        },
+        {
+          "id": "p4-tiers",
+          "games": 400,
+          "wins": 52,
+          "rate": 0.13,
+          "lo": 0.1,
+          "hi": 0.16,
+          "clusters": 100,
+          "capped": 44
+        }
+      ]
+    },
+    {
+      "source": "bfa62fa6bfcff94a0f7f3eef8b504b4da371c5f6",
+      "id": "auction-ablation-v1",
+      "planSha256": "4f533eaae4f59b71ea456878176c76d29fd43baf6f6331673ec596976196d84b",
+      "attempted": 1200,
+      "finished": 1090,
+      "capped": 110,
+      "checkedProbes": 48,
+      "replayedCommands": 52764,
+      "matchups": [
+        {
+          "id": "tuned-control",
+          "games": 600,
+          "wins": 137,
+          "rate": 0.22833333333333333,
+          "lo": 0.21666666666666667,
+          "hi": 0.23833333333333334,
+          "clusters": 150,
+          "capped": 52
+        },
+        {
+          "id": "no-deed-bid",
+          "games": 600,
+          "wins": 118,
+          "rate": 0.19666666666666666,
+          "lo": 0.175,
+          "hi": 0.21833333333333332,
+          "clusters": 150,
+          "capped": 58
+        }
+      ]
+    },
+    {
+      "source": "38006bb6913469ef475c6dc6de18768b42bac1fd",
+      "id": "heads-up-switch-v1",
+      "planSha256": "a51166c63b108611cdf6300aa990c4b3434c24a70e4380a53f1bf113ec3011d6",
+      "attempted": 1920,
+      "finished": 1750,
+      "capped": 170,
+      "checkedProbes": 69,
+      "replayedCommands": 80104,
+      "matchups": [
+        {
+          "id": "rotation-control",
+          "games": 640,
+          "wins": 151,
+          "rate": 0.2359375,
+          "lo": 0.2265625,
+          "hi": 0.24375,
+          "clusters": 160,
+          "capped": 36,
+          "rotation": {
+            "checkedClusters": 160,
+            "inconsistent": 0,
+            "wins": 151,
+            "completed": 604,
+            "pass": true
+          }
+        },
+        {
+          "id": "learned-at-two",
+          "games": 640,
+          "wins": 150,
+          "rate": 0.234375,
+          "lo": 0.21875,
+          "hi": 0.2484375,
+          "clusters": 160,
+          "capped": 44,
+          "threshold": 0.28,
+          "pass": false
+        },
+        {
+          "id": "learned-all-seats",
+          "games": 640,
+          "wins": 58,
+          "rate": 0.090625,
+          "lo": 0.0703125,
+          "hi": 0.1125,
+          "clusters": 160,
+          "capped": 90
+        }
+      ]
+    }
+  ]
+}
