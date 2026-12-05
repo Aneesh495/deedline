@@ -1,5 +1,5 @@
 // Room server integration tests over real HTTP and WebSocket connections.
-import { mkdtempSync } from 'node:fs';
+import { appendFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -49,6 +49,29 @@ describe('rooms over the network', () => {
     expect(ok.status).toBe(200);
     expect(ok.body.seat).toBe(1);
     expect((await fetch(`${base}/api/replays/${id}`)).status).toBe(403);
+  });
+
+  it('keeps the assigned host when a guest opens their socket first', async () => {
+    const { srv, base, ws } = await boot();
+    const made = await post(`${base}/api/rooms`, { name: 'Guest first', privacy: 'invite' });
+    const id = made.body.roomId as string;
+    const guest = await post(`${base}/api/rooms/${id}/join`, { name: 'Guest', invite: made.body.invite });
+    const room = srv.rooms.get(id)!;
+    const b = new SimClient({ url: ws, room: id, token: guest.body.token as string, seed: 'guest-first' });
+    const a = new SimClient({ url: ws, room: id, token: made.body.token as string, seed: 'assigned-host' });
+    try {
+      b.start();
+      await until(() => b.seat === 1);
+      expect(room.view().seats.map((s) => s.isHost)).toEqual([true, false]);
+      a.start();
+      await until(() => a.seat === 0);
+      expect(room.view().seats.map((s) => s.isHost)).toEqual([true, false]);
+      a.stop();
+      await until(() => room.view().seats[1]?.isHost === true);
+    } finally {
+      a.stop();
+      b.stop();
+    }
   });
 
   it('plays a full mixed human and bot game, with reconnects, duplicates and stale commands, then replays it exactly', async () => {
@@ -103,6 +126,7 @@ describe('rooms over the network', () => {
     const seqBefore = room.gameState()!.seq;
     await first.srv.close();
     servers.splice(servers.indexOf(first.srv), 1);
+    appendFileSync(join(first.srv.store.dir(id), 'journal.jsonl'), '{"n":');
     const second = await boot(first.dataDir);
     const restored = second.srv.rooms.get(id)!;
     expect(restored.gameState()!.seq).toBeGreaterThanOrEqual(seqBefore);
@@ -113,5 +137,17 @@ describe('rooms over the network', () => {
     await until(() => restored.phase === 'finished', 90_000);
     c2.stop();
     expect(checkInvariants(ctx, restored.gameState()!)).toEqual([]);
+
+    // Recreate the crash window after the last accepted command reached the
+    // journal and before the finished phase was saved.
+    const finalHash = stateHash(restored.gameState()!);
+    const finishedMeta = restored.meta();
+    await second.srv.close();
+    servers.splice(servers.indexOf(second.srv), 1);
+    second.srv.store.saveMeta({ ...finishedMeta, phase: 'playing' });
+    const third = await boot(first.dataDir);
+    expect(await fetch(`${third.base}/api/replays/${id}`).then((r) => r.status)).toBe(200);
+    expect(third.srv.rooms.get(id)?.phase).toBe('finished');
+    expect(stateHash(third.srv.rooms.get(id)!.gameState()!)).toBe(finalHash);
   });
 });

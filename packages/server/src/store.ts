@@ -92,25 +92,36 @@ export class RoomStore {
     atomic(join(this.dir(id), 'snapshot.json'), JSON.stringify({ seq, text }));
   }
 
-  load(id: string): { meta: RoomMeta; secret: RoomSecret; entries: JournalEntry[]; snapshot: { seq: number; text: string } | null } {
+  load(id: string): { meta: RoomMeta; secret: RoomSecret; entries: JournalEntry[]; snapshot: { seq: number; text: string } | null; journalRepair: string | null } {
     const d = this.dir(id);
     const meta = JSON.parse(readFileSync(join(d, 'meta.json'), 'utf8')) as RoomMeta;
     const secret = JSON.parse(readFileSync(join(d, 'secret.json'), 'utf8')) as RoomSecret;
     const raw = readFileSync(join(d, 'journal.jsonl'), 'utf8');
+    const lines = raw.split('\n');
+    const tail = lines.pop()!;
     const entries: JournalEntry[] = [];
-    for (const line of raw.split('\n')) {
+    for (const line of lines) {
       if (!line.trim()) continue;
+      // A malformed complete row indicates corruption, not a torn write.
+      entries.push(JSON.parse(line) as JournalEntry);
+    }
+    let journalRepair: string | null = null;
+    if (tail) {
       try {
-        entries.push(JSON.parse(line) as JournalEntry);
+        entries.push(JSON.parse(tail) as JournalEntry);
+        journalRepair = raw + '\n';
       } catch {
-        // A torn final line from a crash mid-append is discarded; earlier
-        // lines are complete because each append is one write call.
-        break;
+        journalRepair = raw.slice(0, raw.length - tail.length);
       }
     }
     const snapPath = join(d, 'snapshot.json');
     const snapshot = existsSync(snapPath) ? (JSON.parse(readFileSync(snapPath, 'utf8')) as { seq: number; text: string }) : null;
-    return { meta, secret, entries, snapshot };
+    return { meta, secret, entries, snapshot, journalRepair };
+  }
+
+  /** Repair the append boundary only after the surviving journal has replayed. */
+  repairJournal(id: string, text: string): void {
+    atomic(join(this.dir(id), 'journal.jsonl'), text);
   }
 
   list(): string[] {
