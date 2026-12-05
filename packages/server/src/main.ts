@@ -1,6 +1,6 @@
 // Server entry point. Configuration comes from the environment:
 //   PORT (default 8787), HOST (default 127.0.0.1), DATA_DIR (default data),
-//   STATIC_DIR (default packages/client/dist), EXPERT_MODEL (default models/expert.model.json)
+//   STATIC_DIR (default packages/client/dist), EXPERT_MODEL (default models/L-A.model.json)
 
 import { resolve } from 'node:path';
 import { DeedlineServer } from './server.ts';
@@ -10,7 +10,7 @@ const server = new DeedlineServer({
   host: process.env.HOST ?? '127.0.0.1',
   dataDir: resolve(process.env.DATA_DIR ?? 'data'),
   staticDir: resolve(process.env.STATIC_DIR ?? 'packages/client/dist'),
-  expertModelPath: resolve(process.env.EXPERT_MODEL ?? 'models/expert.model.json'),
+  expertModelPath: resolve(process.env.EXPERT_MODEL ?? 'models/L-A.model.json'),
   maxRooms: Number(process.env.MAX_ROOMS ?? 500),
 });
 

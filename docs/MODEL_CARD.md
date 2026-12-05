@@ -2,7 +2,7 @@
 
 ## What they are
 
-Three independently trained multilayer perceptrons that estimate, from one seat's observation, the probability that each seat at the table wins. They are used by `LearnedAgent` to compare candidate moves and by the expert bot in rooms.
+Three independently trained multilayer perceptrons that estimate, from one seat's observation, the probability that each seat at the table wins. They are used by `LearnedAgent` to compare candidate moves and by the experimental bot in rooms.
 
 | Field | Value |
 |---|---|
@@ -23,7 +23,7 @@ Choosing moves for bots in casual play and as the subject of the strength experi
 
 ## Measured behavior
 
-See [the findings](FINDINGS.md) for the reported evaluation. Rooms use L-A for the expert bot. The run label fixed that selection before evaluation.
+See [the findings](FINDINGS.md) for the reported evaluation. The experimental room bot loads the packaged L-A weights by default. The run label fixed that selection before evaluation.
 
 ## Limitations
 
