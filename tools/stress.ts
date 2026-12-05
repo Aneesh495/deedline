@@ -10,12 +10,14 @@
 //   node tools/stress.ts --minutes 12 --rooms 8 --out evidence/RUN/stress/stress.json
 
 import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import type { ChildProcess } from 'node:child_process';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { CLASSIC_2025, HARBOR, checkInvariants, makeContext, replayJournal, verifyCommitment } from '@deedline/engine';
 import type { JournalEntry, JournalHeader } from '@deedline/engine';
+import type { RoomView, ServerMessage } from '@deedline/protocol';
 import { SimClient } from '../packages/server/src/simclient.ts';
 
 const argv = process.argv.slice(2);
@@ -25,6 +27,10 @@ const opt = (k: string, d: string) => {
 };
 const minutes = Number(opt('minutes', '2'));
 const roomCount = Number(opt('rooms', '4'));
+const drainSeconds = Number(opt('drain-seconds', '1200'));
+if (!Number.isFinite(minutes) || minutes <= 0 || !Number.isInteger(roomCount) || roomCount < 1 || roomCount > 48 || !Number.isFinite(drainSeconds) || drainSeconds <= 0) {
+  throw new Error('stress needs positive minutes, 1–48 rooms, and a positive drain limit');
+}
 const out = resolve(opt('out', 'runs/stress.json'));
 const port = Number(opt('port', '8899'));
 const dataDir = mkdtempSync(join(tmpdir(), 'dl-stress-'));
@@ -33,25 +39,87 @@ const ws = `ws://127.0.0.1:${port}`;
 
 let server: ChildProcess | null = null;
 let serverLog = '';
+process.on('exit', () => server?.kill('SIGKILL'));
 
 function startServer(): Promise<void> {
-  return new Promise((res, rej) => {
-    server = spawn(process.execPath, ['packages/server/src/main.ts'], { env: { ...process.env, PORT: String(port), DATA_DIR: dataDir, STATIC_DIR: '/nonexistent', EXPERT_MODEL: resolve('models/L-A.model.json') }, stdio: ['ignore', 'pipe', 'pipe'] });
-    const t = setTimeout(() => rej(new Error('server did not start')), 20_000);
-    server.stdout!.on('data', (d: Buffer) => {
-      serverLog += d.toString();
-      if (serverLog.includes('deedline server on')) {
-        clearTimeout(t);
-        res();
+  return new Promise((resolveStart, rejectStart) => {
+    const child = spawn(process.execPath, ['packages/server/src/main.ts'], { env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), DATA_DIR: dataDir, STATIC_DIR: '/nonexistent', EXPERT_MODEL: resolve('models/L-A.model.json') }, stdio: ['ignore', 'pipe', 'pipe'] });
+    server = child;
+    let startup = '';
+    const timer = setTimeout(() => rejectStart(new Error('server did not start')), 20_000);
+    child.once('error', (err) => {
+      clearTimeout(timer);
+      rejectStart(err);
+    });
+    child.once('exit', (code, signal) => {
+      clearTimeout(timer);
+      rejectStart(new Error(`server exited before listening (${code ?? signal})`));
+    });
+    child.stdout.on('data', (chunk: Buffer) => {
+      serverLog += chunk.toString();
+      startup = (startup + chunk.toString()).slice(-1024);
+      if (startup.includes('rooms restored, expert model')) {
+        clearTimeout(timer);
+        resolveStart();
       }
     });
-    server.stderr!.on('data', (d: Buffer) => (serverLog += d.toString()));
+    child.stderr.on('data', (chunk: Buffer) => (serverLog += chunk.toString()));
   });
 }
 
-async function post(path: string, body: unknown): Promise<Record<string, unknown>> {
-  const r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-  return (await r.json()) as Record<string, unknown>;
+async function restartServer(): Promise<void> {
+  const child = server!;
+  if (child.exitCode === null && child.signalCode === null) {
+    const ended = once(child, 'exit');
+    child.kill('SIGKILL');
+    await ended;
+  }
+  await startServer();
+}
+
+async function post<T>(path: string, body: unknown, expectedStatus: number): Promise<T> {
+  const response = await fetch(base + path, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(5000),
+  });
+  if (response.status !== expectedStatus) throw new Error(`${path} returned HTTP ${response.status}`);
+  return (await response.json()) as T;
+}
+
+type CreatedRoom = { roomId: string; token: string; invite: string };
+
+async function startRoom(room: RoomRun): Promise<void> {
+  const socket = new WebSocket(`${ws}/ws?room=${room.id}`);
+  try {
+    await new Promise<void>((resolveStart, rejectStart) => {
+      const timer = setTimeout(() => rejectStart(new Error(`room ${room.id} did not confirm start`)), 5000);
+      const finish = (error?: Error) => {
+        clearTimeout(timer);
+        if (error) rejectStart(error);
+        else resolveStart();
+      };
+      socket.addEventListener('open', () => socket.send(JSON.stringify({ t: 'hello', token: room.tokens[0] })));
+      socket.addEventListener('error', () => finish(new Error(`room ${room.id} lobby socket failed`)));
+      socket.addEventListener('close', () => finish(new Error(`room ${room.id} closed before confirming start`)));
+      let asked = false;
+      socket.addEventListener('message', (event) => {
+        const message = JSON.parse(String(event.data)) as ServerMessage;
+        if (message.t === 'error') {
+          finish(new Error(`room ${room.id} refused to start: ${message.message}`));
+        } else if (message.t === 'welcome') {
+          if (!message.room.seats.some((seat) => seat.index === message.seat && seat.isHost)) {
+            finish(new Error(`room ${room.id} did not recognize its host`));
+            return;
+          }
+          socket.send(JSON.stringify({ t: 'lobby', op: 'start' }));
+          asked = true;
+        } else if (message.t === 'room' && asked && message.room.phase === 'playing') {
+          finish();
+        }
+      });
+    });
+  } finally {
+    socket.close();
+  }
 }
 
 interface RoomRun {
@@ -73,48 +141,39 @@ const rooms: RoomRun[] = [];
 for (let r = 0; r < roomCount; r++) {
   const humans = 1 + (r % 3);
   const bots = (['standard', 'easy', 'expert', 'standard'] as const).slice(0, Math.max(1, 4 - humans - (r % 2)));
-  const made = await post('/api/rooms', { name: `stress-${r}`, privacy: 'invite', playerName: `H${r}a`, bots, settings: { botDelayMs: 5, turnSeconds: 20, turnCap: 1200, takeoverOnDisconnect: true } });
-  const run: RoomRun = { id: made.roomId as string, invite: made.invite as string, clients: [], tokens: [made.token as string], seeds: [`s${r}-0`] };
+  const made = await post<CreatedRoom>('/api/rooms', { name: `stress-${r}`, privacy: 'invite', playerName: `H${r}a`, bots, settings: { botDelayMs: 5, turnSeconds: 20, turnCap: 1200, takeoverOnDisconnect: true } }, 201);
+  const run: RoomRun = { id: made.roomId, invite: made.invite, clients: [], tokens: [made.token], seeds: [`s${r}-0`] };
   for (let h = 1; h < humans; h++) {
-    const j = await post(`/api/rooms/${run.id}/join`, { name: `H${r}${'bc'[h - 1]}`, invite: run.invite });
-    run.tokens.push(j.token as string);
+    const j = await post<{ token: string }>(`/api/rooms/${run.id}/join`, { name: `H${r}${'bc'[h - 1]}`, invite: run.invite }, 200);
+    run.tokens.push(j.token);
     run.seeds.push(`s${r}-${h}`);
   }
   rooms.push(run);
 }
 
 const retired: SimClient[] = [];
-function connectAll(): void {
-  for (const room of rooms) {
-    for (const c of room.clients) {
-      c.stop();
-      retired.push(c);
-    }
-    room.clients = room.tokens.map((token, i) => {
-      const c = new SimClient({ url: ws, room: room.id, token, seed: `${room.seeds[i]}-${restarts}`, dropRate: 0.004, thinkMs: 10 });
-      c.start();
-      return c;
-    });
+const finished = new Set<string>();
+function connectRoom(room: RoomRun): void {
+  for (const client of room.clients) {
+    client.stop();
+    retired.push(client);
   }
+  room.clients = room.tokens.map((token, i) => {
+    const client = new SimClient({ url: ws, room: room.id, token, seed: `${room.seeds[i]}-${restarts}`, dropRate: 0.004, thinkMs: 10 });
+    client.start();
+    return client;
+  });
 }
-connectAll();
-await new Promise((r) => setTimeout(r, 500));
-// Hosts start their rooms through the lobby protocol.
 for (const room of rooms) {
-  const sock = new WebSocket(`${ws}/ws?room=${room.id}`);
-  await new Promise((r) => sock.addEventListener('open', r));
-  sock.send(JSON.stringify({ t: 'hello', token: room.tokens[0] }));
-  await new Promise((r) => setTimeout(r, 100));
-  sock.send(JSON.stringify({ t: 'lobby', op: 'start' }));
-  await new Promise((r) => setTimeout(r, 100));
-  sock.close();
+  // Confirm the start before scripted clients can make game decisions.
+  await startRoom(room);
+  connectRoom(room);
 }
 
 const restartAt = t0 + (minutes * 60_000) / 2;
 let restarted = false;
 const deadline = t0 + minutes * 60_000;
-const hardStop = deadline + 20 * 60_000;
-const finished = new Set<string>();
+const hardStop = deadline + drainSeconds * 1000;
 const sampler = setInterval(async () => {
   const s0 = performance.now();
   try {
@@ -131,13 +190,11 @@ while (Date.now() < hardStop) {
   await new Promise((r) => setTimeout(r, 2000));
   if (!restarted && Date.now() > restartAt) {
     restarted = true;
-    server!.kill('SIGKILL');
-    await new Promise((r) => setTimeout(r, 500));
-    await startServer();
+    await restartServer();
     restarts++;
     const m = serverLog.match(/\((\d+) rooms restored/g);
     restoredRooms = m ? Number(m[m.length - 1]!.match(/\d+/)![0]) : 0;
-    connectAll();
+    for (const room of rooms) if (!finished.has(room.id)) connectRoom(room);
   }
   for (const room of rooms) {
     if (finished.has(room.id)) continue;
@@ -146,18 +203,11 @@ while (Date.now() < hardStop) {
   }
   if (Date.now() < deadline && finished.size >= rooms.length - 1 && extra < 40) {
     // Keep the session busy until the time budget is used.
-    const made = await post('/api/rooms', { name: `stress-x${extra}`, privacy: 'invite', playerName: `X${extra}`, bots: ['standard', 'easy'], settings: { botDelayMs: 5, turnSeconds: 20, turnCap: 1200 } });
-    const run: RoomRun = { id: made.roomId as string, invite: made.invite as string, clients: [], tokens: [made.token as string], seeds: [`x${extra}`] };
+    const made = await post<CreatedRoom>('/api/rooms', { name: `stress-x${extra}`, privacy: 'invite', playerName: `X${extra}`, bots: ['standard', 'easy'], settings: { botDelayMs: 5, turnSeconds: 20, turnCap: 1200 } }, 201);
+    const run: RoomRun = { id: made.roomId, invite: made.invite, clients: [], tokens: [made.token], seeds: [`x${extra}`] };
     rooms.push(run);
-    run.clients = [new SimClient({ url: ws, room: run.id, token: run.tokens[0]!, seed: `x${extra}`, dropRate: 0.004, thinkMs: 10 })];
-    run.clients[0]!.start();
-    await new Promise((r) => setTimeout(r, 300));
-    const sock = new WebSocket(`${ws}/ws?room=${run.id}`);
-    await new Promise((r) => sock.addEventListener('open', r));
-    sock.send(JSON.stringify({ t: 'hello', token: run.tokens[0] }));
-    await new Promise((r) => setTimeout(r, 100));
-    sock.send(JSON.stringify({ t: 'lobby', op: 'start' }));
-    sock.close();
+    await startRoom(run);
+    connectRoom(run);
     extra++;
   }
   if (Date.now() >= deadline && finished.size === rooms.length) break;
@@ -169,10 +219,16 @@ const ctx = makeContext(HARBOR, CLASSIC_2025);
 let invariantFailures = 0;
 let replayFailures = 0;
 let commands = 0;
+const pendingRooms: { id: string; phase: RoomView['phase'] | null; statesSeen: number; socketErrors: number }[] = [];
 const perRoom: { id: string; commands: number; winner: number | null; status: string }[] = [];
 for (const room of rooms) {
   const r = await fetch(`${base}/api/replays/${room.id}`).catch(() => null);
-  if (!r || r.status !== 200) continue;
+  if (!r || r.status !== 200) {
+    const resp = await fetch(`${base}/api/rooms/${room.id}?invite=${encodeURIComponent(room.invite)}`, { signal: AbortSignal.timeout(5000) }).catch(() => null);
+    const view = resp?.ok ? ((await resp.json()) as { room: RoomView }).room : null;
+    pendingRooms.push({ id: room.id, phase: view?.phase ?? null, statesSeen: room.clients.reduce((n, c) => n + c.states, 0), socketErrors: room.clients.reduce((n, c) => n + c.errors, 0) });
+    continue;
+  }
   const rep = (await r.json()) as { header: JournalHeader; entries: JournalEntry[]; reveal: { seed: string; salt: string } };
   try {
     if (!verifyCommitment(rep.header, rep.reveal.seed, rep.reveal.salt)) throw new Error('commitment');
@@ -215,8 +271,10 @@ const result = {
   maxHealthLatencyMs: Math.max(0, ...samples.map((s) => s.lagMs)),
   samples,
   perRoom,
+  pendingRooms,
 };
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify(result, null, 1));
 console.log(`stress: ${result.rooms} rooms, ${result.finished} finished, ${commands} commands, ${reconnects} reconnects, ${restarts} restart(s) restoring ${restoredRooms} rooms, ${leaks} leaks, ${invariantFailures} invariant failures, peak ${result.peakRssMb} MB`);
-process.exit(invariantFailures || leaks || replayFailures || finished.size < rooms.length ? 1 : 0);
+if (pendingRooms.length) console.error(`pending rooms: ${JSON.stringify(pendingRooms)}`);
+process.exit(invariantFailures || leaks || errors || replayFailures || finished.size < rooms.length ? 1 : 0);
