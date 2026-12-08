@@ -19,12 +19,12 @@ mkdir -p "$out"
 name="deedline-$version"
 git archive --format=tar.gz --prefix="$name/" -o "$out/$name-src.tar.gz" "$commit"
 stage="$(mktemp -d)"
+trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage/$name"
 git archive --format=tar "$commit" | tar -x -C "$stage/$name"
 cp -R packages/client/dist "$stage/$name/packages/client/dist"
 printf '%s\n' "$commit" > "$stage/$name/COMMIT"
 tar -czf "$out/$name-web.tar.gz" -C "$stage" "$name"
-rm -rf "$stage"
 (cd "$out" && shasum -a 256 ./*.tar.gz > SHA256SUMS)
 echo "packaged $name at $commit:"
 cat "$out/SHA256SUMS"
