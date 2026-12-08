@@ -50,7 +50,7 @@ acceptance:
 
 verify:
 	@test -n "$(EVIDENCE)" || (echo "set EVIDENCE=<evidence directory>" >&2; exit 2)
-	$(NODE) packages/verifier/src/cli.ts --evidence $(EVIDENCE) --source .
+	$(NODE) packages/verifier/src/cli.ts --evidence "$(EVIDENCE)" --source .
 
 release: build
 	tools/release.sh
