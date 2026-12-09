@@ -14,7 +14,7 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "test:unit": "vitest run --project unit"
+    "test:unit": "vitest run"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
