@@ -5,6 +5,8 @@
 #   dist/release/SHA256SUMS
 # Refuses to package a dirty tree so the archive matches a published commit.
 set -euo pipefail
+# Disable macOS copyfile metadata in the portable tar archive.
+export COPYFILE_DISABLE=1
 cd "$(dirname "$0")/.."
 version="$(node -p "require('./package.json').version")"
 commit="$(git rev-parse HEAD)"
@@ -23,6 +25,8 @@ trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage/$name"
 git archive --format=tar "$commit" | tar -x -C "$stage/$name"
 cp -R packages/client/dist "$stage/$name/packages/client/dist"
+# A builder may already have produced AppleDouble files in dist.
+find "$stage/$name/packages/client/dist" -type f -name '._*' -delete
 printf '%s\n' "$commit" > "$stage/$name/COMMIT"
 tar -czf "$out/$name-web.tar.gz" -C "$stage" "$name"
 (cd "$out" && shasum -a 256 ./*.tar.gz > SHA256SUMS)
