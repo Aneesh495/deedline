@@ -37,3 +37,19 @@ test('first session on a phone screen @mobile', async ({ page }) => {
   expect(m.boardFits).toBe(true);
   expect(m.decisions).toBeGreaterThan(8);
 });
+
+test('pasting a spectator invite does not claim a player seat', async ({ page }) => {
+  await page.route('**/api/rooms/abc123/*', route => route.fulfill({
+    status: 404,
+    json: { error: 'fixture room not found' },
+  }));
+  await page.goto('/');
+  await page.getByRole('textbox', { name: 'Room link or code' })
+    .fill('https://example.test/r/abc123?invite=xyz9&watch=1');
+  const request = page.waitForRequest(req =>
+    /\/api\/rooms\/abc123\/(join|spectate)$/.test(new URL(req.url()).pathname));
+  await page.getByRole('button', { name: 'Join', exact: true }).click();
+  const submitted = await request;
+  expect(new URL(submitted.url()).pathname).toBe('/api/rooms/abc123/spectate');
+  await expect(page).toHaveURL(/\/r\/abc123\?invite=xyz9&watch=1$/);
+});
