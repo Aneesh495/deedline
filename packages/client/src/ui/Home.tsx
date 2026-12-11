@@ -78,7 +78,7 @@ export function Home({ prefs, setPrefs, go, startLocal }: HomeProps): ReactEleme
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              if (parsed) go(`/r/${parsed.room}?invite=${parsed.invite}`);
+              if (parsed) go(`/r/${parsed.room}?invite=${parsed.invite}${parsed.watch ? '&watch=1' : ''}`);
             }}
           >
             <label>
