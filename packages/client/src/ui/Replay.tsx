@@ -49,6 +49,11 @@ export function Replay({ room, prefs, startStep = 0 }: { room: string; prefs: Pr
   const problem = error ?? prepared?.error;
   if (problem) return <p className="error" role="alert">{problem}</p>;
   if (!replay || !frame) return <p className="loading">...</p>;
+  const seek = (position: number) => {
+    const next = Math.max(0, Math.min(replay.total, position));
+    setStep(next);
+    if (next === replay.total) setPlaying(false);
+  };
   const obs = observe(frame.state, SPECTATOR);
   const lines = frame.events.map((ev) => describe(replay.ctx, obs, ev)).filter(Boolean);
   return (
@@ -60,15 +65,15 @@ export function Replay({ room, prefs, startStep = 0 }: { room: string; prefs: Pr
             <Dice d={obs.lastDice} rollKey={frame.step} lowMotion={true} />
             <p className="good">{t('replay.verified')}</p>
             <p>{t('replay.step', { n: frame.step, total: replay.total })}</p>
-            <input type="range" min={0} max={replay.total} value={frame.step} onChange={(e) => setStep(Number(e.target.value))} aria-label={t('replay.step', { n: frame.step, total: replay.total })} />
+            <input type="range" min={0} max={replay.total} value={frame.step} onChange={(e) => seek(Number(e.target.value))} aria-label={t('replay.step', { n: frame.step, total: replay.total })} />
             <div className="row">
-              <button type="button" onClick={() => setStep(Math.max(0, frame.step - 1))}>
+              <button type="button" onClick={() => seek(frame.step - 1)}>
                 ◀
               </button>
               <button type="button" className="primary" onClick={() => { if (!playing && frame.step === replay.total) setStep(0); setPlaying(!playing); }}>
                 {playing ? t('replay.pause') : t('replay.play')}
               </button>
-              <button type="button" onClick={() => setStep(Math.min(replay.total, frame.step + 1))}>
+              <button type="button" onClick={() => seek(frame.step + 1)}>
                 ▶
               </button>
               <button type="button" onClick={() => void navigator.clipboard?.writeText(`${location.origin}/replay/${room}?step=${frame.step}`)}>
