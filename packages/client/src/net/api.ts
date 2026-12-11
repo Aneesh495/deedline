@@ -65,10 +65,18 @@ export function spectatorLink(room: string, invite: string): string {
 }
 
 /** Accepts a full invite link, "room/code" or "room?invite=code". */
-export function parseInvite(text: string): { room: string; invite: string } | null {
+export function parseInvite(text: string): { room: string; invite: string; watch?: true } | null {
   const s = text.trim();
-  const m = s.match(/\/r\/([a-z0-9]{6,20})\?invite=([a-z0-9]{4,16})/i) ?? s.match(/^([a-z0-9]{6,20})[/?# ]+(?:invite=)?([a-z0-9]{4,16})$/i);
-  return m ? { room: m[1]!.toLowerCase(), invite: m[2]!.toLowerCase() } : null;
+  const link = s.match(/\/r\/([a-z0-9]{6,20})\?([^\s#]+)/i);
+  if (link) {
+    const query = new URLSearchParams(link[2]);
+    const invite = query.get('invite');
+    if (!invite || !/^[a-z0-9]{4,16}$/i.test(invite)) return null;
+    const target = { room: link[1]!.toLowerCase(), invite: invite.toLowerCase() };
+    return query.get('watch') === '1' ? { ...target, watch: true } : target;
+  }
+  const code = s.match(/^([a-z0-9]{6,20})[/?# ]+(?:invite=)?([a-z0-9]{4,16})$/i);
+  return code ? { room: code[1]!.toLowerCase(), invite: code[2]!.toLowerCase() } : null;
 }
 
 export function inviteLink(room: string, invite: string): string {
