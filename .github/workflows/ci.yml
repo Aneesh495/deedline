@@ -22,7 +22,7 @@ jobs:
       - run: npm ci
       - run: make build
       - run: npx playwright install --with-deps chromium-headless-shell
-      - run: npx playwright test e2e/replay-controls.spec.ts --project=desktop
+      - run: npx playwright test e2e/replay-controls.spec.ts e2e/room-route.spec.ts --project=desktop
   build-test:
     runs-on: ubuntu-latest
     timeout-minutes: 40
