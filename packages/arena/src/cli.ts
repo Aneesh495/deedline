@@ -40,6 +40,12 @@ function lineupSpec(kinds: string[]): AgentSpec[] {
 
 async function simulate(a: Record<string, string>): Promise<void> {
   const games = Number(a.games ?? 100);
+  if (!Number.isInteger(games) || games < 1) {
+    // Number('abc') is NaN and a loop bound of 0 or less ran nothing, yet both exited 0.
+    console.error(`simulate needs --games to be a positive whole number, got ${a.games}`);
+    process.exitCode = 2;
+    return;
+  }
   const kinds = (a.lineup ?? 'heuristic,heuristic,random,random').split(',');
   const board = a.board ?? 'harbor';
   const seed = a.seed ?? 'simulate';
