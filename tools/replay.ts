@@ -23,7 +23,23 @@ interface Replay {
   rules: string;
 }
 let rep: Replay;
-if (get('file')) rep = JSON.parse(readFileSync(get('file')!, 'utf8')) as Replay;
+if (get('file')) {
+  const file = get('file')!;
+  let text: string;
+  try {
+    text = readFileSync(file, 'utf8');
+  } catch (e) {
+    const why = (e as NodeJS.ErrnoException).code === 'ENOENT' ? 'no such file' : (e as Error).message;
+    console.error(`cannot read replay file ${file}: ${why}`);
+    process.exit(1);
+  }
+  try {
+    rep = JSON.parse(text) as Replay;
+  } catch (e) {
+    console.error(`replay file ${file} is not valid JSON: ${(e as Error).message}`);
+    process.exit(1);
+  }
+}
 else if (get('room')) {
   const r = await fetch(`${get('server') ?? 'http://127.0.0.1:8787'}/api/replays/${get('room')}`);
   if (!r.ok) {
