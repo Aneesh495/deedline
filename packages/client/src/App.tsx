@@ -43,25 +43,34 @@ function RoomRoute({ room, invite, prefs, watch }: { room: string; invite: strin
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     let src: RemoteSource | null = null;
+    let disposed = false;
     const saved = loadToken(room);
     const connect = (token: string) => {
+      if (disposed) return;
       src = new RemoteSource({ room, token });
       setSource(src);
+    };
+    const showError = (e: Error) => {
+      if (!disposed) setError(e.message);
     };
     if (saved && !watch) connect(saved.token);
     else if (watch)
       // A spectator link asks for a read-only token and never takes a seat.
       spectateRoom(room, invite)
         .then((r) => connect(r.token))
-        .catch((e: Error) => setError(e.message));
+        .catch(showError);
     else
       joinRoom(room, invite, prefs.name || 'Player')
         .then((r) => {
+          // The server already reserved this seat, so retain its token for rejoining.
           saveToken(r.roomId, r.token, r.invite);
           connect(r.token);
         })
-        .catch((e: Error) => setError(e.message));
-    return () => src?.close();
+        .catch(showError);
+    return () => {
+      disposed = true;
+      src?.close();
+    };
   }, [room]);
   const view = useSource(source);
   if (error) return <p className="error" role="alert">{t('home.error', { message: error })}</p>;
