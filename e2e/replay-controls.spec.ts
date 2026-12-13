@@ -45,3 +45,39 @@ test('seeking to the end while playing stops and allows one-click restart', asyn
   await expect(slider).toHaveValue(String(total));
   await expect(play).toBeVisible();
 });
+
+test('clipboard denial leaves a copyable link to the selected replay frame', async ({ page }) => {
+  const replay = finishedGame();
+  await page.route('**/api/replays/testroom', route => route.fulfill({ json: replay }));
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: () => Promise.reject(new DOMException('Not allowed', 'NotAllowedError')) },
+    });
+  });
+  await page.goto('/replay/testroom?step=2');
+  await expect(page.getByRole('slider')).toHaveValue('2');
+  await page.getByRole('button', { name: 'Copy link to this moment' }).click();
+  const link = page.getByRole('textbox', { name: 'Replay link' });
+  await expect(link).toHaveValue(/\/replay\/testroom\?step=2$/);
+  await expect(page.getByText('Clipboard unavailable. Copy the link below.')).toBeVisible();
+  const shared = await link.inputValue();
+  await page.goto(shared);
+  await expect(page.getByRole('slider')).toHaveValue('2');
+});
+
+test('successful clipboard feedback reflects the current replay share', async ({ page }) => {
+  const replay = finishedGame();
+  await page.route('**/api/replays/testroom', route => route.fulfill({ json: replay }));
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async (url: string) => { document.documentElement.dataset.copied = url; } },
+    });
+  });
+  await page.goto('/replay/testroom?step=1');
+  await expect(page.getByRole('slider')).toHaveValue('1');
+  await page.getByRole('button', { name: 'Copy link to this moment' }).click();
+  await expect(page.getByText('Replay link copied.')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-copied', /\/replay\/testroom\?step=1$/);
+});
