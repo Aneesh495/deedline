@@ -59,6 +59,9 @@ export const en = {
   'home.openRoomsNone': 'No open rooms right now. Create one and share the link.',
   'home.joinOpen': 'Join {name} ({seats}/6)',
   'replay.share': 'Copy link to this moment',
+  'replay.copied': 'Replay link copied.',
+  'replay.clipboardUnavailable': 'Clipboard unavailable. Copy the link below.',
+  'replay.shareLink': 'Replay link',
 
   'turn.yours': 'Your turn',
   'turn.of': "{name}'s turn",

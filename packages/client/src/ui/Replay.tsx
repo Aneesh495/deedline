@@ -21,6 +21,8 @@ export function Replay({ room, prefs, startStep = 0 }: { room: string; prefs: Pr
   // A shared link (?step=N) opens the replay at that command.
   const [step, setStep] = useState(Math.max(0, Math.floor(startStep)));
   const [playing, setPlaying] = useState(false);
+  type Share = { url: string; status: 'copying' | 'copied' | 'manual' };
+  const [share, setShare] = useState<Share | null>(null);
   useEffect(() => {
     getReplay(room)
       .then((d) => setData(d as ReplayData))
@@ -54,6 +56,21 @@ export function Replay({ room, prefs, startStep = 0 }: { room: string; prefs: Pr
     setStep(next);
     if (next === replay.total) setPlaying(false);
   };
+  const copyFrameLink = async () => {
+    const url = `${location.origin}/replay/${room}?step=${frame.step}`;
+    const pending: Share = { url, status: 'copying' };
+    setShare(pending);
+    let status: Share['status'] = 'manual';
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        status = 'copied';
+      }
+    } catch {
+      // A denied clipboard should not make the link unavailable.
+    }
+    setShare((current) => current === pending ? { url, status } : current);
+  };
   const obs = observe(frame.state, SPECTATOR);
   const lines = frame.events.map((ev) => describe(replay.ctx, obs, ev)).filter(Boolean);
   return (
@@ -76,10 +93,18 @@ export function Replay({ room, prefs, startStep = 0 }: { room: string; prefs: Pr
               <button type="button" onClick={() => seek(frame.step + 1)}>
                 ▶
               </button>
-              <button type="button" onClick={() => void navigator.clipboard?.writeText(`${location.origin}/replay/${room}?step=${frame.step}`)}>
+              <button type="button" onClick={() => void copyFrameLink()}>
                 {t('replay.share')}
               </button>
             </div>
+            <div role="status">
+              {share?.status === 'copied' && t('replay.copied')}
+              {share?.status === 'manual' && t('replay.clipboardUnavailable')}
+            </div>
+            {share?.status === 'manual' && (
+              <input type="text" readOnly value={share.url} aria-label={t('replay.shareLink')}
+                onFocus={(event) => event.currentTarget.select()} />
+            )}
           </div>
         </Board>
       </div>
