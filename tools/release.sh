@@ -15,13 +15,21 @@ if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
   exit 2
 fi
 [[ -f packages/client/dist/index.html ]] || { echo "build the client first (make build)" >&2; exit 2; }
-out="dist/release"
-rm -rf "$out"
+mkdir -p dist
+stage="$(mktemp -d dist/.release.XXXXXX)"
+out="$stage/output"
+release=dist/release
+cleanup() {
+  if [[ -e "$stage/previous" && ! -e "$release" ]]; then
+    # Retain the staged backup if restoration itself is not possible.
+    mv "$stage/previous" "$release" || return
+  fi
+  rm -rf "$stage"
+}
+trap cleanup EXIT
 mkdir -p "$out"
 name="deedline-$version"
 git archive --format=tar.gz --prefix="$name/" -o "$out/$name-src.tar.gz" "$commit"
-stage="$(mktemp -d)"
-trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage/$name"
 git archive --format=tar "$commit" | tar -x -C "$stage/$name"
 cp -R packages/client/dist "$stage/$name/packages/client/dist"
@@ -30,5 +38,7 @@ find "$stage/$name/packages/client/dist" -type f -name '._*' -delete
 printf '%s\n' "$commit" > "$stage/$name/COMMIT"
 tar -czf "$out/$name-web.tar.gz" -C "$stage" "$name"
 (cd "$out" && shasum -a 256 ./*.tar.gz > SHA256SUMS)
+if [[ -e "$release" ]]; then mv "$release" "$stage/previous"; fi
+mv "$out" "$release"
 echo "packaged $name at $commit:"
-cat "$out/SHA256SUMS"
+cat "$release/SHA256SUMS"
