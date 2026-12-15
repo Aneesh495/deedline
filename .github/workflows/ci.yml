@@ -51,6 +51,7 @@ jobs:
       - name: Release packaging
         run: |
           git status --porcelain
+          bash tools/test-release-staging.sh
           tools/release.sh
       - uses: actions/upload-artifact@v4
         if: always()
