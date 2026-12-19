@@ -119,11 +119,33 @@ function audit(dir: string, allSeeds: Set<string>, allGames: Set<string>) {
   return { source, id: plan.id, planSha256: raw.planSha256, attempted: raw.requested, finished, capped: raw.requested - finished, checkedProbes, replayedCommands, matchups };
 }
 
-const dirs = process.argv.slice(2).map((d) => resolve(d));
-if (!dirs.length) throw new Error('usage: audit-headless.ts <campaign-directory> [...]');
+const usage = 'usage: audit-headless.ts <campaign-directory> [...]';
+const args = process.argv.slice(2);
+if (args.includes('--help') || args.includes('-h')) {
+  console.log(usage);
+  process.exit(0);
+}
+const dirs = args.map((d) => resolve(d));
+
+// Report failures on one line instead of printing a Node stack trace.
+function fail(message: string): never {
+  console.error(message);
+  process.exit(1);
+}
+
+if (!dirs.length) fail(usage);
+for (const [i, dir] of dirs.entries()) {
+  if (!existsSync(dir)) fail(`campaign directory ${args[i]} does not exist`);
+}
+
 const allSeeds = new Set<string>();
 const allGames = new Set<string>();
-const campaigns = dirs.map((dir) => audit(dir, allSeeds, allGames));
+let campaigns: ReturnType<typeof audit>[];
+try {
+  campaigns = dirs.map((dir) => audit(dir, allSeeds, allGames));
+} catch (error) {
+  fail(error instanceof Error ? error.message : String(error));
+}
 const finished = campaigns.reduce((total, r) => total + r.finished, 0);
 console.log(JSON.stringify({
   schema: 'deedline.headless-audit/1', distinctGames: allGames.size, distinctSeedClusters: allSeeds.size, finished, campaigns,
