@@ -114,8 +114,16 @@ test('invite-only room through auction, shortage, mortgaged trade and creditor b
   const send = async (seat: number, a: Action) => {
     const d = drivers[seatOf.indexOf(seat)]!;
     const before = drivers[0]!.last!.seq;
+    const seen = d.last?.seq ?? null;
     const r = await d.send(a);
     if (r.ok) await drivers[0]!.next(before);
+    else {
+      // Keep only the protocol error identifier and counters, never a token,
+      // message payload, or server error text in the published CI artifact.
+      const code = r.code && /^[A-Za-z][A-Za-z0-9]{0,39}$/.test(r.code) ? r.code : 'unknown';
+      trace.push(`reject ${code} action=${a.t} seat=${seat} sentSeq=${seen ?? 'none'} latestSeq=${obsNow().seq}`);
+      if (trace.length > 400) trace.splice(0, 100);
+    }
     return r.ok;
   };
   const syncPages = async () => {
