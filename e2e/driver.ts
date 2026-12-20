@@ -20,7 +20,7 @@ export class SeatDriver {
   seat: number | null = null;
   last: Snapshot | null = null;
   private ws: WebSocket | null = null;
-  private waiters: (() => void)[] = [];
+  private readonly waiters = new Set<(seq: number) => void>();
   private nextId = 1;
   private pending = new Map<string, (r: { ok: boolean; code?: string }) => void>();
   readonly captured: { viewer: number; seq: number; obs: Observation }[] = [];
@@ -48,9 +48,7 @@ export class SeatDriver {
           if (this.captureEvery && (m.seq % this.captureEvery === 0 || m.events.some((e: { e: string }) => MILESTONE.has(e.e)))) {
             this.captured.push({ viewer: this.seat ?? -1, seq: m.seq, obs: m.obs });
           }
-          const w = this.waiters;
-          this.waiters = [];
-          for (const f of w) f();
+          for (const notify of this.waiters) notify(m.seq);
         } else if (m.t === 'ack' || m.t === 'reject') {
           this.pending.get(m.id)?.(m.t === 'ack' ? { ok: true } : { ok: false, code: m.code });
           this.pending.delete(m.id);
@@ -78,11 +76,16 @@ export class SeatDriver {
   next(seq: number, ms = 5000): Promise<void> {
     if (this.last && this.last.seq > seq) return Promise.resolve();
     return new Promise((resolve) => {
-      const t = setTimeout(resolve, ms);
-      this.waiters.push(() => {
-        clearTimeout(t);
+      const settle = () => {
+        clearTimeout(timer);
+        this.waiters.delete(notify);
         resolve();
-      });
+      };
+      const notify = (observedSeq: number) => {
+        if (observedSeq > seq) settle();
+      };
+      const timer = setTimeout(settle, ms);
+      this.waiters.add(notify);
     });
   }
 
