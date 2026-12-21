@@ -3,6 +3,7 @@
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statfsSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import os from 'node:os';
 import { join } from 'node:path';
 
@@ -36,7 +37,19 @@ try {
 } catch {
   add('disk', false, true, 'could not read free space');
 }
-add('npm dependencies', existsSync('node_modules/vitest') && existsSync('node_modules/react'), true, existsSync('node_modules') ? 'installed' : 'run make bootstrap');
+const projectRequire = createRequire(join(process.cwd(), 'package.json'));
+const missingDependencies = ['vitest', 'react'].filter((name) => {
+  try {
+    if (!existsSync(join('node_modules', name))) return true;
+    projectRequire.resolve(name);
+    return false;
+  } catch {
+    return true;
+  }
+});
+add('npm dependencies', missingDependencies.length === 0, true, missingDependencies.length
+  ? `cannot resolve ${missingDependencies.join(', ')}; run make bootstrap`
+  : 'installed');
 // dot prints its version on stderr, so ask a shell to merge the streams.
 const dot = tryRun('sh', ['-c', 'dot -V 2>&1']) || null;
 add('graphviz', dot !== null, false, dot ?? 'not found: needed only by make docs to render diagrams');
