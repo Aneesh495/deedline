@@ -2,9 +2,10 @@
 // a required piece is missing. Nothing here installs or changes anything.
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, statfsSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, realpathSync, statfsSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import os from 'node:os';
-import { join } from 'node:path';
+import { isAbsolute, join, relative, sep } from 'node:path';
 
 interface Item {
   name: string;
@@ -36,7 +37,20 @@ try {
 } catch {
   add('disk', false, true, 'could not read free space');
 }
-add('npm dependencies', existsSync('node_modules/vitest') && existsSync('node_modules/react'), true, existsSync('node_modules') ? 'installed' : 'run make bootstrap');
+const projectRequire = createRequire(join(process.cwd(), 'package.json'));
+const missingDependencies = ['vitest', 'react'].filter((name) => {
+  try {
+    const packageRoot = realpathSync(join('node_modules', name));
+    const entry = realpathSync(projectRequire.resolve(name));
+    const fromPackage = relative(packageRoot, entry);
+    return fromPackage === '..' || fromPackage.startsWith(`..${sep}`) || isAbsolute(fromPackage);
+  } catch {
+    return true;
+  }
+});
+add('npm dependencies', missingDependencies.length === 0, true, missingDependencies.length
+  ? `cannot resolve ${missingDependencies.join(', ')}; run make bootstrap`
+  : 'installed');
 // dot prints its version on stderr, so ask a shell to merge the streams.
 const dot = tryRun('sh', ['-c', 'dot -V 2>&1']) || null;
 add('graphviz', dot !== null, false, dot ?? 'not found: needed only by make docs to render diagrams');
