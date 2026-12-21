@@ -2,10 +2,10 @@
 // a required piece is missing. Nothing here installs or changes anything.
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, statfsSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, realpathSync, statfsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import os from 'node:os';
-import { join } from 'node:path';
+import { isAbsolute, join, relative, sep } from 'node:path';
 
 interface Item {
   name: string;
@@ -40,9 +40,10 @@ try {
 const projectRequire = createRequire(join(process.cwd(), 'package.json'));
 const missingDependencies = ['vitest', 'react'].filter((name) => {
   try {
-    if (!existsSync(join('node_modules', name))) return true;
-    projectRequire.resolve(name);
-    return false;
+    const packageRoot = realpathSync(join('node_modules', name));
+    const entry = realpathSync(projectRequire.resolve(name));
+    const fromPackage = relative(packageRoot, entry);
+    return fromPackage === '..' || fromPackage.startsWith(`..${sep}`) || isAbsolute(fromPackage);
   } catch {
     return true;
   }
