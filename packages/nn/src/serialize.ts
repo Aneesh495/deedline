@@ -84,7 +84,10 @@ export function loadModel(file: ModelFile, expectId?: string): Mlp {
   net.layers.forEach((L, i) => {
     const tw = file.tensors[2 * i]!;
     const tb = file.tensors[2 * i + 1]!;
-    if (tw.shape[0] !== L.outDim || tw.shape[1] !== L.inDim || tb.shape[1] !== L.outDim) throw new Error(`layer ${i} shape mismatch`);
+    if (!Array.isArray(tw.shape) || tw.shape.length !== 2 || tw.shape[0] !== L.outDim || tw.shape[1] !== L.inDim ||
+        !Array.isArray(tb.shape) || tb.shape.length !== 2 || tb.shape[0] !== 1 || tb.shape[1] !== L.outDim) {
+      throw new Error(`layer ${i} shape mismatch`);
+    }
     L.w.set(base64ToF32(tw.data, L.w.length));
     L.b.set(base64ToF32(tb.data, L.b.length));
   });
