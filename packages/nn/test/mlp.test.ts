@@ -90,6 +90,16 @@ describe('mlp', () => {
     expect(() => loadModel(f, 'f'.repeat(64))).toThrow(/expected model/);
   });
 
+  it('rejects inconsistent serialized tensor shape metadata', () => {
+    const good = saveModel(new Mlp({ inputs: 3, hidden: [4], outputs: 2, hiddenAct: 'tanh' }, 'shape'), {});
+    expect(modelId(loadModel(good))).toBe(good.id);
+    for (const [index, shape] of [[0, [4, 3, 1]], [1, [2, 4]], [1, [1, 4, 1]]] as const) {
+      const bad = structuredClone(good);
+      bad.tensors[index]!.shape = [...shape] as unknown as [number, number];
+      expect(() => loadModel(bad)).toThrow(/shape mismatch/);
+    }
+  });
+
   it('optimizer state round-trips so resumed training is identical', () => {
     const mk = () => new Mlp({ inputs: 3, hidden: [4], outputs: 2, hiddenAct: 'tanh' }, 'resume');
     const train = (net: Mlp, opt: Adam, steps: number, seed: string) => {
