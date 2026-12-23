@@ -15,6 +15,13 @@ if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
   exit 2
 fi
 [[ -f packages/client/dist/index.html ]] || { echo "build the client first (make build)" >&2; exit 2; }
+# A web release must contain self-contained regular assets; symlinks can
+# reference paths that do not exist for the user after extraction.
+bad_asset="$(find packages/client/dist ! -type d ! -type f -print -quit)"
+if [[ -L packages/client/dist || -n "$bad_asset" ]]; then
+  echo "client build contains a non-regular asset" >&2
+  exit 2
+fi
 mkdir -p dist
 stage="$(mktemp -d dist/.release.XXXXXX)"
 out="$stage/output"
