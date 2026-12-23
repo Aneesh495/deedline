@@ -25,6 +25,7 @@ build:
 	cd packages/client && npx vite build
 
 test:
+	$(NODE) --test tools/driver-retry.test.ts
 	npx vitest run
 
 data:

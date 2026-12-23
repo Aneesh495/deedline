@@ -15,6 +15,7 @@ import { join, resolve } from 'node:path';
 import type { Action, Observation, StreetDef } from '../packages/engine/src/index.ts';
 import { BANK, HARBOR, CLASSIC_2025, makeContext, propertyDef } from '../packages/engine/src/index.ts';
 import { SeatDriver, top } from './driver.ts';
+import { sendWithBackoff } from './rate-limit.ts';
 
 const ctx = makeContext(HARBOR, CLASSIC_2025);
 const OUT = resolve(process.env.EVIDENCE_DIR ?? 'runs/e2e-latest');
@@ -115,7 +116,7 @@ test('invite-only room through auction, shortage, mortgaged trade and creditor b
     const d = drivers[seatOf.indexOf(seat)]!;
     const before = drivers[0]!.last!.seq;
     const seen = d.last?.seq ?? null;
-    const r = await d.send(a);
+    const r = await sendWithBackoff(() => d.send(a), () => d.last?.seq ?? null);
     if (r.ok) await drivers[0]!.next(before);
     else {
       // Keep only the protocol error identifier and counters, never a token,
