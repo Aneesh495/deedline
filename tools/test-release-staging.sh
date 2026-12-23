@@ -26,6 +26,20 @@ if PATH="$scratch/bin:$PATH" bash tools/release.sh; then
 fi
 test "$(cat dist/release/previous)" = "previous verified release"
 test -z "$(find dist -maxdepth 1 -name '.release.*' -print)"
+ln -s missing.js packages/client/dist/broken.js
+if bash tools/release.sh; then
+  echo "Packaging accepted a broken symlink" >&2
+  exit 1
+fi
+test "$(cat dist/release/previous)" = "previous verified release"
+rm packages/client/dist/broken.js
+mkfifo packages/client/dist/named-pipe
+if bash tools/release.sh; then
+  echo "Packaging accepted a named pipe" >&2
+  exit 1
+fi
+test "$(cat dist/release/previous)" = "previous verified release"
+rm packages/client/dist/named-pipe
 bash tools/release.sh
 test ! -e dist/release/previous
 (cd dist/release && shasum -a 256 -c SHA256SUMS)
