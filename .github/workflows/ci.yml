@@ -34,7 +34,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Protocol-driver rate-limit controls
-        run: node --test tools/driver-retry.test.ts
+        run: node --test tools/driver-retry.test.ts tools/ci-artifact.test.ts
       - name: Type check and build the client
         run: make build
       - name: Doctor
@@ -58,13 +58,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ci-evidence
-          path: |
-            evidence/diag-ci-*/live
-            evidence/diag-ci-*/usability
-            evidence/diag-ci-*/tests/vitest.json
-            evidence/diag-ci-*/VERIFY.json
-            evidence/diag-ci-*/NEGATIVE_CONTROLS.json
-            evidence/diag-ci-*/stress/stress.json
-            evidence/diag-ci-*/logs/stress.log
+          # Keep SOURCE_INPUTS, MANIFEST and all manifest-listed campaign
+          # files together; a selected subset cannot be independently replayed.
+          name: ci-evidence-${{ github.run_attempt }}
+          path: evidence/diag-ci-${{ github.run_id }}/
           retention-days: 14
