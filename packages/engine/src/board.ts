@@ -257,7 +257,7 @@ export function indexBoard(config: BoardConfig): BoardIndex {
   for (const d of deckIds) {
     const deck = config.decks?.[d];
     req(!!deck && deck.id === d, `missing deck ${d}`);
-    req(deck.cards.length >= 1 && deck.cards.length <= 40, `deck ${d} must have 1-40 cards`);
+    req(Array.isArray(deck.cards) && deck.cards.length >= 1 && deck.cards.length <= 40, `deck ${d} must have 1-40 cards`);
     for (const c of deck.cards) {
       req(typeof c.id === 'string' && /^[A-Za-z0-9_-]{1,16}$/.test(c.id), `deck ${d}: bad card id`);
       req(!cards.has(c.id), `duplicate card id ${c.id}`);
@@ -302,6 +302,7 @@ function checkEffect(c: CardDef, keys: Map<string, number>, nTransit: number, nU
       req(keys.has(e.target), `card ${c.id}: unknown target ${e.target}`);
       break;
     case 'advanceToNearest':
+      req(e.kind === 'transit' || e.kind === 'utility', `card ${c.id}: unknown nearest kind ${String(e.kind)}`);
       req(e.kind === 'transit' ? nTransit > 0 : nUtil > 0, `card ${c.id}: board has no ${e.kind}`);
       break;
     case 'moveBack':

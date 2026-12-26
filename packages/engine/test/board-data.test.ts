@@ -62,6 +62,19 @@ describe('harbor board economy', () => {
 
 describe('board validation', () => {
   const clone = (): BoardConfig => JSON.parse(JSON.stringify(HARBOR));
+  it('rejects unknown nearest categories and non-array decks', () => {
+    const bad = clone();
+    bad.decks.fortune.cards[0]!.effect = { type: 'advanceToNearest', kind: 'utility' };
+    (bad.decks.fortune.cards[0]!.effect as { kind: string }).kind = 'street';
+    expect(() => indexBoard(bad)).toThrow(/unknown nearest kind/);
+    const noCards = clone();
+    (noCards.decks.fortune as unknown as { cards: null }).cards = null;
+    expect(() => indexBoard(noCards)).toThrow(BoardError);
+    const valid = clone();
+    valid.decks.fortune.cards[0]!.effect = { type: 'advanceToNearest', kind: 'utility' };
+    expect(() => indexBoard(valid)).not.toThrow();
+  });
+
   it('rejects malformed user boards with a precise message', () => {
     const bad1 = clone();
     (bad1.spaces[1] as StreetDef).houseCost = 51;
