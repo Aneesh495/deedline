@@ -1,0 +1,76 @@
+name: Deedline local game Pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  native-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: |
+          npm ci
+          (cd packages/client && npx --no-install vite build --config vite.pages.config.ts)
+          mkdir -p build-demo
+          cp -a packages/client/dist-pages/. build-demo/
+          mv build-demo/pages.html build-demo/index.html
+          git rev-parse HEAD > build-demo/source.txt
+          npx playwright install --with-deps chromium-headless-shell
+          mkdir -p test-root/deedline
+          cp -a build-demo/. test-root/deedline/
+          python3 -m http.server 8173 --directory test-root >/tmp/deedline-pages.log 2>&1 &
+          for n in $(seq 1 20); do curl -fsS http://localhost:8173/deedline/ >/dev/null && break; sleep 1; done
+          node tools/check_pages_local.mjs http://localhost:8173/deedline/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'push'
+        with:
+          path: build-demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-pages-receipt
+          path: build-demo/source.txt
+  deploy:
+    if: github.event_name == 'push'
+    needs: native-browser
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+  production-browser:
+    if: github.event_name == 'push'
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@v4
+        with:
+          name: local-pages-receipt
+          path: build-demo
+      - run: |
+          npm ci
+          npx playwright install --with-deps chromium-headless-shell
+          for n in $(seq 1 25); do curl -fsS https://aneesh495.github.io/deedline/source.txt -o /tmp/live-source.txt && cmp -s build-demo/source.txt /tmp/live-source.txt && break; sleep 5; done
+          cmp build-demo/source.txt /tmp/live-source.txt
+          node tools/check_pages_local.mjs https://aneesh495.github.io/deedline/
