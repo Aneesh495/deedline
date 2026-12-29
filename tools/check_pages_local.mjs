@@ -17,6 +17,7 @@ try{for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
  await p.getByRole("button",{name:"Roll for first turn"}).click();
  let rolled=false;
  for(let i=0;i<12;i++){
+  await p.waitForFunction(()=>Array.from(document.querySelectorAll("button")).some(b=>!b.disabled&&b.getClientRects().length>0&&(/^(I\x27m Player \d+|Roll dice|Roll for first turn)$/.test(b.textContent.trim()))));
   const handoff=p.getByRole("dialog").getByRole("button",{name:/I'm Player/});
   if(await handoff.count()&&await handoff.isVisible()){await handoff.click();continue;}
   const turn=p.getByRole("button",{name:"Roll dice",exact:true});
