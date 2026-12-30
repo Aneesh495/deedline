@@ -33,7 +33,9 @@ export function clusterBootstrap(units: ClusterUnit[], reps: number, seed: strin
     c.den += u.den;
     byCluster.set(u.cluster, c);
   }
-  const cl = [...byCluster.values()];
+  // Seeded draws index this array. Canonical cluster IDs make the same
+  // outcomes yield the same draw sequence regardless of worker/row arrival.
+  const cl = [...byCluster.keys()].sort().map((id) => byCluster.get(id)!);
   const tot = cl.reduce((a, c) => ({ num: a.num + c.num, den: a.den + c.den }), { num: 0, den: 0 });
   const est = tot.den ? tot.num / tot.den : NaN;
   if (cl.length < 2) return { est, lo: NaN, hi: NaN, clusters: cl.length };
