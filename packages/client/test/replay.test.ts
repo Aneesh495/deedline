@@ -41,3 +41,14 @@ it('rejects tampered and truncated browser replays even with a valid seed commit
   expect(() => prepareReplay({ ...data, entries: data.entries.slice(0, -1) })).toThrow(/before the game finishes/);
   expect(() => prepareReplay({ ...data, reveal: { ...data.reveal, seed: 'altered' } })).toThrow(/seed does not match/);
 });
+
+it('keeps the verified replay immutable when the caller changes its input journal', () => {
+  const data = fixture();
+  const replay = prepareReplay(data);
+  const expected = stateHash(replay.seek(1).state);
+  const total = replay.total;
+  data.entries.splice(0, data.entries.length);
+  expect(replay.total).toBe(total);
+  expect(replay.seek(1).step).toBe(1);
+  expect(stateHash(replay.seek(1).state)).toBe(expected);
+});

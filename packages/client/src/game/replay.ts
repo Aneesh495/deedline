@@ -13,12 +13,14 @@ const HISTORY_STEPS = 30;
 const CHECKPOINT_BUDGET = 256;
 
 export function prepareReplay(data: ReplayData) {
-  const { header, entries, reveal } = data;
+  // Seeking must use exactly the journal audited at construction, even if
+  // the caller later edits or replaces the imported document.
+  const { header, entries, reveal, board: boardId, rules: rulesId } = structuredClone(data);
   if (header.engineVersion !== ENGINE_VERSION) throw new Error('This replay uses a different game engine version.');
   if (!verifyCommitment(header, reveal.seed, reveal.salt)) throw new Error('The replay seed does not match its commitment.');
 
-  const board = builtinBoard(data.board);
-  const rules = ruleProfile(data.rules);
+  const board = builtinBoard(boardId);
+  const rules = ruleProfile(rulesId);
   const ctx = makeContext(board, rules);
   const initial = newGame(ctx, { seats: header.seats, seed: reveal.seed, options: header.options });
   const stride = Math.max(16, Math.ceil(entries.length / CHECKPOINT_BUDGET));
