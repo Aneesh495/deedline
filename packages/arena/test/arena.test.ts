@@ -22,6 +22,24 @@ describe('statistics', () => {
     expect(a.hi).toBeGreaterThanOrEqual(a.est);
     expect(a.clusters).toBe(50);
   });
+
+  it('preserves seeded cluster intervals under row and cluster reordering', () => {
+    const units = [
+      { cluster: 'a', num: 0, den: 2 }, { cluster: 'a', num: 1, den: 7 },
+      { cluster: 'b', num: 4, den: 5 }, { cluster: 'c', num: 9, den: 10 },
+      { cluster: 'd', num: 2, den: 11 }, { cluster: 'e', num: 5, den: 6 },
+    ];
+    for (const seed of ['one', 'two', 'three', 'four']) {
+      const baseline = clusterBootstrap(units, 31, seed);
+      expect(baseline.clusters).toBe(5);
+      expect(baseline.est).toBeCloseTo(21 / 41, 12);
+      for (let offset = 0; offset < units.length; offset++) {
+        const rotated = [...units.slice(offset), ...units.slice(0, offset)];
+        expect(clusterBootstrap(rotated, 31, seed)).toEqual(baseline);
+        expect(clusterBootstrap(rotated.slice().reverse(), 31, seed)).toEqual(baseline);
+      }
+    }
+  });
 });
 
 describe('game execution', () => {
